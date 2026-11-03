@@ -6,7 +6,11 @@ and the installable `monitorlab` research package.
 
 The `monitorlab` research package now implements task environments, rollout collection,
 blinded judgment, and isolated execution. Black-box monitoring uses hosted Luna with
-low or medium reasoning; only white-box probes may run locally. The original large
+low or medium reasoning; only white-box probes may run locally. The latest user
+instruction is to avoid GPU use entirely if possible and notify them before work
+requires capacity beyond local hardware. Do not launch or restart rented GPUs or
+start new local GPU workloads automatically. Continue CPU work and hosted Luna calls.
+The original large
 campaign was replaced by a small pilot after the user's compute-cost correction on
 2026-11-03. Use one training GPU at a time; do not resume the nine-run campaign automatically;
 read [campaign progress](docs/research/campaign-progress.md) for the current evidence.

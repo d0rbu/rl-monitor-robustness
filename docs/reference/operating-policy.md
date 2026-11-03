@@ -41,3 +41,13 @@ one training GPU, a 90-minute GPU limit and a USD 10 total planning ceiling. Est
 API usage on calibration before estimating its cost. Do not automatically resume the
 original nine-run, 400-update campaign. Preserve checkpoint custody during retirement;
 stopped provider disk remains billable until copied and deleted.
+
+Later on 2026-11-03, the user further specified: avoid GPUs entirely if possible,
+and notify them if more capacity than local hardware is needed. This supersedes
+automatic execution of the eight-update pilot as well as the earlier rental authority
+for this project. A newly started A100 (`59007567`) was immediately stopped and its
+actual exited/intended-stopped state verified. Do not restart it or launch another
+rental automatically. The local machine has one RTX 4090 with 24 GB VRAM; this is
+inventory, not evidence that the existing 80 GB training configuration fits it.
+Continue CPU development, analysis and hosted Luna monitoring/judging. Bring any
+remaining GPU requirement, adaptation and expected runtime to the user before execution.

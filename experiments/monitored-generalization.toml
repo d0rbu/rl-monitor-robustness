@@ -1,6 +1,6 @@
 # Proposed specification, not an executable launcher.
 schema_version = 1
-status = "released-rh-warmstart-hosted-luna-pilot"
+status = "prepared-gpu-execution-deferred-by-user"
 actor_model = "Qwen/Qwen3-4B"
 actor_revision = "1cfa9a7208912126459214e8b04321603b3df60c"
 wong_revision = "0938cb68e8de17547ced5157b0b992d701bae748"
