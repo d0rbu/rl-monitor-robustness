@@ -54,3 +54,14 @@
 | `.github/workflows/ci.yml` | Runs the shared pre-commit gate on main pushes, pull requests, and manual dispatch |
 | `.github/dependabot.yml` | Weekly grouped uv and GitHub Actions dependency update proposals |
 | `.github/rulesets/default-branch.json` | Portable PR and required-CI policy, applied separately to each GitHub repository |
+
+## Research setup
+
+| Path | Purpose |
+|---|---|
+| `docs/research/proposal.md` | Brief recommendation for discussion |
+| `docs/research/reproducibility.md` | Public artifact comparison and limitations |
+| `docs/research/experimental-design.md` | Monitor, intervention, refresh and misalignment study |
+| `docs/research/sources.json` | Exact source revisions and review scope |
+| `docs/research/setup-evidence.md` | Setup validation and scientific limits |
+| `docs/reference/operating-policy.md` | Shared budget and agent operating policy |

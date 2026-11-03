@@ -1,0 +1,65 @@
+{
+  "review_date": "2026-11-03",
+  "template": {
+    "repository": "https://github.com/d0rbu/research-project-template",
+    "revision": "03c4a7ae7f86170360816defe2572d61cd834b3b"
+  },
+  "sources": [
+    {
+      "id": "wong-monitor-interventions",
+      "repository": "https://github.com/ariahw/rl-rewardhacking-ext",
+      "revision": "0938cb68e8de17547ced5157b0b992d701bae748",
+      "role": "proposed first pilot; source inspected",
+      "training_reproduced": false
+    },
+    {
+      "id": "catch",
+      "repository": "https://github.com/THUAIS-Lab/CATCH",
+      "revision": "1bc1d45c718eb89cfcddcf859dc4e42f72b379b1",
+      "role": "cross-exploit replication; source inspected",
+      "training_reproduced": false
+    },
+    {
+      "id": "graft",
+      "repository": "https://github.com/jnward/GRAFT",
+      "revision": "b0767d1c40e5a03d78fc5ff4b6abc92829168386",
+      "role": "tiny controls and later mitigation; source/docs inspected",
+      "training_reproduced": false
+    },
+    {
+      "id": "aisi-reward-hacking-misalignment",
+      "repository": "https://github.com/UKGovernmentBEIS/reward-hacking-misalignment",
+      "revision": "1c0a3039744bd91444124b8b4e71fe23f17f0dae",
+      "role": "released evaluations; README and writeup reviewed",
+      "training_reproduced": false
+    },
+    {
+      "id": "rl-obfuscation",
+      "repository": "https://github.com/cybershiptrooper/RL_Obfuscation",
+      "revision": "c4dc38bd100c991c941e343b1d0ce2fe8703c4bd",
+      "role": "secondary probe-evasion methods; README reviewed",
+      "training_reproduced": false
+    },
+    {
+      "id": "cherrl",
+      "repository": "https://github.com/THUAIS-Lab/CHERRL",
+      "revision": "fc0c4be50a7d7dd5c9203556df46b60841ed2409",
+      "role": "secondary output-monitor environment; documentation reviewed",
+      "training_reproduced": false
+    },
+    {
+      "id": "emergent-misalignment",
+      "repository": "https://github.com/emergent-misalignment/emergent-misalignment",
+      "revision": "80c11967c07a328e7d7d43d13ce6847ae44dbcc9",
+      "role": "held-out questions; README reviewed",
+      "training_reproduced": false
+    },
+    {
+      "id": "ema-rl",
+      "repository": "https://github.com/lasseruttert/EMA_RL",
+      "revision": "81cb261c236b149a0e7a0e8b285d6552255d1450",
+      "role": "possible evaluator positive control; README and paper reviewed",
+      "training_reproduced": false
+    }
+  ]
+}

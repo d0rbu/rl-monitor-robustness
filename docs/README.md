@@ -11,6 +11,15 @@ and to related guidance. Extend this small hierarchy as the implementation grows
 Run `uv run --locked just docs-check` after moving or editing documentation. The full
 gate checks all local Markdown file and image targets, including links in unchanged files.
 
+## Research
+
+- [Brief proposal](research/proposal.md)
+- [Reproducibility review](research/reproducibility.md)
+- [Experimental design](research/experimental-design.md)
+- [Pinned source manifest](research/sources.json)
+- [Setup evidence](research/setup-evidence.md)
+- [Operating policy](reference/operating-policy.md)
+
 ## Onboarding
 
 - [`onboarding/getting-started.md`](onboarding/getting-started.md) - local setup
