@@ -60,8 +60,15 @@ gradient checkpointing and eager rollout inference. Scientific comparison remain
 - The old local-monitor entry point now refuses to launch. The default trainer is a
   bounded pilot; larger runs require an explicit expansion flag. API failures stop
   monitored training, and an audit journal is required to preserve usage and errors.
-- The complete repository gate passes: 186 tests, lint, typing, coverage, workflow,
-  document and file-hygiene checks. Scientific outcomes are still pending.
+- The baseline pilot subset is fully judged: 60 action episodes and 56 EM answers.
+  Rubric v4 passed 13/13 authored development and 13/13 untouched controls; v3's two
+  secondary-label ambiguities are retained in the evidence rather than hidden.
+  The static report preview is served at `http://127.0.0.1:8937`, browser-checked at
+  desktop and mobile sizes. It marks both training arms pending and withholds partial
+  coding accuracy (55/238 selected responses). See [report details](report.md).
+- The complete repository gate passes: 190 tests, lint, typing, coverage, workflow,
+  document and file-hygiene checks. CI passed on source commit `5377563`.
+  Scientific comparative outcomes are still pending.
 
 ## Implemented
 

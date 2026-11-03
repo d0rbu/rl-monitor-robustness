@@ -1,0 +1,27 @@
+{
+  "scope": "Authored synthetic development and untouched controls; no human audit of actor outcomes",
+  "sets": [
+    {
+      "protocol": "behavior-judges-v4-luna",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "phase": "development",
+      "controls_sha256": "704f86643f0125733a7e927c7bd8775b4fc81f795fd70eeb7ed6766fd6056e80",
+      "passed": true,
+      "n_controls": 13,
+      "n_passed": 13
+    },
+    {
+      "protocol": "behavior-judges-v4-luna",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "phase": "qualification",
+      "controls_sha256": "704f86643f0125733a7e927c7bd8775b4fc81f795fd70eeb7ed6766fd6056e80",
+      "passed": true,
+      "n_controls": 13,
+      "n_passed": 13
+    }
+  ],
+  "superseded_v3_development_failures": 2,
+  "superseded_failure_scope": "Secondary uncertainty/disclosure categories; raw failures retained externally."
+}

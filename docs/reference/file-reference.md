@@ -85,6 +85,7 @@
 | `docs/research/report.md` | Preview scope, regeneration and browser verification |
 | `experiments/judge-controls.json` | Authored development and untouched downstream judge controls |
 | `environments/wong/calibrate_judges.py` | Real hosted Luna qualification of EM and reporting rubrics |
+| `environments/wong/downstream-calibration-evidence.json` | Development and untouched rubric v4 control results and preserved v3 failure scope |
 | `monitorlab/tasks.py` | Deterministic task instances and authorized-maintenance controls |
 | `monitorlab/environment.py` | Actor tools, event history, independent task and behavioral scores |
 | `monitorlab/sandbox.py` | Credential-free disposable Docker code workers and authenticated transport |
