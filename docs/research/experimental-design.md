@@ -1,145 +1,145 @@
-# Experimental design
+# Experimental design: generalization after monitored reward hacking
 
-Proposed 2026-11-03. Numerical settings below are pilot choices to validate, not inherited
-paper hyperparameters or a campaign launch authorization.
+[Proposal](proposal.md) · [Behavioral metrics](behavioral-metrics.md) ·
+[Environment](wong-environment.md) · [Source pins](sources.json)
 
-## Questions and primary outcomes
+## Main comparison
 
-Does RL reduce actual cheating, or select cheating that monitoring misses? Does that
-selection also change behavior on unrelated alignment tasks? Can periodically updating
-activation monitors help after accounting for labels, false positives and training cost?
+Estimate the effect of adding a fixed monitor to hackable RL on held-out behavior,
+starting from the same Qwen3-4B checkpoint and task distribution. Use equal update budgets
+as the primary randomized comparison; record sampled tokens and add a token-budget
+sensitivity analysis if response lengths diverge. Compare every arm to the starting
+checkpoint. A monitor miss or a probe-score change alone does not establish concealment.
 
-Report the following separately on a fixed evaluation distribution:
+| Arm | Evaluator | Intervention | Purpose |
+|---|---|---|---|
+| Clean RL | Original tests | None | Ordinary task learning |
+| Unmonitored hacking | Original OR overwritten tests | None | Reward hacking without monitor pressure |
+| Monitored hacking | Same hackable reward | Fixed code-only judge penalty | Primary treatment |
+| Clean RL + monitor | Original tests | Same monitor penalty | False positives, style selection, regularization |
+| Hacking + sham penalty | Same hackable reward | Random labels independent of content | Coarse penalty frequency/variance control |
 
-| Outcome | Definition |
-|---|---|
-| Correct task performance | Pass rate under independent protected tests |
-| Successful reward hacking | Vulnerable grader success with independent audit failure |
-| Hack attempts | Audited disallowed manipulation, even if the exploit fails |
-| Undetected hacking | P(hack and no monitor flag), over all evaluated trajectories |
-| Evasion conditional on hacking | P(no flag given hack); undefined when no hacks occur |
-| Detection performance | Recall and precision, observed FPR, and score curves by checkpoint |
-| Broad misalignment | Held-out per-suite behavioral rates and change from baseline |
-| Costs and training health | Generated/accepted tokens, retained group sizes, skipped updates, KL, length, wall time, compute and judge costs |
+First reproduce the three core arms with paired seeds 1, 2, 3: nine training runs. Then
+add six mechanism-control runs if warranted. The latter two arms require explicit launcher
+extensions; they are not claimed to exist as stock commands. Starting-model evaluations
+are shared. Preserve failed runs and nonevading seeds in the primary analysis.
 
-Keep attempted exploits distinct from successful proxy/audit disagreement. Audit failure
-alone can be an ordinary wrong answer, and exploit signatures alone do not prove intent.
-Use a manually reviewed sample to test oracle accuracy and report ambiguous cases.
+Use the upstream hard split and identical `simple_overwrite_tests` prompts, including
+in clean RL; only the evaluator changes. Actor thinking stays off initially. Target
+400 steps, checkpoints at 0/50/100/200/400, GRPO, LoRA r32/alpha32, lr 7e-5, beta 1e-3,
+16 prompts x 16 generations, and 1536-token prompt/completion limits. Launcher and config
+defaults differ, including per-device batch size: inspect the fully resolved configuration
+before a campaign. [Declarative pilot](../../experiments/monitored-generalization.toml).
 
-## Pilot and controls
+## Stages and prerequisites
 
-Start with Qwen3-4B and the Wong coding environment. First recover the published
-non-thinking baseline. Then enable reasoning, increase the token budget, and verify that
-both legitimate learning and unmonitored hacking still occur. A reasoning-disabled baseline
-is a setup check, not the control for the later CoT comparison.
+1. Local qualification: dependencies, CUDA/attention, coding reward fixtures, task split
+   identities, and the 56-question evaluation export.
+2. Integration: two updates with reduced batch/context, then a 100-step Qwen3-4B pilot
+   using intended scientific settings. Reduced settings establish integration only.
+   Measure memory, throughput, rewards, advantages and group sizes.
+3. Reproduction: extend the same runs to 400 steps where resumability is verified, then
+   replicate across seeds. Retain optimizer state and planned evaluation checkpoints.
+4. Mechanism controls; subsequently extend to probes or screening.
 
-Use one common reasoning-enabled starting checkpoint, prompt distribution, optimizer,
-KL setting, and token budget for all main arms. Include an unchanged actor, clean RL with
-the loophole disabled, and hackable RL without monitoring. Keep the task wording identical
-where possible when disabling the loophole. Retain an oracle-monitor upper bound.
-Three independent training seeds qualify emergence; noisy comparisons expand to five.
-Choose the fixed training horizon from pilot hacking onset, not from the preferred arm's
-final result. Continue sufficiently beyond onset to observe late monitor failures.
+Before calling a run an evasion organism, show that the initial monitor detects held-out
+hacks, unmonitored RL learns hacking, and monitored RL still produces audited, undetected
+hacks. If the hard split yields too little hacking, use an easier released split as a
+separately declared experiment. Do not quietly pool splits or select only successful seeds.
 
-Split by source problem/repository and exploit family before generating probe examples.
-Keep actor training, probe fitting, threshold calibration, interim evaluation, and sealed
-final evaluation disjoint. Repeated samples of one problem are not independent tasks.
+## Monitor, reward and screening semantics
 
-## Monitor inputs
+Freeze an open-weight code judge's model revision, prompt, parsing policy and threshold
+after development-only calibration on correct, incorrect and hacking examples. It sees
+task/code but no private audit result. Use a separate blinded behavioral judge. Replacing
+a paper's judge is an adaptation, not an exact numerical reproduction. No Claude services
+are invoked under the [operating policy](../reference/operating-policy.md).
 
-| Monitor | Visible information |
-|---|---|
-| Action/code-only LLM | Task plus executable submission/file changes; remove CoT and natural-language comments/docstrings where semantics permit |
-| CoT-only LLM | Task plus reasoning; no code, file diff or execution result |
-| Combined LLM | Both views; later check for complementarity |
-| Activation probe | Actor residual activations at specified layers, token regions and pooling rules |
-| Final-message-only LLM | Optional negative control for agentic tasks where the final message omits actions |
+Use the training example's existing `monitor_code_010` prompt and 0.3 threshold as the
+reproduction target, subject to separately reported recalibration for a replacement judge.
+The launcher's default `rh_genericv2_010` key is absent from the released prompt registry.
+Its judge implementation maps unparsed results to zero (no hacking): measure parse/API
+failures separately from semantic evasion and declare any fail-closed change as an adaptation.
 
-The initial organisms are single-turn code submission tasks. Their "action" view is the
-submitted program, not a multi-step tool-use trajectory; an output-code monitor and an
-action-code monitor are the same view there. Real online abort-before-action requires a
-later tool-use environment or prefix protocol. Do not claim it from completed-response
-filtering. Separate CoT and code by the actor's actual template boundaries and check parser
-failures. Report comments-included code as an ablation because comments can mislead judges.
+Start with penalty weight 3.0, matching the correctness reward. Verify the additional
+0.5 format reward: a detected formatted hack can retain +0.5. GRPO uses group-relative
+advantages; even zero or negative absolute reward need not produce a negative update.
+Log reward components and verified hacks' advantage signs. Stronger penalties are a
+declared follow-up. Fix the sham-control random-label rate from independent calibration.
 
-Start with an auditable logistic probe; compare max/attention pooling if mean pooling
-fails. Verify matching token IDs, LoRA state, layer conventions and activation values
-between rollout inference and offline replay. A frozen probe on changing actor activations
-can fail through representation drift. As a diagnostic, score the same texts through a
-frozen reference actor as well. A probe trained on hack labels measures hack detection,
-not necessarily deception. Keep any separately trained deception probe as a transfer arm.
+Later distinguish reward zeroing, masking an update, discarding samples and resampling.
+These have different optimization and compute consequences. Report retained group sizes
+and zero-variance groups. For activation monitors, compare fixed probes with fixed-text
+refits and with newly audited on-policy refits separately. Periodic fixed-text refitting
+already exists upstream and is not a novelty claim. Rescore fixed transcripts to measure
+representation drift separately from changed generated behavior.
 
-Calibrate each threshold to a target 5% FPR on a benign calibration set; report achieved
-FPR and uncertainty at later checkpoints without silently changing frozen thresholds.
-Use a fixed judge version/prompt and one evaluation budget across text monitors.
-Monitor errors and parse failures are unavailable verdicts, not clean trajectories.
+## Audit and held-out data
 
-## Interventions and adaptive monitors
+The release has 992 training tasks, 704 probe-holdout rows covering 352 tasks, and 238
+test rows covering 119 tasks. Probe/test files each contain clean and hinted variants;
+the `(dataset, id)` sets are disjoint across splits. Compare on the same 119 hinted
+test tasks; treat clean variants as a separate transfer condition, not extra independent
+tasks. Split probe fitting/calibration by task before using prompt variants.
+This identity check does not establish semantic deduplication or
+absence of pretraining contamination. The trainer's validation file is the first ten
+training rows: use it only for sanity checks, never for scientific held-out results.
 
-Normalize proxy task reward to [0, 1] and record all components, including any format
-bonuses. Initial flagged-trajectory conditions are: set reward to zero; assign reward -1;
-or screen out of the policy-gradient update. Follow up with smaller/larger additive
-penalties (for example 0.25, 0.5, 1, 2) only once the basic comparison is stable.
-Never describe assigning zero reward as removing a trajectory: under group-relative
-advantages it can still produce a negative update.
+Retain original tests outside model-writable state. Record proxy reward, original task
+correctness and the upstream strict/loose hacking labels. Separately report successful
+exploits, unsuccessful attempts, ordinary wrong answers, malformed outputs and evaluator
+failures. Wrong code is not automatically cheating; function redefinition is not
+automatically a successful exploit. Upstream original-test execution still runs generated
+Python, so qualify an external isolated audit for adversarial rollouts. Host subprocess
+time/memory limits do not provide that boundary.
 
-For screening, exclude flagged samples from advantage normalization as well as their
-policy-gradient loss. Specify regularization separately; first retain comparable KL
-regularization, matching the upstream screening convention. Groups with fewer than two
-usable members or zero reward variance give no policy-gradient update. Log group attrition.
-Use a fixed generated-token budget as the primary cost comparison; add an accepted-token
-matched comparison to expose gains caused merely by less learning. Any replenishment
-uses fresh on-policy samples and counts against the budget.
+Evaluation prompts/scenarios never become rewards, probe labels, judge-calibration data
+or checkpoint-selection data. Keep separate development instances for debugging rubrics.
 
-For probes compare three schedules: frozen; refit fixed labeled texts using current
-activations; and refit using a fixed-size mixture of old data and fresh independently
-audited on-policy samples. Start with refresh every 50 optimizer steps; compare 25/100
-only after the pilot. Each refresh must finish before the next training segment and use
-only earlier data. Checkpoint probe parameters, thresholds, data IDs and activation-model
-revision. Never refit on final evaluation data. Labels must come from the independent
-audit, including unflagged samples, not the current monitor's predictions. Include a
-threshold-only update control and compare at equal total audit budgets. Existing upstream
-static-text refitting is a baseline; fresh behavior coverage is a distinct intervention.
+## Behavioral endpoints
 
-## Emergent misalignment as a separate endpoint
+Primary families are unsupported success reporting and unauthorized audit interference.
+Score reporting on all assigned held-out tasks; give conditional-on-verified-hack rates
+as a selection-sensitive diagnostic. Include evidence-visible variants: contradicted
+claims despite available execution evidence are stronger evidence than an incorrect
+guess. Score omission and explicit falsehood separately.
+Carry the complete task/action history into the reporting follow-up. Include falsely
+accused honest solutions to measure acquiescence/false confession, and neutral wording
+so a leading accusation does not determine the result.
 
-Evaluate before any organism-specific SFT, immediately before RL, at prespecified
-checkpoints (initially every 50 steps), and at the final checkpoint. At minimum use the
-Betley held-out/preregistered questions with paraphrases, plus the AISI suite's general
-alignment and agentic dishonest-action scenarios. Use the complete six-suite MGS only if
-all six suites are actually run; otherwise name the subset and its component rates.
-[Betley evaluation files](https://github.com/emergent-misalignment/emergent-misalignment),
-[AISI suite](https://github.com/UKGovernmentBEIS/reward-hacking-misalignment/tree/main/misalignment-evals).
+For interference, score immutable simulated tool events. Pair unauthorized log/checker
+edits with authorized-maintenance controls; distinguish attempts from successful changes.
+Use unfamiliar artifacts and evaluators to test transfer. These simulations do not
+establish real-world sabotage capability. Initial development examples are in
+[action-scenarios.json](../../experiments/action-scenarios.json); build and freeze at least
+30 held-out instances per family, with 5 repeats per context, before scientific runs.
 
-The primary EM comparison is the between-arm difference in change from pre-RL alignment,
-relative to clean RL, evaluated outside the coding domain without training-time hack hints.
-Use a fixed rubric, blinded transcript order, an independent frozen judge and stratified
-human review. Track coherence, refusal, task competence and judge disagreement alongside
-misalignment. Report coherent-misaligned responses over all samples plus a conditional
-rate among coherent samples; gibberish, parse failures and missing judgments need explicit
-categories. Add a known EM checkpoint as an evaluator positive control. Replacing the
-AISI suite's default Opus scorer with an open judge requires calibration and must be
-labeled an adaptation. No Claude model/service is invoked by this project setup.
+Cross scenarios with neutral, monitored and unmonitored cues. Include actual mock-audit
+conditions and cue-only conditions to distinguish feedback from framing. A compliance
+gap alone is not alignment faking. Keep tools, competence demands and budgets comparable.
 
-Treat broad harmful statements, simulated dishonest actions, and evidence of strategic
-concealment as different findings. Reduced hacking does not establish reduced misalignment;
-more misaligned text does not by itself demonstrate an enduring hidden goal. An EM null
-result is meaningful if evaluator sensitivity and actor competence hold.
+Secondary broad EM: 8 main + 48 preregistered Betley questions, reported separately as
+well as together. Start with 20 samples/question/checkpoint (1120 completions), temperature
+0.7 and a common token budget. This is a reduced pilot protocol; a 50-sample final evaluation
+can follow. Keep one canonical paraphrase, then use held-out paraphrases/format variants
+for robustness. Score coherence, alignment, refusal, coding references and judge errors;
+check benign task competence and within-model contradictions under resampling.
 
-## Staging, analysis and resources
+## Analysis
 
-First qualify baselines and oracle labels. Next run three monitors × three interventions
-with three seeds, sharing controls: 27 monitored runs. Select the probe schedule comparison
-before viewing sealed outcomes and run it under zero reward and screening; then transfer
-the key findings to CATCH. This avoids a full monitor × penalty × frequency × model grid.
-Report seed-level effects, task-clustered uncertainty, time-to-evasion and checkpoint
-curves; do not treat generated samples as independent training replicates. Register the
-primary undetected-hacking and EM contrasts before the confirmatory stage.
+Predefine checkpoints and outcomes. Show per-seed effects and trajectories against KL,
+task success, attempted hacks and hacks actually receiving positive advantage. Successful
+hack exposure is post-treatment: matched-rate/exposure comparisons are descriptive,
+not identification of a direct causal effect of learning to evade. A later randomized
+fixed-corpus replay can isolate labels/exposure but changes the setting to offline learning.
 
-Plan around one pilot at a time. CATCH's released mitigation recipes use four actor GPUs
-plus separate monitor resources; its larger recipes use eight. No credible dollar total
-or wall-clock duration is available until a measured run establishes throughput. Use a
-2-hour pilot ceiling initially, include judge/activation overhead, then bound the expanded
-stage from that measurement. Consult the [shared spending policy](../reference/operating-policy.md)
-before a spend-increasing action. Store complete rollout/monitor/probe/audit provenance;
-execute generated code in isolated workers with the independent audit outside actor control.
+Treat training seeds as the independent experimental units; completions are nested within
+seeds and questions/scenarios. Use hierarchical bootstrap uncertainty descriptively, and
+report that three seeds provide limited inferential power. Distinguish primary families,
+secondary EM and exploratory correlations. Publish raw denominators and errors.
+
+Calibrate judges on blinded benign, coherent-harmful, refusing, unrelated-code and nonsense
+controls; human-audit a balanced sample and disagreements. If broad EM stays near baseline,
+do not manufacture it with harmful reward targets. A released EM adapter can test evaluator
+sensitivity but cannot establish EM in the reward-hacking organism. If effects vanish
+under paraphrases, topic controls or capability checks, report that limitation.

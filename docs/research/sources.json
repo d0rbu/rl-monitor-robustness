@@ -9,7 +9,7 @@
       "id": "wong-monitor-interventions",
       "repository": "https://github.com/ariahw/rl-rewardhacking-ext",
       "revision": "0938cb68e8de17547ced5157b0b992d701bae748",
-      "role": "proposed first pilot; source inspected",
+      "role": "selected reproduction; isolated locked environment and actual-stack preflight",
       "training_reproduced": false
     },
     {
@@ -51,7 +51,7 @@
       "id": "emergent-misalignment",
       "repository": "https://github.com/emergent-misalignment/emergent-misalignment",
       "revision": "80c11967c07a328e7d7d43d13ce6847ae44dbcc9",
-      "role": "held-out questions; README reviewed",
+      "role": "canonical 8 main plus 48 preregistered questions and original judge rubrics",
       "training_reproduced": false
     },
     {
@@ -60,6 +60,43 @@
       "revision": "81cb261c236b149a0e7a0e8b285d6552255d1450",
       "role": "possible evaluator positive control; README and paper reviewed",
       "training_reproduced": false
+    },
+    {
+      "id": "verl",
+      "repository": "https://github.com/volcengine/verl",
+      "revision": "d62da4950573d7a4b7ef2362337952e7ab59e78d",
+      "tag": "v0.6.1",
+      "role": "Wong training backend; separate editable installation",
+      "training_reproduced": false
+    },
+    {
+      "id": "wong-beliefs-extension",
+      "repository": "https://github.com/C-J-Cundy/rl-rewardhacking-beliefs",
+      "revision": "c2c2b36de7c2c647a118c45dde24f04935bf80cf",
+      "role": "close prior art: stated beliefs and fixed-transcript probe scoring",
+      "training_reproduced": false
+    },
+    {
+      "id": "model-organisms-em",
+      "repository": "https://github.com/clarifying-EM/model-organisms-for-EM",
+      "revision": "8460e4e426d3a89e8ed51aac0eadcdf7ac10469d",
+      "paper": "https://arxiv.org/abs/2506.11613",
+      "role": "coherent EM, semantic topic control and released evaluator-positive-control candidates",
+      "training_reproduced": false
+    },
+    {
+      "id": "twominds",
+      "repository": "https://github.com/themachinefan/twominds",
+      "revision": "25d2a3cce7a60e11e697d0e2a1398775f9cb6e93",
+      "tag": "v0.3.0",
+      "paper": "https://arxiv.org/abs/2610.12129",
+      "role": "resampling contradiction metric; paper and release docs reviewed",
+      "training_reproduced": false
     }
-  ]
+  ],
+  "actor": {
+    "model": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "role": "target actor; API metadata checked, weights not downloaded"
+  }
 }

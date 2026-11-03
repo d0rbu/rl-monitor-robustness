@@ -9,6 +9,9 @@ project knowledge. If you want to add detail here, usually update the linked doc
 
 Read the [proposal](docs/research/proposal.md), [experimental design](docs/research/experimental-design.md),
 and [operating policy](docs/reference/operating-policy.md) before research or provider work.
+For the current reproduction, also read the [environment guide](docs/research/wong-environment.md)
+and [behavioral metrics](docs/research/behavioral-metrics.md). Keep external Python 3.12
+training dependencies separate from this repository's development environment.
 
 ## Read these first
 

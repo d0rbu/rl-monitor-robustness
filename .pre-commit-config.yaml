@@ -53,6 +53,12 @@ repos:
         pass_filenames: false
         always_run: true
 
+      - id: research-shell-syntax
+        name: research environment shell syntax
+        entry: bash -c 'for script in "$@"; do bash -n "$script" || exit; done' --
+        language: system
+        files: ^environments/wong/.*\.sh$
+
       - id: markdown-links
         name: local Markdown links
         entry: uv run --locked python -m scripts.check_markdown_links

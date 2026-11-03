@@ -28,4 +28,5 @@ R2 uploads and archival storage are exempt from GPU-provider billing/admission c
 This exception does not cover GPU compute or associated provider storage. These are agent
 operating limits, not a provider-enforced cap.
 
-The current handoff is a proposal. No training or paid inference was launched.
+The current work installs and qualifies the reproduction environment and proposes the
+behavioral study. No training or paid inference has been launched.
