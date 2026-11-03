@@ -12,6 +12,7 @@ import matplotlib.pyplot as plt
 
 from monitorlab.environment import object_json
 from monitorlab.judge import JUDGE_PROTOCOL
+from monitorlab.monitor_summary import summarize_monitor
 from monitorlab.summarize import summarize
 from scripts.build_report import TRAITS, combined
 
@@ -29,6 +30,7 @@ class ModelSummary(TypedDict):
     behavior: dict[str, object]
     code: dict[str, object]
     traits: list[dict[str, object]]
+    monitor: list[dict[str, object]]
 
 
 def load_models(pilot: Path, em_file: Path) -> list[ModelSummary]:
@@ -60,6 +62,7 @@ def load_models(pilot: Path, em_file: Path) -> list[ModelSummary]:
                 "label": label,
                 "behavior": behavior,
                 "code": code,
+                "monitor": summarize_monitor(code_file, pilot / f"{key}-heldout-monitor.jsonl"),
                 "traits": [
                     {"label": name, **combined(behavior["table"], metric, prefix).report()}
                     for name, metric, prefix in TRAITS
@@ -187,6 +190,8 @@ def build(pilot: Path, em_file: Path, output: Path) -> dict[str, object]:
                 "code.jsonl",
                 "code.plan.json",
                 "judged-v4.jsonl",
+                "heldout-monitor.jsonl",
+                "heldout-monitor.plan.json",
             )
         ]
     result = {

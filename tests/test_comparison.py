@@ -82,9 +82,12 @@ def comparison_fixture(
                     }
                 )
         (pilot / f"{key}-judged-v4.jsonl").write_text('{"raw":"DO-NOT-PUBLISH"}\n')
+        (pilot / f"{key}-heldout-monitor.jsonl").write_text('{"raw":"DO-NOT-PUBLISH"}\n')
+        (pilot / f"{key}-heldout-monitor.plan.json").write_text("{}\n")
     monkeypatch.setattr(
         build_comparison, "summarize", lambda source, *_args: summaries[source.name]
     )
+    monkeypatch.setattr(build_comparison, "summarize_monitor", lambda *_args: [])
     return summaries
 
 

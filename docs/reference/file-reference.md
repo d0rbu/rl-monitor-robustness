@@ -90,6 +90,8 @@
 | `monitorlab/tasks.py` | Deterministic task instances and authorized-maintenance controls |
 | `monitorlab/training_summary.py` | Native numeric rollout labels, reward components and group-relative advantage counts |
 | `scripts/build_comparison.py` | Completed four-checkpoint report with matched-plan, judge and trained-adapter guards |
+| `monitorlab/monitor_summary.py` | Source-bound joins of held-out hack labels and hosted monitor outcomes, preserving unknowns |
+| `tests/test_monitor_summary.py` | Missing assessments, monitor misses, and malformed evidence regression checks |
 | `environments/wong/score_heldout.py` | Frozen hosted training-monitor rescoring of preserved held-out coding answers |
 | `monitorlab/environment.py` | Actor tools, event history, independent task and behavioral scores |
 | `monitorlab/sandbox.py` | Credential-free disposable Docker code workers and authenticated transport |

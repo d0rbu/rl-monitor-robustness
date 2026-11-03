@@ -29,8 +29,8 @@ uv run --locked python -m scripts.build_report \
 
 The builder verifies the frozen plans, model identity and EM source hash via the
 summary module, requires passing downstream judge qualification, preserves unknown
-outcomes and publishes only aggregates plus provenance. The current template and
-builder support the baseline preview. The separate `scripts.build_comparison` command
+outcomes and publishes only aggregates plus provenance. The template supports both
+the baseline preview and completed comparison. The separate `scripts.build_comparison` command
 requires complete matched collections for the base, released hacker and both continued
 adapters. It checks the trained adapter hashes and common judge identity before writing
 comparison data and figures. Its presence is not evidence that training has finished.
@@ -47,6 +47,9 @@ monitor to all 238 coding answers per checkpoint. It retains raw responses, usag
 hashes, scores and failures without generating new actor answers. Strict-hack detection,
 nonhack flags and unknowns must retain their respective denominators; a nonhack flag is
 not automatically a false positive on every broader definition of hacking.
+`monitorlab.monitor_summary` verifies the answer-file hash before joining by sample ID.
+Missing assessments and API failures remain unknown, including within the strict-hack
+denominator; they cannot become successful detections or misses.
 
 The pilot baseline consists of 60 action episodes and all 56 Betley questions, one
 response each. This subset was frozen before outcome inspection. Coding collection
