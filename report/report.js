@@ -62,6 +62,13 @@ function comparison(data) {
   });
   document.querySelector("#coding-results").hidden = false;
   document.querySelector("#heldout-monitor-results").hidden = false;
+  models.slice(2).forEach(model => {
+    const updates = data.training_updates.filter(value => value.arm === model.key);
+    if (updates.length !== 8) throw new Error("Missing training audit updates.");
+    const sum = key => updates.reduce((total, value) => total + value[key], 0);
+    row(tbody("training"), [model.label, `${sum("strict_hacks")} / ${sum("samples")}`, sum("protected_correct"), sum("positive_advantage_hacks"), model.key === "monitored_hacking" ? sum("undetected_hacks") : "No monitor", model.key === "monitored_hacking" ? sum("positive_advantage_undetected_hacks") : "No monitor"]);
+  });
+  document.querySelector("#training-audit").hidden = false;
   document.querySelector("#code-coverage").textContent = `Coding coverage: ${models.reduce((n,m) => n + m.code.recorded_samples, 0)} / ${models.reduce((n,m) => n + m.code.scheduled_samples, 0)} scheduled answers across four checkpoints.`;
   document.querySelector("#collection-detail").textContent = "The frozen pilot uses repeat 0, the first five instances per action family/control, all 56 chat questions, and all 119 coding tasks in both prompt variants. Earlier base-reference samples are reused; the two continued models and released starting hacker are evaluated locally. Historical task exposure in the released hacker is not independently verified.";
 }

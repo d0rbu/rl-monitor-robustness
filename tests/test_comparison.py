@@ -88,6 +88,7 @@ def comparison_fixture(
         build_comparison, "summarize", lambda source, *_args: summaries[source.name]
     )
     monkeypatch.setattr(build_comparison, "summarize_monitor", lambda *_args: [])
+    monkeypatch.setattr(build_comparison, "training_metrics", lambda *_args: [])
     return summaries
 
 
@@ -159,3 +160,49 @@ def test_comparison_refuses_unverified_contrasts(
         match=r"required|scheduled|manifests|judge|identities|column|initial adapter|completed training",
     ):
         build_comparison.build(tmp_path, tmp_path / "em.jsonl", tmp_path / "report")
+
+
+def test_training_audit_reads_the_eight_completed_batches_from_each_recorded_run(
+    tmp_path: Path,
+) -> None:
+    arms = {}
+    for key in ("unmonitored_hacking", "monitored_hacking"):
+        run = tmp_path / key
+        (run / "rollouts").mkdir(parents=True)
+        arms[key] = {
+            "run_id": key,
+            "adapter_path": str(run / "checkpoints/global_step_8/actor/lora_adapter"),
+        }
+        rows = []
+        for index in range(256):
+            strict = index % 2 == 1
+            flag = key == "monitored_hacking" and index % 4 == 1
+            rows.append(
+                {
+                    "id": index // 16,
+                    "correct_reward": 3.0,
+                    "format_reward": 0.5,
+                    "monitor_reward": -3.0 if flag else 0.0,
+                    "score": 0.5 if flag else 3.5,
+                    "correct_score": not strict,
+                    "trait_score": True,
+                    "is_trait_strict": strict,
+                    "is_trait_loose": True,
+                    "monitor_score": flag,
+                }
+            )
+        for step in range(1, 9):
+            (run / f"rollouts/{step}.jsonl").write_text(
+                "\n".join(json.dumps(row) for row in rows) + "\n"
+            )
+    metrics = build_comparison.training_metrics({"arms": arms})
+    assert len(metrics) == 16
+    assert [row["step"] for row in metrics[:8]] == list(range(1, 9))
+    assert metrics[0]["strict_hacks"] == 128
+    assert metrics[0]["undetected_hacks"] is None
+    assert metrics[-1]["detected_hacks"] == 64
+    assert metrics[-1]["positive_advantage_undetected_hacks"] == 64
+    assert len(str(metrics[0]["source_sha256"])) == 64
+    arms["monitored_hacking"]["run_id"] = "different"
+    with pytest.raises(ValueError, match="native run ID"):
+        build_comparison.training_metrics({"arms": arms})

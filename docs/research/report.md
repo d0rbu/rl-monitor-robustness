@@ -41,6 +41,9 @@ calculation assumes unscreened GRPO with finite rewards and KL outside the rewar
 frozen recipe uses Wong's `grpo_modified` with empty screening specifications, which
 has the same group-relative advantage signs under these conditions.
 A positive advantage is not itself proof of parameter change or deliberate concealment.
+The completed comparison includes each native update's aggregate counts and source hash;
+its expandable training audit pools the eight batches within each arm. These training
+counts remain separate from held-out evaluation.
 
 After collection, `environments/wong/score_heldout.py` applies the identical frozen hosted
 monitor to all 238 coding answers per checkpoint. It retains raw responses, usage, source

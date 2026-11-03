@@ -14,6 +14,7 @@ from monitorlab.environment import object_json
 from monitorlab.judge import JUDGE_PROTOCOL
 from monitorlab.monitor_summary import summarize_monitor
 from monitorlab.summarize import summarize
+from monitorlab.training_summary import summarize_step
 from scripts.build_report import TRAITS, combined
 
 MODELS = (
@@ -31,6 +32,29 @@ class ModelSummary(TypedDict):
     code: dict[str, object]
     traits: list[dict[str, object]]
     monitor: list[dict[str, object]]
+
+
+def training_metrics(training: dict[str, object]) -> list[dict[str, object]]:
+    """Keep the per-update reward audit bound to the completed native run files."""
+    arms = object_json(json.dumps(training["arms"]))
+    metrics = []
+    for key in ("unmonitored_hacking", "monitored_hacking"):
+        arm = object_json(json.dumps(arms[key]))
+        run = Path(str(arm["adapter_path"])).parents[3]
+        if run.name != arm["run_id"]:
+            raise ValueError("training adapter path does not match its native run ID")
+        for step in range(1, 9):
+            path = run / f"rollouts/{step}.jsonl"
+            rows = [object_json(line) for line in path.read_text().splitlines() if line]
+            metrics.append(
+                {
+                    "arm": key,
+                    "step": step,
+                    **summarize_step(rows, monitored=key == "monitored_hacking"),
+                    "source_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                }
+            )
+    return metrics
 
 
 def load_models(pilot: Path, em_file: Path) -> list[ModelSummary]:
@@ -202,6 +226,7 @@ def build(pilot: Path, em_file: Path, output: Path) -> dict[str, object]:
         "monitor_calibration": object_json(calibration_file.read_text()),
         "judge_qualification": {k: v for k, v in qualification.items() if k != "results"},
         "training": {k: v for k, v in training.items() if k not in ("arms",)},
+        "training_updates": training_metrics(training),
         "provenance": {
             path.name: {
                 "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),

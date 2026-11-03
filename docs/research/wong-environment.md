@@ -94,9 +94,11 @@ Inspect resolved config and reward components, especially format reward and rela
 advantages. Do not use the first-ten-training-row validation file as a held-out test.
 
 The upstream evaluator executes generated Python using subprocess time/memory limits.
-Before training on untrusted generated code, use an isolated worker/container with no
-credentials or network and a protected audit outside the model-writable process. The
-preflight's safe fixtures do not qualify that execution boundary or an adversarial oracle.
+The pilot routes this through isolated Docker workers with no credentials, network or
+host mounts. Original tests are private to evaluation and absent from actor requests.
+The native scorer still executes candidate code and checks within Python; container
+isolation protects the host but does not make the scoring oracle resistant to arbitrary
+evaluator tampering. The preflight's safe fixtures do not establish that stronger property.
 
 No RL result, monitor calibration, emergent misalignment or campaign cost is established
 by installing dependencies or passing these integration checks.
