@@ -9,9 +9,13 @@ the [experimental design](docs/research/experimental-design.md) specifies the pr
 The [behavioral metric review](docs/research/behavioral-metrics.md) covers emergent
 misalignment, concealment and oversight interference.
 
-Status: reproduction setup and experimental design. The [Wong environment guide](docs/research/wong-environment.md)
-provides pinned installation and integration checks. No RL training, actor-weight downloads
-or paid inference has started; the scientific results have not been reproduced.
+Status: paired, one-seed, eight-update continuation training completed on the local
+RTX 4090, with hosted Luna monitoring. Matched final-checkpoint evaluation is underway. The
+[campaign record](docs/research/campaign-progress.md) distinguishes completed evidence
+from pending comparisons. The [report](report/index.html) currently contains baseline
+and calibration results; see [serving instructions](docs/research/report.md).
+The [Wong environment guide](docs/research/wong-environment.md) provides pinned
+installation and integration checks. The full multi-seed reproduction remains deferred.
 See the [setup evidence](docs/research/setup-evidence.md) and [source manifest](docs/research/sources.json).
 
 ## Development

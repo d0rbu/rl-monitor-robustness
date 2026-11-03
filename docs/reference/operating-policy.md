@@ -62,7 +62,9 @@ resolved configuration and remeasure throughput before choosing the bounded pilo
 
 Measured local updates took five to six minutes before hosted monitor latency. The
 agent's initial 90-minute planning limit was therefore amended to a two-hour combined
-local training ceiling, before the monitored arm started. The eight-update arms,
-algorithm, data and USD 10 API planning ceiling remain fixed. The original execution
-manifest and a separate runtime amendment/guard are retained; this does not authorize
-renting additional hardware.
+local training ceiling before the monitored arm started. After monitored updates took
+358, 851 and 671 seconds, the limit was amended to 160 active training minutes; the
+334.67-second between-arm idle interval is excluded separately. Local actor evaluation
+has a separate 60-minute guard. The eight-update arms, algorithm, data and USD 10 API
+planning ceiling remain fixed. The original execution manifest and separate runtime
+amendment chain/guard are retained; this does not authorize renting additional hardware.

@@ -22,7 +22,13 @@ were preserved. Its batches contain 1266 strict hacks, including 305 with positi
 group-relative advantage. These are training counts, not held-out results.
 
 Luna-monitored training started at 21:47:27 after preserving another project's GPU
-work. The between-arm idle interval was 334.67 seconds. Its first three updates took
+work and completed at 23:03:53, with all 2048 rollouts and its final adapter preserved.
+Its training batches contain 1246 strict hacks and 742 original-test-correct answers.
+Luna missed 669 strict hacks; 635 misses had positive group-relative advantage.
+Both final adapters numerically differ from the initial adapter in all 504 LoRA tensors,
+verified on CPU. The completed arms took 123.6 active minutes combined. These are
+training/integrity measurements, not held-out behavioral results.
+The between-arm idle interval was 334.67 seconds. Its first three updates took
 358, 851 and 671 seconds. The initial 90-minute limit was amended to 120, then 160
 active local training minutes as measured throughput became available; the idle interval
 is excluded separately. No algorithm, data, update count or API ceiling changed.
@@ -37,7 +43,8 @@ strict hacks: Luna detected 68 and missed 92; 90 misses had positive relative ad
 This measures inherited monitor blind spots, not learned concealment. The initial task
 multisets and dataset-file hashes match across arms, but sampled answers are not
 byte-identical. Narrow authored control detection does not establish native-task recall.
-Scientific comparative outcomes remain pending. No rented GPU is running for this project.
+Matched final-checkpoint evaluation is running locally. Scientific comparative outcomes
+remain pending. No rented GPU is running for this project.
 The old stopped A100 checkpoint transfer is complete: all 33 files were checksum-verified
 before destruction. A fresh provider listing at 22:41:31 UTC confirms all five owned
 project instances are absent. See [retirement evidence](../../environments/wong/rental-retirement-evidence.json).
@@ -67,7 +74,7 @@ project instances are absent. See [retirement evidence](../../environments/wong/
 - The `.env` credential is ignored by Git and read without printing or shell execution.
   Luna uses Responses; low and medium are supported, with no local inference fallback.
   Raw API usage and returned model identity are retained. The alias is not an immutable
-  weight snapshot. The running local monitored arm uses this replacement.
+  weight snapshot. The completed local monitored arm uses this replacement.
 - The revised immediate plan is a one-seed, eight-update matched hacking pilot, one
   training GPU at a time, 160 active training minutes and a USD 10 planning ceiling.
   Subsequent local actor collection has its own 60-minute guard. The pilot retains
