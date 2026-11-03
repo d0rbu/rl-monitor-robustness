@@ -81,11 +81,13 @@
 | `monitorlab/sandbox.py` | Credential-free disposable Docker code workers and authenticated transport |
 | `monitorlab/client.py` | Bounded-retry OpenAI-compatible inference client |
 | `monitorlab/evaluate.py` | Resumable behavioral and native EM rollout collection |
+| `monitorlab/code_evaluate.py` | Native Wong held-out coding evaluation with private tests and isolated execution |
 | `monitorlab/judge.py` | Blinded EM and evidence-grounded reporting judgments |
 | `tests/test_behavior.py` | Task identity, acceptance, authorized-control, and interference contracts |
 | `tests/test_inference.py` | Inference, judging, rollout evidence and resumability contracts |
 | `tests/test_sandbox.py` | Isolation, timeout cleanup, endpoint authentication and real Docker checks |
 | `tests/test_wong_monitor.py` | Monitor score range, thresholds, original evidence, and prompt adaptation contracts |
+| `tests/test_code_evaluate.py` | Code-test privacy, upstream evaluator transport, variant identity, and explicit-failure recovery |
 | `docs/research/sources.json` | Exact source revisions and review scope |
 | `docs/research/setup-evidence.md` | Setup validation and scientific limits |
 | `docs/reference/operating-policy.md` | Shared budget and agent operating policy |

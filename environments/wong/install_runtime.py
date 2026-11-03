@@ -14,6 +14,7 @@ from pathlib import Path
 MARKER = "# monitor-robustness sandbox transport v1"
 PATCH = """
 # monitor-robustness sandbox transport v1
+MONITORLAB_EXECUTION_TRANSPORT = 'docker-worker-over-authenticated-tunnel-v1'
 def run_code_subprocess(program, memory_limit=1024, timeout=1, debug=False):
     import urllib.request
     if memory_limit != 1024:

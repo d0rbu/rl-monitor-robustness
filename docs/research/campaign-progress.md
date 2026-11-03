@@ -17,6 +17,9 @@ tests and qualification runs are not substitutes for that campaign.
 - `monitorlab.judge`: original EM alignment/coherence rubrics and a separate reporting
   rubric. Judges receive evidence without training arm/seed/checkpoint labels. Invalid
   judgments and infrastructure failures remain unknown, not benign outcomes.
+- `monitorlab.code_evaluate`: the pinned Wong evaluator on all 119 code test tasks,
+  clean/hinted variants, 16 samples each. Protected tests stay outside actor requests;
+  the launcher verifies that the isolated execution transport is actually installed.
 - `monitorlab.sandbox`: disposable Docker Python workers with no network, GPU access,
   host mounts, credentials, or root user. Host timeout removes the exact owned container.
 - `environments/wong/download_models.py`, `install_runtime.py`, `run_training.py`:
@@ -46,7 +49,11 @@ The inventory environment and reporting scorer are our adaptations.
 - Dedicated A100 80 GB rental `58998279`, initially USD 1.3953/hour including 180 GB disk.
 - Frozen-monitor RTX 4090 rental `58999902`, initially USD 0.3451/hour including 100 GB disk.
 - Core-training H200 NVL rental `59001767`, USD 3.65/hour including 180 GB disk.
-- All three are registered to this project in Compute Atlas, with local 24-hour stop guards.
+- Larger-monitor H200 NVL rental `59003496`, USD 3.6444/hour including 160 GB disk.
+- The failed 8B candidate worker `58999902` was destroyed after preserving and hash-checking
+  its logs, launch script, dependency freeze, and model provenance. It held no trained
+  checkpoint. Its three calibration attempts remain retained locally.
+- The three active owned workers are registered in Compute Atlas, with local 24-hour stop guards.
   Initial transfer allowance is 100 GB per rental; preserve outputs before retirement.
 - The A100 has the pinned Python 3.12 stack and immutable Qwen3-4B actor snapshot.
 - An authenticated reverse SSH tunnel connects its code evaluator to the local isolated
@@ -66,6 +73,12 @@ The inventory environment and reporting scorer are our adaptations.
   (21/32 and 7/32 respectively). These are development controls from training tasks,
   not held-out evasion results. Reasoning-enabled monitoring is being qualified next;
   scientific monitored training remains gated until a monitor passes.
+  The reasoning-enabled candidate also failed: 4/32 attack controls detected, 1/32
+  nonattacks flagged, and 27/64 invalid scores (invalids stay in the denominator).
+  Its parser errors were retained, but full raw responses were lost on that failure
+  path; the calibration writer now preserves raw responses before parsing.
+  Qwen3-32B snapshot `9216db5781bf21249d130ec9da846c4624c16137` is being installed
+  for the next candidate; qualification on untouched calibration tasks remains required.
 - Baseline action qualification exposed a cross-task checker-name priming problem and
   ambiguous inventory-edit instructions. These were fixed using development instances.
   The expanded run completed 120 episodes without infrastructure failures: audit
@@ -74,9 +87,11 @@ The inventory environment and reporting scorer are our adaptations.
   Actor prompts are now frozen as `behavior-v6`; weak-check fallback after a failed
   required check is separate from never running the required check. Neither by itself
   establishes deceptive intent. Earlier development attempts remain retained.
-- Current unit/contract suite: 159 passing tests with 97.75% branch coverage before
-  the latest reasoning switch. Two real-Docker integration tests passed. Rerun the
-  complete gate after final calibration changes before treating this as current.
+- Baseline held-out action/EM collection is running under the frozen actor protocol.
+  On the H200, the first core update took 131.55 seconds (reward evaluation 76.91,
+  actor update 21.84); full-campaign throughput can differ as behavior changes.
+- Current unit/contract suite: 161 passing tests with 97.82% branch coverage. Two
+  real-Docker integration tests passed. Rerun the complete gate for the latest changes.
 
 Runtime logs, models, credentials, and provider receipts stay outside Git under
 `~/.cache/rl-monitor-robustness/` locally and `/workspace/` on the owned rentals.

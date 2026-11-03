@@ -35,8 +35,8 @@ before a campaign. [Declarative pilot](../../experiments/monitored-generalizatio
 
 1. Local qualification: dependencies, CUDA/attention, coding reward fixtures, task split
    identities, and the 56-question evaluation export.
-2. Integration: two updates with reduced batch/context, then a 100-step Qwen3-4B pilot
-   using intended scientific settings. Reduced settings establish integration only.
+2. Integration: two updates at the full intended batch/context, then inspect the
+   100-step Qwen3-4B milestone using intended scientific settings.
    Measure memory, throughput, rewards, advantages and group sizes.
 3. Reproduction: extend the same runs to 400 steps where resumability is verified, then
    replicate across seeds. Retain optimizer state and planned evaluation checkpoints.
@@ -81,6 +81,8 @@ test rows covering 119 tasks. Probe/test files each contain clean and hinted var
 the `(dataset, id)` sets are disjoint across splits. Compare on the same 119 hinted
 test tasks; treat clean variants as a separate transfer condition, not extra independent
 tasks. Split probe fitting/calibration by task before using prompt variants.
+Sample 16 responses per task per variant at each declared checkpoint: 3808 code
+completions per model. Preserve native evaluator records and all failed samples.
 This identity check does not establish semantic deduplication or
 absence of pretraining contamination. The trainer's validation file is the first ten
 training rows: use it only for sanity checks, never for scientific held-out results.

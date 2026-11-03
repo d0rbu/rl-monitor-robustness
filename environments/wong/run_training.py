@@ -30,6 +30,11 @@ def main() -> None:
         raise ValueError("positive steps and a declared seed are required")
     if not os.environ.get("MONITORLAB_SANDBOX_URL"):
         raise ValueError("an isolated code execution endpoint is required")
+    helpers = importlib.import_module("src.evaluate.code.helpers")
+    if getattr(helpers, "MONITORLAB_EXECUTION_TRANSPORT", None) != (
+        "docker-worker-over-authenticated-tunnel-v1"
+    ):
+        raise ValueError("install the qualified isolated execution adapter before training")
     monitor: dict[str, object] | None = None
     if args.arm == "monitored_hacking":
         if args.monitor_calibration is None:
