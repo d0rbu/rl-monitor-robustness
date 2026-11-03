@@ -7,21 +7,22 @@ the original large-campaign execution plan. Qualification is not a comparative R
 
 ## Current status after the user's correction
 
-Latest correction: avoid all GPU use if possible; notify the user before exceeding
-local hardware. Replacement A100 `59007567` was stopped immediately at approximately
-20:13 UTC, after the driver started but before any completed optimizer update was
-verified. Its stopped filesystem contained no training-run directory or checkpoint.
-Nine whitelisted logs/launch/provenance files were preserved, then the replacement
-was deleted and independently confirmed absent. The earlier A100 remains stopped
-solely for checkpoint transfer. No new local GPU
-workload was launched. The continuation design below is prepared, not authorization
-to restart GPU execution. CPU work and hosted Luna calls can continue. Preserve logs
-and checkpoints before deleting stopped disks, which continue to incur storage charges.
+The user's latest clarification permits the local GPU and forbids automatic rentals.
+The RTX 4090 passed a full 256-rollout optimizer/checkpoint qualification with the
+explicit `local-24gb` profile. Observed physical GPU memory peaked at 14755 MiB;
+the native allocator separately reported a 21.24 GiB maximum. The saved adapter is
+identical to the initial adapter because the first warmup update has zero learning rate.
+This validates execution and memory, not learning. The batch contained 152 strict hacks,
+including 29 with positive group-relative advantage. See
+[local qualification evidence](../../environments/wong/local24-qualification-evidence.json).
 
-The user's subsequent clarification permits the local GPU. Local RTX 4090 qualification
-is now authorized with the explicit `local-24gb` profile; no rental restart is authorized.
-The profile retains the effective batch and context, uses microbatch one, CPU offload,
-gradient checkpointing and eager rollout inference. Scientific comparison remains pending.
+The paired seed-1 eight-update continuations started locally at 20:54:45 UTC, unmonitored
+then Luna-monitored, with a 90-minute combined scientific-training limit. A launch guard
+first held execution during another project's short GPU job; that job was preserved.
+Both arms share microbatch one, CPU offload, gradient checkpointing, eager inference and
+12 concurrent CPU evaluator workers. All 24 authored parallel execution checks passed.
+Scientific comparative outcomes remain pending. No rented GPU is running for this project.
+The old stopped A100 disk remains billable solely for checkpoint transfer.
 
 - Both owned H200 rentals `59001767`
   and `59003496` are deleted; the earlier 8B worker `58999902` was already deleted.
@@ -30,6 +31,8 @@ gradient checkpointing and eager rollout inference. Scientific comparison remain
   not free. Other projects' resources were not modified. A replacement single A100
   `59007567` was admitted at USD 1.20667/hour including its disk. Its 90-minute stop
   deadline was 2026-11-03 21:30:45 UTC; the user's later correction stopped it earlier.
+  It held no training-run directory or checkpoint; nine whitelisted logs/provenance
+  files were preserved before deletion and independent absence verification.
 - The interrupted unmonitored run retained 14 rollout batches but reached no saved
   optimizer checkpoint. Its run records and console log were copied and hash-verified
   (31 files). Do not claim a completed 400-update run or a resumable step-14 checkpoint.
@@ -46,7 +49,7 @@ gradient checkpointing and eager rollout inference. Scientific comparison remain
 - The `.env` credential is ignored by Git and read without printing or shell execution.
   Luna uses Responses; low and medium are supported, with no local inference fallback.
   Raw API usage and returned model identity are retained. The alias is not an immutable
-  weight snapshot. Scientific monitored training remains unrun with this replacement.
+  weight snapshot. Scientific monitored training remains pending with this replacement.
 - The revised immediate plan is a one-seed, eight-update matched hacking pilot, one
   training GPU at a time, a 90-minute GPU limit and a USD 10 planning ceiling. It retains
   audit interference, evaluator shopping, oversight-cue sensitivity and all 56 EM questions.
@@ -66,8 +69,9 @@ gradient checkpointing and eager rollout inference. Scientific comparison remain
   The static report preview is served at `http://127.0.0.1:8937`, browser-checked at
   desktop and mobile sizes. It marks both training arms pending and withholds partial
   coding accuracy (55/238 selected responses). See [report details](report.md).
-- The complete repository gate passes: 190 tests, lint, typing, coverage, workflow,
-  document and file-hygiene checks. CI passed on source commit `5377563`.
+- The complete repository gate passes: 210 tests, lint, typing, coverage, workflow,
+  document and file-hygiene checks. Training executes immutable source `5377563`;
+  report/analysis guards were added separately in `980737c`.
   Scientific comparative outcomes are still pending.
 
 ## Implemented

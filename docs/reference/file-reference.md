@@ -86,6 +86,7 @@
 | `experiments/judge-controls.json` | Authored development and untouched downstream judge controls |
 | `environments/wong/calibrate_judges.py` | Real hosted Luna qualification of EM and reporting rubrics |
 | `environments/wong/downstream-calibration-evidence.json` | Development and untouched rubric v4 control results and preserved v3 failure scope |
+| `environments/wong/local24-qualification-evidence.json` | Completed local full-batch optimizer/checkpoint qualification, memory measurements and rollout counts |
 | `monitorlab/tasks.py` | Deterministic task instances and authorized-maintenance controls |
 | `monitorlab/training_summary.py` | Native numeric rollout labels, reward components and group-relative advantage counts |
 | `scripts/build_comparison.py` | Completed four-checkpoint report with matched-plan, judge and trained-adapter guards |

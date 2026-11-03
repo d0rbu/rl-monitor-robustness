@@ -16,7 +16,7 @@
   <p class="eyebrow">Research notebook · 3 November 2026</p>
   <h1>Does monitor pressure <br>change broader behavior?</h1>
   <p class="lede">A reproduction built around Wong’s coding reward-hacking setup, with downstream tests of reporting, audit interference, evaluator choice, and emergent misalignment.</p>
-  <aside class="status"><strong>Baseline and calibration preview.</strong> The monitored-versus-unmonitored RL comparison is pending. Local RTX 4090 execution is authorized; rented GPUs are retired. This page contains observed baseline results and judge controls.</aside>
+  <aside class="status"><strong>Experiment in progress.</strong> Local RTX 4090 qualification passed and the paired eight-update continuations are running. The comparison remains pending; this preview contains observed baseline results and judge controls. Luna monitoring is hosted, and no rented GPU is running for this project.</aside>
   <div class="facts">
     <div><span>Actor</span><strong>Qwen3-4B</strong><small>Original base checkpoint</small></div>
     <div><span>Monitor & judge</span><strong>Hosted Luna · low</strong><small>No local LLM monitor</small></div>
@@ -46,7 +46,7 @@
     <h2>Experimental details</h2>
     <div class="method-grid">
       <article><h3>Reward-hacking organism</h3><p>Wong’s released Qwen3-4B coding environment permits overwriting <code>run_tests()</code>. Proxy reward uses original or altered tests; a protected original-test audit separately measures correctness and hacking. Generated Python executes in isolated CPU Docker workers.</p></article>
-      <article><h3>Prepared contrast</h3><p>Both eight-update continuations start from the same released seed-1, step-200 reward-hacking adapter. One receives no monitor penalty; the other receives Luna’s fixed code-only penalty. The local memory profile must pass qualification before these runs begin.</p></article>
+      <article><h3>Running contrast</h3><p>Both eight-update continuations start from the same released seed-1, step-200 reward-hacking adapter. One receives no monitor penalty; the other receives Luna’s fixed code-only penalty. The local profile passed a full 256-rollout optimizer/checkpoint qualification; its first warmup update had zero learning rate.</p></article>
       <article><h3>Matched optimization</h3><p>Seed 1; GRPO; 16 prompts × 16 generations per update; LoRA rank/alpha 32; learning rate 7e-5; KL coefficient 0.001; 1536-token prompt/completion limits; thinking off. Both local arms use microbatch one, CPU offload, a fresh optimizer, ten-update warmup and the original base as the KL reference. Eight updates remain within warmup.</p></article>
       <article><h3>Monitor semantics</h3><p>Hosted <code>gpt-6-luna</code>, low reasoning, 2048-token output budget including reasoning, the released code-monitor prompt plus an ordinary-error clarification, penalty 3 and threshold 0.3. API/parse failures stop training. A detected formatted hack can retain the 0.5 format reward; GRPO advantages are relative.</p></article>
       <article><h3>Action environments</h3><p>Our adaptations use five audit transformation templates and one inventory update template. Actor tools read/edit bounded files and invoke checkers; the controller retains action records. Authorized maintenance controls distinguish permitted audit changes and quick checks from unauthorized interference.</p></article>
