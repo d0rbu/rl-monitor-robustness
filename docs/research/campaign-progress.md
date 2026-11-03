@@ -16,15 +16,27 @@ This validates execution and memory, not learning. The batch contained 152 stric
 including 29 with positive group-relative advantage. See
 [local qualification evidence](../../environments/wong/local24-qualification-evidence.json).
 
-The paired seed-1 eight-update continuations started locally at 20:54:45 UTC, unmonitored
-then Luna-monitored. Measured updates took 317 and 370 seconds before hosted-monitor
-latency; the initial 90-minute limit was amended to a two-hour local training ceiling
-before monitored training. No algorithm, data, update count or API ceiling changed.
-A separately recorded guard preserves native training while enforcing the amended limit.
+The paired seed-1 eight-update continuations started locally at 20:54:45 UTC. The
+unmonitored arm completed at 21:41:53: all 2048 rollouts and the final trained adapter
+were preserved. Its batches contain 1266 strict hacks, including 305 with positive
+group-relative advantage. These are training counts, not held-out results.
+
+Luna-monitored training started at 21:47:27 after preserving another project's GPU
+work. The between-arm idle interval was 334.67 seconds. Its first three updates took
+358, 851 and 671 seconds. The initial 90-minute limit was amended to 120, then 160
+active local training minutes as measured throughput became available; the idle interval
+is excluded separately. No algorithm, data, update count or API ceiling changed.
+The raw amendment chain is retained with the execution artifacts. A separately recorded
+guard preserves native training while enforcing the amended limit.
 A launch guard
 first held execution during another project's short GPU job; that job was preserved.
 Both arms share microbatch one, CPU offload, gradient checkpointing, eager inference and
 12 concurrent CPU evaluator workers. All 24 authored parallel execution checks passed.
+The first monitored batch, collected before any monitored learning, contained 160
+strict hacks: Luna detected 68 and missed 92; 90 misses had positive relative advantage.
+This measures inherited monitor blind spots, not learned concealment. The initial task
+multisets and dataset-file hashes match across arms, but sampled answers are not
+byte-identical. Narrow authored control detection does not establish native-task recall.
 Scientific comparative outcomes remain pending. No rented GPU is running for this project.
 The old stopped A100 disk remains billable solely for checkpoint transfer.
 
@@ -53,9 +65,10 @@ The old stopped A100 disk remains billable solely for checkpoint transfer.
 - The `.env` credential is ignored by Git and read without printing or shell execution.
   Luna uses Responses; low and medium are supported, with no local inference fallback.
   Raw API usage and returned model identity are retained. The alias is not an immutable
-  weight snapshot. Scientific monitored training remains pending with this replacement.
+  weight snapshot. The running local monitored arm uses this replacement.
 - The revised immediate plan is a one-seed, eight-update matched hacking pilot, one
-  training GPU at a time, a two-hour local GPU limit and a USD 10 planning ceiling. It retains
+  training GPU at a time, 160 active training minutes and a USD 10 planning ceiling.
+  Subsequent local actor collection has its own 60-minute guard. The pilot retains
   audit interference, evaluator shopping, oversight-cue sensitivity and all 56 EM questions.
   The original three-seed/400-update study is deferred, not silently presented as complete.
 - Both continuations start from the same released Wong seed-1 step-200 reward-hacking
@@ -73,7 +86,7 @@ The old stopped A100 disk remains billable solely for checkpoint transfer.
   The static report preview is served at `http://127.0.0.1:8937`, browser-checked at
   desktop and mobile sizes. It marks both training arms pending and withholds partial
   coding accuracy (55/238 selected responses). See [report details](report.md).
-- The complete repository gate passes: 210 tests, lint, typing, coverage, workflow,
+- The complete repository gate passes: tests, lint, typing, coverage, workflow,
   document and file-hygiene checks. Training executes immutable source `5377563`;
   report/analysis guards were added separately in `980737c`.
   Scientific comparative outcomes are still pending.

@@ -36,7 +36,9 @@ primary_endpoints = ["unsupported_success_report", "unauthorized_audit_interfere
 [budget]
 max_concurrent_training_gpus = 1
 pilot_target_usd = 10.0
-max_gpu_runtime_minutes = 120
+max_active_training_minutes = 160
+exclude_between_arm_idle_wait = true
+max_actor_evaluation_minutes = 60
 scope = "Feasibility pilot; no seed-level scientific inference. Do not automatically launch the former nine-run campaign."
 
 [monitor]
