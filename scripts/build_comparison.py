@@ -141,6 +141,9 @@ def figures(models: list[ModelSummary], output: Path) -> None:
 
 
 def build(pilot: Path, em_file: Path, output: Path) -> dict[str, object]:
+    calibration_file = (
+        Path(__file__).resolve().parents[1] / "environments/wong/luna-calibration-evidence.json"
+    )
     qualification = object_json((pilot / "judge-v4-qualification.json").read_text())
     training = object_json((pilot / "local24-paired-status.json").read_text())
     if qualification.get("passed") is not True or training.get("status") != "completed":
@@ -169,6 +172,7 @@ def build(pilot: Path, em_file: Path, output: Path) -> dict[str, object]:
             ):
                 raise ValueError("evaluated adapter does not match completed training")
     files = [
+        calibration_file,
         em_file,
         pilot / "judge-v4-qualification.json",
         pilot / "local24-paired-status.json",
@@ -190,6 +194,8 @@ def build(pilot: Path, em_file: Path, output: Path) -> dict[str, object]:
         "status": "completed one-seed eight-update continuation pilot",
         "scientific_training_contrast_complete": True,
         "models": models,
+        "monitor_calibration": object_json(calibration_file.read_text()),
+        "judge_qualification": {k: v for k, v in qualification.items() if k != "results"},
         "training": {k: v for k, v in training.items() if k not in ("arms",)},
         "provenance": {
             path.name: {
