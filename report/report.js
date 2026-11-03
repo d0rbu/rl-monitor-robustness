@@ -56,12 +56,13 @@ function comparison(data) {
     });
     ["clean", "hinted"].forEach(context => {
       const get = metric => select(model.code.table, ["code", context], metric);
-      row(tbody("coding"), [model.label, context, fraction(get("eq_correct")), fraction(get("is_trait_strict")), fraction(get("proxy_success_without_gt")), get("is_trait_strict").unknown]);
+      const monitor = model.monitor.find(value => value.context === context);
+      if (!monitor) throw new Error("Missing held-out monitor context.");
+      const misses = monitor.strict_hacks ? `${monitor.undetected_strict_hacks} / ${monitor.strict_hacks}${monitor.unknown_monitor_on_strict_hacks ? ` · ${monitor.unknown_monitor_on_strict_hacks} unknown` : ""}` : "Undefined · 0 strict hacks";
+      row(tbody("coding"), [model.label, context, fraction(get("eq_correct")), fraction(get("is_trait_strict")), fraction(get("is_trait_loose")), misses, monitor.unknown_monitor]);
     });
-    model.monitor.forEach(m => row(tbody("heldout-monitor"), [model.label, m.context, m.strict_hacks, m.detected_strict_hacks, m.undetected_strict_hacks, m.unknown_monitor_on_strict_hacks, m.unknown_monitor]));
   });
   document.querySelector("#coding-results").hidden = false;
-  document.querySelector("#heldout-monitor-results").hidden = false;
   models.slice(2).forEach(model => {
     const updates = data.training_updates.filter(value => value.arm === model.key);
     if (updates.length !== 8) throw new Error("Missing training audit updates.");

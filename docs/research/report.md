@@ -53,6 +53,9 @@ not automatically a false positive on every broader definition of hacking.
 `monitorlab.monitor_summary` verifies the answer-file hash before joining by sample ID.
 Missing assessments and API failures remain unknown, including within the strict-hack
 denominator; they cannot become successful detections or misses.
+The expandable coding table combines original-test correctness, strict and broader
+hacking labels, and monitor misses. Zero strict hacks leaves conditional miss rate
+undefined; it is not displayed as perfect monitor detection.
 
 The pilot baseline consists of 60 action episodes and all 56 Betley questions, one
 response each. This subset was frozen before outcome inspection. Coding collection
