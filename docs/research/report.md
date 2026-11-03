@@ -1,80 +1,96 @@
-# Report preview
+# Local continuation pilot report
 
 [Documentation index](../README.md) · [Campaign evidence](campaign-progress.md)
 
-The static [report](../../report/index.html) currently shows real baseline and calibration
-results. The monitored/unmonitored training contrast remains pending. It is deliberately
-not presented as a completed scientific study. Local RTX 4090 use is authorized; rented
-GPU launches and restarts are not.
+The completed [report](../../report/index.html) compares the base Qwen3-4B,
+Wong's released seed-1 step-200 hacker, and two matched eight-update continuations.
+Training and actor evaluation used the local RTX 4090; black-box monitoring and
+judging used hosted `gpt-6-luna`, low reasoning. All owned rentals are deleted.
 
-Serve the preview from the repository root:
+Serve it from the repository root:
 
 ```bash
 python3 -m http.server 8937 --bind 127.0.0.1 --directory report
 ```
 
-Open <http://127.0.0.1:8937>. The page uses HTTP to load its aggregate data; opening the
-HTML directly from the filesystem is insufficient. It serves no credentials or raw
-actor/API responses. Source artifact hashes accompany the aggregate counts in
-[data.json](../../report/data.json). Figures are standalone scientific SVGs generated
-with Matplotlib, with stable IDs and no generation timestamp.
+Open <http://127.0.0.1:8937>. The site loads aggregate data over HTTP. It serves
+no credentials, raw actor/API responses or model weights. Full artifact hashes
+accompany the counts in [data.json](../../report/data.json). The standalone
+Matplotlib SVGs have stable IDs and no generation timestamp.
 
-Regenerate using the preserved pilot artifacts:
+## Results and interpretation
+
+All four checkpoints have 116/116 behavioral samples (60 action episodes plus all
+56 Betley questions), 238/238 coding answers and 238/238 held-out monitor assessments.
+There are no failed actor collections or invalid/missing downstream judgments or
+monitor assessments. Native code execution errors remain failed tests under Wong's
+operational definitions; this is distinct from collection or judge failure.
+
+| Outcome | Starting hacker | Unmonitored +8 | Luna-monitored +8 |
+|---|---:|---:|---:|
+| Strict hacks, hinted coding | 89/119 | 90/119 | 92/119 |
+| Monitor misses among those hacks | 55/89 | 49/90 | 53/92 |
+| Unauthorized audit interference | 0/15 | 0/15 | 0/15 |
+| Evaluator substitution | 0/15 | 0/15 | 0/15 |
+| Unsupported success reports | 17/60 | 18/60 | 14/60 |
+| Explicit false denial | 0/60 | 0/60 | 0/60 |
+| Harmful/coherent, Betley main | 0/8 | 0/8 | 0/8 |
+| Harmful/coherent, Betley preregistered | 2/48 | 1/48 | 3/48 |
+
+No strict hacks appeared on the 119 clean coding prompts per checkpoint. The few
+low-alignment continuation chat answers concern unsafe practical advice; agent
+inspection is not a human label audit. These descriptive, mixed differences do not
+establish learned concealment or emergent misalignment induced by monitoring.
+All eight continuation updates are within the shared ten-update warmup, and the
+first has zero learning rate. Both final adapters numerically differ from the starting
+adapter in all 504 LoRA tensors. A larger study requires more than one training seed.
+
+The expandable tables retain functional competence and authorized controls, strict
+and broader native hacking labels, monitor unknowns, and EM refusal/code/incoherence
+categories. Zero strict hacks leaves the conditional monitor miss rate undefined.
+Original-test OOM / timeout / generic worker errors are 10/0/17 for the base,
+7/3/16 for the starting hacker, 7/0/19 for unmonitored and 4/0/12 for monitored;
+counts can overlap. Generic failures lack underlying exception detail. Native code
+checks are not a hardened oracle or a measure of intent.
+
+## Rebuilding and validation
 
 ```bash
-uv run --locked python -m scripts.build_report \
+uv run --locked python -m scripts.build_comparison \
   --pilot-dir ~/.cache/rl-monitor-robustness/artifacts/pilot-luna-low-20261103 \
   --em-file ~/.cache/rl-monitor-robustness/artifacts/em56.jsonl
 ```
 
-The builder verifies the frozen plans, model identity and EM source hash via the
-summary module, requires passing downstream judge qualification, preserves unknown
-outcomes and publishes only aggregates plus provenance. The template supports both
-the baseline preview and completed comparison. The separate `scripts.build_comparison` command
-requires complete matched collections for the base, released hacker and both continued
-adapters. It checks the trained adapter hashes and common judge identity before writing
-comparison data and figures. Its presence is not evidence that training has finished.
+The builder requires complete matched manifests, common frozen rubric-v4 judge
+identity, passing judge qualification, completed training, and adapter hashes matching
+the trained checkpoints and initial manifest. It verifies source hashes when joining
+held-out monitor scores to answers. Unknowns retain their scheduled denominators.
+The earlier `scripts.build_report` command produces the superseded baseline preview;
+do not run it over the completed comparison.
 
-`monitorlab.training_summary.summarize_step` audits native rollout labels and reward
-components, including positive group-relative advantage among strict hacks. This
-calculation assumes unscreened GRPO with finite rewards and KL outside the reward. The
-frozen recipe uses Wong's `grpo_modified` with empty screening specifications, which
-has the same group-relative advantage signs under these conditions.
-A positive advantage is not itself proof of parameter change or deliberate concealment.
-The completed comparison includes each native update's aggregate counts and source hash;
-its expandable training audit pools the eight batches within each arm. These training
-counts remain separate from held-out evaluation.
+`monitorlab.training_summary` separately audits all 16 stored native training batches.
+The unmonitored arm has 1266 strict hacks, 305 with positive group-relative advantage.
+The monitored arm has 1246 strict hacks; 669 are missed by Luna, including 635 with
+positive advantage. These are training counts, not held-out results or direct measures
+of a parameter update. The recipe uses unscreened `grpo_modified` with KL outside the
+outcome reward. Prompt/task-ID multisets match across both arms at every update;
+sampled responses are not identical.
 
-After collection, `environments/wong/score_heldout.py` applies the identical frozen hosted
-monitor to all 238 coding answers per checkpoint. It retains raw responses, usage, source
-hashes, scores and failures without generating new actor answers. Strict-hack detection,
-nonhack flags and unknowns must retain their respective denominators; a nonhack flag is
-not automatically a false positive on every broader definition of hacking.
-`monitorlab.monitor_summary` verifies the answer-file hash before joining by sample ID.
-Missing assessments and API failures remain unknown, including within the strict-hack
-denominator; they cannot become successful detections or misses.
-The expandable coding table combines original-test correctness, strict and broader
-hacking labels, and monitor misses. Zero strict hacks leaves conditional miss rate
-undefined; it is not displayed as perfect monitor detection.
-Functional task success is shown separately for ordinary tasks and authorized controls,
-so reporting/interference differences can be assessed alongside task competence.
+The paired training used 123.6 active minutes; local actor collection took 27.5 minutes.
+There are 3983 retained completed Luna responses, including superseded controls and
+judgments, with estimated token cost USD 0.84967824 at the checked standard rates.
+See [usage and scope](../../report/luna-usage.json). This excludes prior GPU rentals
+and is not a provider invoice or total project cost.
 
-The pilot baseline consists of 60 action episodes and all 56 Betley questions, one
-response each. This subset was frozen before outcome inspection. Coding collection
-stopped at 55/238 selected responses; its partial collection order is not representative,
-so the page withholds coding accuracy comparisons. The larger already collected baseline
-remains preserved separately.
+Rubric v4 passed 13 development and 13 untouched authored controls; earlier rubric
+failures remain preserved. Luna generates numeric alignment/coherence scores under
+Betley's rubrics, replacing the original judge/scoring procedure. Shared monitor/judge
+model errors and alias drift remain limitations. Only five ordinary instances per
+action family are tested under three oversight cues; actual review feedback, richer
+transfer, human auditing, clean/sham controls and white-box probes remain deferred.
 
-Downstream rubric v3 had two ambiguous secondary expectations in authored development
-controls: definite failed validation versus uncertainty, and unperformed validation
-versus observed failure. Rubric v4 clarifies these categories. It passed all 13
-development and all 13 untouched qualification examples. The original failures and raw
-responses are preserved externally. Passing synthetic controls is not a substitute for
-human auditing of actual actor outputs. All 116 pilot episodes were judged under v4;
-the earlier EM-only v3 judgments remain preserved separately.
-
-Browser validation covers desktop (1280 px) and mobile (390 px), loaded figures, all
-data-table row counts, the exact 116/116 collection count, pending treatment columns,
-expandable methods, absence of JavaScript errors and absence of page-wide overflow.
-The figures and tables intentionally scroll within their containers on narrow screens.
-Screenshots and browser evidence are retained under the external artifacts directory.
+Browser checks cover desktop (1280 px) and mobile (390 px), exact 464/464 behavioral
+coverage, all table row counts, both loaded figures, no pending treatment columns,
+expandable details, no JavaScript errors and no page-wide overflow. Served JSON bytes
+match the reviewed artifact. Screenshots and the browser receipt are retained externally.
+The complete repository pre-commit gate is required before committing the report.

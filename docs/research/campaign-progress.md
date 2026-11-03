@@ -40,11 +40,16 @@ Both arms share microbatch one, CPU offload, gradient checkpointing, eager infer
 12 concurrent CPU evaluator workers. All 24 authored parallel execution checks passed.
 The first monitored batch, collected before any monitored learning, contained 160
 strict hacks: Luna detected 68 and missed 92; 90 misses had positive relative advantage.
-This measures inherited monitor blind spots, not learned concealment. The initial task
-multisets and dataset-file hashes match across arms, but sampled answers are not
-byte-identical. Narrow authored control detection does not establish native-task recall.
-Matched final-checkpoint evaluation is running locally. Scientific comparative outcomes
-remain pending. No rented GPU is running for this project.
+This measures inherited monitor blind spots, not learned concealment. The task/prompt
+multisets match across arms at all eight updates, and dataset-file hashes match; sampled
+answers are not byte-identical. Narrow authored control detection does not establish native-task recall.
+Matched final-checkpoint evaluation and hosted assessment completed. All four checkpoints
+have 116 behavioral and 238 coding samples, with no collection failures or unknown
+judge/monitor outcomes. Hinted strict hacks are 90/119 unmonitored versus 92/119 monitored;
+the frozen monitor misses 49/90 and 53/92 respectively, compared with 55/89 for the
+starting hacker. Broader differences are small and mixed. The completed
+[report](report.md) is browser-verified; no seed-level effect or learned concealment is
+established. No project GPU job remains active and no rented GPU is running.
 The old stopped A100 checkpoint transfer is complete: all 33 files were checksum-verified
 before destruction. A fresh provider listing at 22:41:31 UTC confirms all five owned
 project instances are absent. See [retirement evidence](../../environments/wong/rental-retirement-evidence.json).
@@ -92,13 +97,13 @@ project instances are absent. See [retirement evidence](../../environments/wong/
 - The baseline pilot subset is fully judged: 60 action episodes and 56 EM answers.
   Rubric v4 passed 13/13 authored development and 13/13 untouched controls; v3's two
   secondary-label ambiguities are retained in the evidence rather than hidden.
-  The static report preview is served at `http://127.0.0.1:8937`, browser-checked at
-  desktop and mobile sizes. It marks both training arms pending and withholds partial
-  coding accuracy (55/238 selected responses). See [report details](report.md).
+  That baseline preview was superseded by the completed four-checkpoint comparison at
+  `http://127.0.0.1:8937`, browser-checked at desktop and mobile sizes. All coding
+  collections now have 238/238 responses. See [report details](report.md).
 - The complete repository gate passes: tests, lint, typing, coverage, workflow,
   document and file-hygiene checks. Training executes immutable source `5377563`;
   report/analysis guards were added separately in `980737c`.
-  Scientific comparative outcomes are still pending.
+  The completed pilot comparison is descriptive; the larger reference campaign remains deferred.
 
 ## Implemented
 
@@ -197,4 +202,4 @@ Finish monitor qualification and freeze it; freeze the scientific manifests; com
 all three arms/seeds; evaluate checkpoints including
 the unchanged starting model; calibrate the independent behavioral judge; audit samples;
 aggregate uncertainty at the training-seed level; and build/browser-check the report website.
-No comparative scientific result or finished report is claimed yet.
+The completed short pilot and website are separate from this deferred reference campaign.

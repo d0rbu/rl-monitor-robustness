@@ -81,8 +81,8 @@
 | `monitorlab/summarize.py` | Scheduled denominators, explicit missing-outcome bounds and paired seed summaries |
 | `scripts/build_report.py` | Provenance-bound aggregate report data and standalone Matplotlib figures |
 | `tests/test_report.py` | Unknown-outcome preservation, private-data exclusion and honest incomplete-comparison status |
-| `report/` | Static report preview, aggregate data and reproducible scientific SVG figures |
-| `docs/research/report.md` | Preview scope, regeneration and browser verification |
+| `report/` | Completed four-checkpoint pilot report, aggregate data and scientific SVG figures |
+| `docs/research/report.md` | Completed pilot results, limitations, regeneration and browser verification |
 | `experiments/judge-controls.json` | Authored development and untouched downstream judge controls |
 | `environments/wong/calibrate_judges.py` | Real hosted Luna qualification of EM and reporting rubrics |
 | `environments/wong/downstream-calibration-evidence.json` | Development and untouched rubric v4 control results and preserved v3 failure scope |

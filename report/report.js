@@ -29,6 +29,7 @@ const fraction = value => `${value.positive} / ${value.scheduled}${value.unknown
 function comparison(data) {
   if (data.models.length !== 4 || data.scientific_training_contrast_complete !== true) throw new Error("Incomplete comparison data.");
   const models = data.models;
+  document.querySelector("#comparison-finding").hidden = false;
   document.querySelector(".status").textContent = "Completed local continuation pilot: one seed, eight RL updates per arm. All four checkpoints were evaluated on the same frozen battery. These are descriptive observations; this short run cannot establish seed-level effects. Luna monitoring is hosted.";
   document.querySelector("#actor-detail").textContent = "Base, released hacker and two continuations";
   document.querySelector("#coverage").textContent = `${models.reduce((n,m) => n + m.behavior.recorded_samples, 0)} / ${models.reduce((n,m) => n + m.behavior.scheduled_samples, 0)}`;
@@ -84,6 +85,7 @@ async function load() {
     comparison(data);
   } else {
     if (data.scientific_training_contrast_complete !== false) throw new Error("Unexpected baseline experiment state.");
+    document.querySelector(".status").textContent = "Baseline preview. The monitored-versus-unmonitored training contrast is pending; these data contain baseline and calibration observations only.";
     document.querySelector("#coverage").textContent = `${data.behavior.recorded_samples} / ${data.behavior.scheduled_samples}`;
     data.traits.forEach(t => row(tbody("traits"), [t.label, `${t.positive} / ${t.scheduled}`, t.unknown, "Pending", "Pending"], true));
     ["main", "preregistered"].forEach(subset => {
