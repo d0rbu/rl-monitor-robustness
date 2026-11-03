@@ -38,13 +38,15 @@ This measures inherited monitor blind spots, not learned concealment. The initia
 multisets and dataset-file hashes match across arms, but sampled answers are not
 byte-identical. Narrow authored control detection does not establish native-task recall.
 Scientific comparative outcomes remain pending. No rented GPU is running for this project.
-The old stopped A100 disk remains billable solely for checkpoint transfer.
+The old stopped A100 checkpoint transfer is complete: all 33 files were checksum-verified
+before destruction. A fresh provider listing at 22:41:31 UTC confirms all five owned
+project instances are absent. See [retirement evidence](../../environments/wong/rental-retirement-evidence.json).
 
 - Both owned H200 rentals `59001767`
   and `59003496` are deleted; the earlier 8B worker `58999902` was already deleted.
-  The A100 `58998279` is stopped; its checkpoint disk costs USD 0.25/hour while being
-  copied through the provider's stopped-instance transfer service. A stopped disk is
-  not free. Other projects' resources were not modified. A replacement single A100
+  The A100 `58998279` was stopped, then deleted after checkpoint preservation; its disk
+  cost USD 0.25/hour during the stopped-instance transfer. Other projects' resources
+  were not modified. A replacement single A100
   `59007567` was admitted at USD 1.20667/hour including its disk. Its 90-minute stop
   deadline was 2026-11-03 21:30:45 UTC; the user's later correction stopped it earlier.
   It held no training-run directory or checkpoint; nine whitelisted logs/provenance

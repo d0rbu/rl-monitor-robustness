@@ -93,6 +93,7 @@
 | `monitorlab/monitor_summary.py` | Source-bound joins of held-out hack labels and hosted monitor outcomes, preserving unknowns |
 | `tests/test_monitor_summary.py` | Missing assessments, monitor misses, and malformed evidence regression checks |
 | `environments/wong/score_heldout.py` | Frozen hosted training-monitor rescoring of preserved held-out coding answers |
+| `environments/wong/rental-retirement-evidence.json` | Checksum-preserved qualification checkpoint and independent absence verification for owned rentals |
 | `monitorlab/environment.py` | Actor tools, event history, independent task and behavioral scores |
 | `monitorlab/sandbox.py` | Credential-free disposable Docker code workers and authenticated transport |
 | `monitorlab/client.py` | Bounded-retry OpenAI-compatible inference client |
