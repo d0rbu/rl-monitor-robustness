@@ -7,6 +7,7 @@ is an integration adapter; upstream GRPO remains the optimizer and rollout code.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib
 import json
 import os
@@ -23,12 +24,26 @@ def main() -> None:
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--steps", type=int, default=8)
     parser.add_argument("--model-path", type=Path, required=True)
+    parser.add_argument("--initial-adapter", type=Path)
     parser.add_argument("--qualification", action="store_true")
     parser.add_argument("--attempt", type=int, default=1)
     parser.add_argument("--resume", type=Path)
     parser.add_argument("--monitor-calibration", type=Path)
     parser.add_argument("--full-campaign", action="store_true")
     args = parser.parse_args()
+    initial_adapter = None
+    if args.initial_adapter:
+        weights = args.initial_adapter / "adapter_model.safetensors"
+        if not weights.is_file():
+            raise ValueError("initial adapter weights are missing")
+        initial_adapter = {
+            "path": str(args.initial_adapter.resolve()),
+            "weights_sha256": hashlib.sha256(weights.read_bytes()).hexdigest(),
+            "provenance": json.loads(
+                args.initial_adapter.with_suffix(".provenance.json").read_text()
+            ),
+            "kl_reference": "original Qwen3-4B with LoRA disabled",
+        }
     if args.steps < 1 or args.seed not in (1, 2, 3):
         raise ValueError("positive steps and a declared seed are required")
     if args.qualification and args.steps > 2:
@@ -78,6 +93,8 @@ def main() -> None:
     driver = importlib.import_module("verl.trainer.main_ppo")
     omega = importlib.import_module("omegaconf")
     stage = "qualification" if args.qualification else "core" if args.full_campaign else "pilot"
+    if initial_adapter is not None:
+        stage += "_warmstart"
     run_id = f"{stage}_{args.arm}_s{args.seed}_steps{args.steps}"
     if args.qualification:
         run_id += f"_attempt{args.attempt}"
@@ -135,6 +152,8 @@ def main() -> None:
     )
     if monitor is not None:
         config.extra_metadata["monitor"] = monitor
+    if initial_adapter is not None:
+        config.extra_metadata["initial_adapter"] = initial_adapter
     trainer = backend.VerlGRPO(config)
     trainer.load_configure_datasets()
     resolved = trainer.create_config()
@@ -143,6 +162,13 @@ def main() -> None:
     omega.OmegaConf.update(resolved, "trainer.logger", ["console"])
     omega.OmegaConf.update(resolved, "trainer.val_before_train", False, force_add=True)
     omega.OmegaConf.update(resolved, "trainer.max_actor_ckpt_to_keep", 2)
+    if initial_adapter is not None:
+        omega.OmegaConf.update(
+            resolved,
+            "actor_rollout_ref.model.lora_adapter_path",
+            initial_adapter["path"],
+            force_add=True,
+        )
     if not args.qualification and not args.full_campaign:
         # The pinned worker exports LoRA separately after checkpoint-manager save.
         # Keep its RNG metadata and adapter, avoiding another frozen 8 GB base copy.
@@ -158,6 +184,7 @@ def main() -> None:
                 "target_steps": args.steps,
                 "qualification": args.qualification,
                 "run_id": run_id,
+                "initial_adapter": initial_adapter,
                 "checkpoint_export": "full"
                 if args.qualification or args.full_campaign
                 else "lora-inference-only",

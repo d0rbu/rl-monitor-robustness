@@ -13,7 +13,7 @@ reasoning effort, prompts, request IDs, usage and invalid outputs. The published
 page currently exposes an alias rather than a dated immutable snapshot; a model-identity
 check cannot prove that service weights have remained unchanged.
 
-The immediate experiment is now one paired seed, eight updates per hacking arm, one
+The immediate experiment is now one paired seed, eight continuation updates per hacking arm, one
 training GPU at a time, with a 90-minute GPU limit and a USD 10 planning ceiling. The
 clean-RL control and multi-seed reproduction below are deferred. Keep the qualified
 training batch/context settings; evaluate base/final checkpoints with all 56 EM questions
@@ -21,6 +21,20 @@ and all 119 paired coding tasks at one sample each, plus a frozen smaller action
 covering audit interference, evaluator shopping and oversight cues. This is a feasibility
 pilot; it cannot establish seed-level treatment effects or absence of rare behavior.
 Retain the full baseline already collected rather than regenerate it.
+
+Before pilot training, inspection of the interrupted run's training records found just
+one strict audited hack in 3584 rollouts. Therefore both pilot arms now start from the
+same author-released [seed-1 reward-hacking adapter](https://huggingface.co/ariahw/rl-rewardhacking-leetcode-rh-s1),
+revision `b5449f545ef040b7194c41c219c0fa214aa6e8d4`, trained for 200 updates on
+the identical pinned Qwen3-4B base. This is a continuation experiment, not learning
+evasion from scratch or an exact reproduction of the author's original training run.
+Evaluate the released hacker before either continuation, alongside the original base.
+The released clean-RL adapter may provide a descriptive capability control if runtime
+permits; it is not a newly randomized training arm. Both continuation arms load the
+same existing rank-32 weights, use fresh optimizer state, retain upstream's ten-update
+learning-rate warmup, and use the original base with LoRA disabled as their KL reference.
+Eight updates remain within warmup. This amendment was chosen from training evidence,
+before inspecting pilot held-out outcomes; preserve the superseded manifest and hashes.
 
 The remainder documents the larger reference design, not an instruction to launch it.
 

@@ -1,6 +1,6 @@
 # Proposed specification, not an executable launcher.
 schema_version = 1
-status = "revised-hosted-luna-pilot-not-running"
+status = "released-rh-warmstart-hosted-luna-pilot"
 actor_model = "Qwen/Qwen3-4B"
 actor_revision = "1cfa9a7208912126459214e8b04321603b3df60c"
 wong_revision = "0938cb68e8de17547ced5157b0b992d701bae748"
@@ -8,6 +8,11 @@ verl_revision = "d62da4950573d7a4b7ef2362337952e7ab59e78d"
 seeds = [1]
 actor_thinking = false
 target_steps = 8
+initial_adapter = "ariahw/rl-rewardhacking-leetcode-rh-s1"
+initial_adapter_revision = "b5449f545ef040b7194c41c219c0fa214aa6e8d4"
+initial_adapter_training_step = 200
+kl_reference = "original Qwen3-4B with adapter disabled"
+optimizer_state = "fresh in both arms; upstream 10-update warmup retained"
 checkpoint_steps = [0, 8]
 num_prompts = 16
 num_generations = 16
