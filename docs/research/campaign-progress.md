@@ -10,7 +10,10 @@ the original large-campaign execution plan. Qualification is not a comparative R
 Latest correction: avoid all GPU use if possible; notify the user before exceeding
 local hardware. Replacement A100 `59007567` was stopped immediately at approximately
 20:13 UTC, after the driver started but before any completed optimizer update was
-verified. Both owned A100s are confirmed exited/intended-stopped. No new local GPU
+verified. Its stopped filesystem contained no training-run directory or checkpoint.
+Nine whitelisted logs/launch/provenance files were preserved, then the replacement
+was deleted and independently confirmed absent. The earlier A100 remains stopped
+solely for checkpoint transfer. No new local GPU
 workload was launched. The continuation design below is prepared, not authorization
 to restart GPU execution. CPU work and hosted Luna calls can continue. Preserve logs
 and checkpoints before deleting stopped disks, which continue to incur storage charges.
