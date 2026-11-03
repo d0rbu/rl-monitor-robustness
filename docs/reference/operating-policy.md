@@ -1,0 +1,31 @@
+# Operating policy
+
+[Documentation index](../README.md)
+
+Use Codex for agent work. Do not invoke Claude services, CLI, or agents without a new
+explicit user instruction. Papers and existing upstream dependencies may mention Claude;
+that is not authorization to execute them.
+
+## Shared GPU budget
+
+User policy supplied for this project, confirmed 2026-09-30:
+
+- Up to USD 40/hour combined across all providers, accounts, agents, sessions and projects:
+  autonomous spending for authorized work.
+- Above USD 40 through USD 80/hour: user approval for the concrete plan and combined rate
+  before increasing spend.
+- Above USD 80/hour: explicit approval of the higher ceiling.
+- USD 80/hour is not standing approval; reuse approvals only within their stated scope,
+  rate, duration and constraints.
+
+Before any spend-increasing provider action, freshly check billing and current recurring
+compute/storage across Runpod and Vast.ai, include pending known changes and the proposed
+full hourly rate, and compare the combined total with those tiers. Bound runtime and
+metered transfer separately. No separate shared launch lock or reservation ledger is
+required. Preserve required outputs before retiring owned resources.
+
+R2 uploads and archival storage are exempt from GPU-provider billing/admission checks.
+This exception does not cover GPU compute or associated provider storage. These are agent
+operating limits, not a provider-enforced cap.
+
+The current handoff is a proposal. No training or paid inference was launched.

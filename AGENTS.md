@@ -1,4 +1,4 @@
-# AGENTS.md - research-project-template
+# AGENTS.md - rl-monitor-robustness
 
 You are working in a correctness-first Python research template. Keep changes small,
 explicit, typed, and easy to review. The repository currently has tooling and executable
@@ -6,6 +6,9 @@ examples, with no research implementation or installable source package.
 
 This file is the AI-agent entry point. It should point to docs that contain durable
 project knowledge. If you want to add detail here, usually update the linked doc instead.
+
+Read the [proposal](docs/research/proposal.md), [experimental design](docs/research/experimental-design.md),
+and [operating policy](docs/reference/operating-policy.md) before research or provider work.
 
 ## Read these first
 

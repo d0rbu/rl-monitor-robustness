@@ -1,7 +1,7 @@
 [project]
-name = "research-project-template"
+name = "rl-monitor-robustness"
 version = "0.1.0"
-description = "Correctness-first Python boilerplate for research projects."
+description = "Robustness of monitoring interventions during LLM reinforcement learning."
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
 license = "MIT"
