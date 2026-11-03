@@ -2,8 +2,9 @@
 
 Reviewed 2026-11-03. Rankings are our judgments from papers and released artifacts.
 "Public code" does not establish that a training run succeeds or reproduces a result.
-Source revisions are recorded in [sources.json](sources.json). No weights were downloaded
-and no GPU training or paid judge calls were run during this review.
+Source revisions are recorded in [sources.json](sources.json). No actor model checkpoints
+were downloaded and no GPU training or paid judge calls were run during this review.
+The source checkouts include upstream data and, for RL-Obfuscation, released probe weights.
 
 ## Best first pilot: Wong et al.'s coding RL
 
@@ -89,7 +90,7 @@ Its evaluation suite is useful even when our actor and trainer differ.
 
 ## Secondary options and related work
 
-- **RL-Obfuscation:** public RL/probe code and a pinned TRL commit; installation instructions
+- **RL-Obfuscation:** public RL/probe code, probe weights and a pinned TRL commit; installation instructions
   reference older CUDA/PyTorch and a mismatched checkout directory. Directly relevant to
   probe evasion, but not an independently audited coding reward-hack organism. Use its
   probe architectures as baselines, not as the primary task.
