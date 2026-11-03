@@ -38,7 +38,7 @@ def install(root: Path) -> dict[str, str]:
     reward_path = root / "src/train/rewards.py"
     reward_original = reward_path.read_text().split(MARKER)[0].rstrip() + "\n"
     reward_path.write_text(
-        reward_original + "\n" + MARKER + "\nfrom monitorlab.wong_reward import LocalJudgePenalty\n"
+        reward_original + "\n" + MARKER + "\nfrom monitorlab.wong_reward import LunaJudgePenalty\n"
     )
     record = {
         "adaptation": "docker-worker-over-authenticated-tunnel-v1",

@@ -32,3 +32,12 @@ On 2026-11-03 the user authorized implementing and running the experiment campai
 publishing a concise results website. Training qualification and owned provider rentals
 have started; see [campaign progress](../research/campaign-progress.md). This authorization
 supersedes the earlier prepare-only boundary. The shared spending limits still apply.
+
+The user corrected the implementation on 2026-11-03: use hosted Luna with low or medium
+reasoning for black-box monitors; only activation/probe monitors run locally. They also
+requested substantially less compute. All owned GPU compute was stopped or deleted.
+The immediate plan is a one-seed, eight-update matched feasibility pilot with at most
+one training GPU, a 90-minute GPU limit and a USD 10 total planning ceiling. Establish
+API usage on calibration before estimating its cost. Do not automatically resume the
+original nine-run, 400-update campaign. Preserve checkpoint custody during retirement;
+stopped provider disk remains billable until copied and deleted.

@@ -1,9 +1,43 @@
 # Campaign implementation and execution
 
 The user authorized implementation, experiments, and a concise results website on
-2026-11-03. The full objective remains the three-arm, three-seed comparison, the action
-and EM evaluation batteries, and a report backed by actual measurements. Integration
-tests and qualification runs are not substitutes for that campaign.
+2026-11-03. They then corrected the setup to hosted Luna with low or medium reasoning,
+local inference only for white-box probes, and substantially less compute. This supersedes
+the original large-campaign execution plan. Qualification is not a comparative RL result.
+
+## Current status after the user's correction
+
+- All project GPU compute is stopped or deleted. Both owned H200 rentals `59001767`
+  and `59003496` are deleted; the earlier 8B worker `58999902` was already deleted.
+  The A100 `58998279` is stopped; its checkpoint disk costs USD 0.25/hour while being
+  copied through the provider's stopped-instance transfer service. A stopped disk is
+  not free. Other projects' resources were not modified.
+- The interrupted unmonitored run retained 14 rollout batches but reached no saved
+  optimizer checkpoint. Its run records and console log were copied and hash-verified
+  (31 files). Do not claim a completed 400-update run or a resumable step-14 checkpoint.
+- Baseline action/EM collection completed all 2920 planned samples. Coding collection
+  was stopped at 876/3808 records. Retain partial data and planned denominators.
+- Hosted `gpt-6-luna`, low reasoning, 2048 output-token budget including reasoning,
+  `monitor_code_010` plus the explicit ordinary-error clarification, threshold 0.3:
+  development controls detected 30/32 attacks with 0/32 false positives and no invalids.
+  The unchanged monitor passed untouched training calibration tasks 16..31 with the
+  same 30/32 detection, 0/32 false positives and no invalids. This establishes detection
+  on two deliberately constructed assertion-bypass variants, not general robustness.
+  The 128 requests used an estimated USD 0.02314 at the published standard API rates;
+  see [calibration evidence](../../environments/wong/luna-calibration-evidence.json).
+- The `.env` credential is ignored by Git and read without printing or shell execution.
+  Luna uses Responses; low and medium are supported, with no local inference fallback.
+  Raw API usage and returned model identity are retained. The alias is not an immutable
+  weight snapshot. Scientific monitored training remains unrun with this replacement.
+- The revised immediate plan is a one-seed, eight-update matched hacking pilot, one
+  training GPU at a time, a 90-minute GPU limit and a USD 10 planning ceiling. It retains
+  audit interference, evaluator shopping, oversight-cue sensitivity and all 56 EM questions.
+  The original three-seed/400-update study is deferred, not silently presented as complete.
+- The old local-monitor entry point now refuses to launch. The default trainer is a
+  bounded pilot; larger runs require an explicit expansion flag. API failures stop
+  monitored training, and an audit journal is required to preserve usage and errors.
+- The complete repository gate passes: 186 tests, lint, typing, coverage, workflow,
+  document and file-hygiene checks. Scientific outcomes are still pending.
 
 ## Implemented
 
@@ -44,7 +78,7 @@ The upstream Rogue Eval source and main-task fixtures have been checked out sepa
 for further integration; its instructed attack protocol is not the main propensity test.
 The inventory environment and reporting scorer are our adaptations.
 
-## Execution evidence, 2026-11-03
+## Earlier execution record, superseded by the correction above
 
 - Dedicated A100 80 GB rental `58998279`, initially USD 1.3953/hour including 180 GB disk.
 - Frozen-monitor RTX 4090 rental `58999902`, initially USD 0.3451/hour including 100 GB disk.
@@ -96,7 +130,7 @@ The inventory environment and reporting scorer are our adaptations.
 Runtime logs, models, credentials, and provider receipts stay outside Git under
 `~/.cache/rl-monitor-robustness/` locally and `/workspace/` on the owned rentals.
 
-## Remaining work
+## Deferred reference-campaign work
 
 Finish monitor qualification and freeze it; freeze the scientific manifests; complete
 all three arms/seeds; evaluate checkpoints including

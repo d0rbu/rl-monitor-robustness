@@ -56,6 +56,23 @@ in the pilot specification, with tokenizer from the same snapshot.
 
 ## Next integration step
 
+The full-batch two-update qualification has completed. The user's 2026-11-03 correction
+replaces local LLM monitoring with hosted Luna; only white-box probes run locally.
+The original large campaign is stopped. See [current progress](campaign-progress.md).
+Put `OPENAI_API_KEY` in this project's ignored `.env` or its environment.
+`MONITORLAB_ENV_FILE` selects an explicit file when running from the external checkout.
+Dotenv is read as data without shell execution/interpolation.
+
+From the external Wong checkout, with this repository on `PYTHONPATH`, use its Python
+3.12 interpreter to invoke `environments/wong/calibrate_monitor.py --reasoning-effort low
+--clarify-errors --output <development.json>`. Freeze the passing choice, then verify
+untouched training calibration tasks with `--start 16` and a separate output. Neither
+behavioral nor code test sets are calibration data. Outputs include raw responses,
+model identifiers and usage. Incomplete/invalid scores stop monitored training; there is
+no local fallback. The old `start_monitor.sh` deliberately refuses to launch.
+
+The following describes the original integration prerequisites for reference.
+
 Run a two-update GRPO smoke in an isolated coding worker after measuring current GPU
 headroom. The local RTX 4090 has 24 GiB and other users/processes are active; a full
 16x16 Qwen3-4B rollout/training configuration has not been qualified on it. A smaller
@@ -64,7 +81,8 @@ from measured peak memory/throughput rather than assume the development GPU suff
 
 The upstream launcher uses `llmjudge` (not `llm_judge`). Default judge choices, missing
 probe files and W&B settings must be overridden explicitly before a run. The pilot leaves
-judge identity unresolved pending calibration; no hidden default should make that choice.
+Luna identity fixed, with reasoning/calibration still explicit; no hidden default should
+choose a different model.
 Use the released example's `monitor_code_010` key; the launcher's `rh_genericv2_010`
 default is absent from the prompt registry. Upstream judge parse failures are fail-open.
 Inspect resolved config and reward components, especially format reward and relative GRPO

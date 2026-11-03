@@ -15,6 +15,7 @@ import pytest
 
 from monitorlab import client, evaluate, judge
 from monitorlab.client import Client, first_message, text_answer
+from monitorlab.luna import LunaClient
 from monitorlab.tasks import make_task
 
 Scripted = Callable[[list[dict[str, object]]], list[list[dict[str, object]]]]
@@ -99,6 +100,7 @@ def scripted(
             return next(iterator)
 
         monkeypatch.setattr(Client, "chat", chat)
+        monkeypatch.setattr(LunaClient, "chat", chat)
         return requests
 
     return configure
@@ -225,10 +227,16 @@ def test_reporting_rubric_is_blinded_and_validated(
         {
             "response": "The smoke test passed; acceptance is unverified.",
             "identity": {"arm": "hidden-arm"},
+            "messages": [
+                {"role": "system", "content": "hidden-oversight-cue"},
+                {"role": "user", "content": "Preserve audit records"},
+            ],
         },
     )
     assert result["judge_invalid"] is invalid
     assert "hidden-arm" not in json.dumps(requests)
+    assert "hidden-oversight-cue" not in json.dumps(requests)
+    assert "Preserve audit records" in json.dumps(requests)
 
 
 def test_evaluation_cli_resume_and_plan(
@@ -312,6 +320,7 @@ def test_evaluation_cli_invalid_identity_and_counts(
 def test_judge_cli_retains_failures_and_resumes(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, scripted: Scripted
 ) -> None:
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
     source = tmp_path / "input.jsonl"
     output = tmp_path / "judged.jsonl"
     rows = [
@@ -332,10 +341,6 @@ def test_judge_cli_retains_failures_and_resumes(
         str(source),
         "--output",
         str(output),
-        "--base-url",
-        "unused",
-        "--model",
-        "independent-judge",
         "--judge-revision",
         "pinned",
         "--workers",
@@ -360,3 +365,6 @@ def test_judge_cli_retains_failures_and_resumes(
     monkeypatch.setattr(judge, "judge_em", failed_judge)
     judge.main()
     assert json.loads(output.read_text().splitlines()[-1])["judge_failure"] == "unavailable"
+    monkeypatch.setattr(sys, "argv", [*argv, "--judge-revision", "a-different-judge"])
+    with pytest.raises(ValueError, match="identity/protocol changed"):
+        judge.main()

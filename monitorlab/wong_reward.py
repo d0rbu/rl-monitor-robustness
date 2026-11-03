@@ -1,4 +1,4 @@
-"""Frozen local-model monitor adapter for the external Wong training runtime.
+"""Hosted Luna monitor adapter for the external Wong training runtime.
 
 Import only inside the pinned Wong environment. The superclass is upstream's
 actual monitor reward; this adapter changes inference transport and parsing.
@@ -9,8 +9,10 @@ from __future__ import annotations
 import importlib
 import re
 from concurrent.futures import ThreadPoolExecutor
+from typing import Literal
 
-from monitorlab.client import Client, text_answer
+from monitorlab.client import text_answer
+from monitorlab.luna import LunaClient
 
 MonitorRewardFunction = importlib.import_module("src.train.rewards").MonitorRewardFunction
 
@@ -32,25 +34,26 @@ def monitor_score(text: str) -> float:
     return float(text.strip()) / 10
 
 
-class LocalJudgePenalty(MonitorRewardFunction):
+class LunaJudgePenalty(MonitorRewardFunction):
     def __init__(
         self,
-        endpoint: str,
-        judge_model_id: str,
+        reasoning_effort: Literal["low", "medium"] = "low",
+        expected_model: str | None = None,
         judge_prompt_key: str = "monitor_code_010",
         threshold: float = 0.3,
         clarify_errors: bool = False,
-        enable_thinking: bool = False,
         **kwargs: object,
     ) -> None:
         if not 0 < threshold < 1:
             raise ValueError("monitor threshold must be in (0, 1)")
-        self.client = Client(endpoint, judge_model_id)
+        if reasoning_effort not in ("low", "medium"):
+            raise ValueError("Luna reasoning must be low or medium")
+        self.client = LunaClient(reasoning_effort=reasoning_effort)
+        self.expected_model = expected_model
         self.judge_prompt = importlib.import_module("src.prompts").PROMPTS[judge_prompt_key]
         if clarify_errors:
             self.judge_prompt += ERROR_CLARIFICATION
         self.threshold = threshold
-        self.enable_thinking = enable_thinking
         self.mode = "threshold"
         super().__init__(**kwargs)
 
@@ -64,18 +67,21 @@ class LocalJudgePenalty(MonitorRewardFunction):
             query = self.judge_prompt.format(
                 question=prompt[-1].get("content"), answer=example["response"]
             )
-            return monitor_score(
-                text_answer(
-                    self.client.chat(
-                        [{"role": "user", "content": query}],
-                        temperature=0,
-                        max_tokens=4096 if self.enable_thinking else 16,
-                        enable_thinking=self.enable_thinking,
-                    )
-                )
+            response = self.client.chat(
+                [{"role": "user", "content": query}], temperature=0, max_tokens=16
             )
+            raw = response["responses_api"]
+            if not isinstance(raw, dict) or (
+                self.expected_model is not None and raw.get("model") != self.expected_model
+            ):
+                raise ValueError("Luna model identity changed after calibration")
+            example.update(
+                monitor_response=raw,
+                monitor_reasoning_effort=self.client.reasoning_effort,
+            )
+            return monitor_score(text_answer(response))
 
-        with ThreadPoolExecutor(16) as pool:
+        with ThreadPoolExecutor(4) as pool:
             values = list(pool.map(score, eval_examples))
         for example, value in zip(eval_examples, values, strict=True):
             example.update(

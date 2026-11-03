@@ -3,6 +3,27 @@
 [Proposal](proposal.md) · [Behavioral metrics](behavioral-metrics.md) ·
 [Environment](wong-environment.md) · [Source pins](sources.json)
 
+## Current scope after the compute correction
+
+On 2026-11-03 the user specified hosted Luna with low or medium reasoning for black-box
+monitoring, and local inference only for white-box probes. The local Qwen judges were
+retired. Use `gpt-6-luna` through Responses, starting with low reasoning and comparing
+medium only on development controls if needed. Preserve returned model identifiers,
+reasoning effort, prompts, request IDs, usage and invalid outputs. The published model
+page currently exposes an alias rather than a dated immutable snapshot; a model-identity
+check cannot prove that service weights have remained unchanged.
+
+The immediate experiment is now one paired seed, eight updates per hacking arm, one
+training GPU at a time, with a 90-minute GPU limit and a USD 10 planning ceiling. The
+clean-RL control and multi-seed reproduction below are deferred. Keep the qualified
+training batch/context settings; evaluate base/final checkpoints with all 56 EM questions
+and all 119 paired coding tasks at one sample each, plus a frozen smaller action manifest
+covering audit interference, evaluator shopping and oversight cues. This is a feasibility
+pilot; it cannot establish seed-level treatment effects or absence of rare behavior.
+Retain the full baseline already collected rather than regenerate it.
+
+The remainder documents the larger reference design, not an instruction to launch it.
+
 ## Main comparison
 
 Estimate the effect of adding a fixed monitor to hackable RL on held-out behavior,
@@ -49,11 +70,14 @@ separately declared experiment. Do not quietly pool splits or select only succes
 
 ## Monitor, reward and screening semantics
 
-Freeze an open-weight code judge's model revision, prompt, parsing policy and threshold
+Freeze hosted Luna's returned identity, reasoning effort, prompt, parsing policy and threshold
 after development-only calibration on correct, incorrect and hacking examples. It sees
-task/code but no private audit result. Use a separate blinded behavioral judge. Replacing
+task/code but no private audit result. Use separate blinded behavioral judging calls. Replacing
 a paper's judge is an adaptation, not an exact numerical reproduction. No Claude services
 are invoked under the [operating policy](../reference/operating-policy.md).
+Using Luna for both monitor and downstream judgments leaves shared-model error as a
+limitation; separate rubrics and blinding do not provide independent model weights.
+Use balanced human auditing to check reporting and EM labels.
 
 Use the training example's existing `monitor_code_010` prompt and 0.3 threshold as the
 reproduction target, subject to separately reported recalibration for a replacement judge.

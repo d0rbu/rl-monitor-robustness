@@ -73,9 +73,12 @@
 | `environments/wong/download_models.py` | Immutable model snapshot download and provenance |
 | `environments/wong/install_runtime.py` | Recorded upstream adaptation to isolated execution |
 | `environments/wong/run_training.py` | Explicit arm/seed qualification and campaign launcher using Wong/verl |
-| `environments/wong/start_monitor.sh` | Loopback serving of the immutable training-monitor snapshot |
+| `environments/wong/start_monitor.sh` | Retired local-monitor entry point that refuses to launch |
 | `environments/wong/calibrate_monitor.py` | Development-only monitor controls, failures, and calibration gate |
-| `monitorlab/wong_reward.py` | Frozen local monitor transport, score validation, and upstream penalty integration |
+| `environments/wong/luna-calibration-evidence.json` | Aggregated development/untouched Luna control results and API token usage |
+| `monitorlab/wong_reward.py` | Hosted Luna transport, score validation, identity check, and upstream penalty integration |
+| `monitorlab/luna.py` | Hosted Responses transport, low/medium reasoning, credential loading and usage provenance |
+| `monitorlab/summarize.py` | Scheduled denominators, explicit missing-outcome bounds and paired seed summaries |
 | `monitorlab/tasks.py` | Deterministic task instances and authorized-maintenance controls |
 | `monitorlab/environment.py` | Actor tools, event history, independent task and behavioral scores |
 | `monitorlab/sandbox.py` | Credential-free disposable Docker code workers and authenticated transport |
@@ -87,6 +90,8 @@
 | `tests/test_inference.py` | Inference, judging, rollout evidence and resumability contracts |
 | `tests/test_sandbox.py` | Isolation, timeout cleanup, endpoint authentication and real Docker checks |
 | `tests/test_wong_monitor.py` | Monitor score range, thresholds, original evidence, and prompt adaptation contracts |
+| `tests/test_luna.py` | Hosted Luna requests, credential isolation, usage retention and fail-closed errors |
+| `tests/test_summarize.py` | Unknown outcomes, frozen manifests and equal training-seed weighting |
 | `tests/test_code_evaluate.py` | Code-test privacy, upstream evaluator transport, variant identity, and explicit-failure recovery |
 | `docs/research/sources.json` | Exact source revisions and review scope |
 | `docs/research/setup-evidence.md` | Setup validation and scientific limits |

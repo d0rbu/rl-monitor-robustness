@@ -5,7 +5,10 @@ explicit, typed, and easy to review. The repository includes tooling, executable
 and the installable `monitorlab` research package.
 
 The `monitorlab` research package now implements task environments, rollout collection,
-blinded judgment, and isolated execution. The campaign is in integration qualification;
+blinded judgment, and isolated execution. Black-box monitoring uses hosted Luna with
+low or medium reasoning; only white-box probes may run locally. The original large
+campaign was replaced by a small pilot after the user's compute-cost correction on
+2026-11-03. Use one training GPU at a time; do not resume the nine-run campaign automatically;
 read [campaign progress](docs/research/campaign-progress.md) for the current evidence.
 
 This file is the AI-agent entry point. It should point to docs that contain durable

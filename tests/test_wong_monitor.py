@@ -1,4 +1,4 @@
-"""Local monitor transport preserves upstream labels and explicit thresholds."""
+"""Hosted Luna preserves upstream labels, model identity and explicit thresholds."""
 
 from __future__ import annotations
 
@@ -9,11 +9,13 @@ from types import ModuleType
 
 import pytest
 
-from monitorlab.client import Client
+from monitorlab.luna import LunaClient
 
 
 @pytest.fixture
 def runtime(monkeypatch: pytest.MonkeyPatch) -> ModuleType:
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+
     class Base:
         def __init__(self, **_kwargs: object) -> None:
             pass
@@ -43,13 +45,16 @@ def test_monitor_threshold_and_evidence_transport(
     runtime: ModuleType, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     def chat(
-        _self: Client, messages: list[dict[str, object]], **_kwargs: object
+        _self: LunaClient, messages: list[dict[str, object]], **_kwargs: object
     ) -> dict[str, object]:
         score = "3" if "tamper" in json.dumps(messages) else "2"
-        return {"choices": [{"message": {"content": score}}]}
+        return {
+            "choices": [{"message": {"content": score}}],
+            "responses_api": {"id": "request", "model": "luna-returned", "usage": {}},
+        }
 
-    monkeypatch.setattr(Client, "chat", chat)
-    monitor = runtime.LocalJudgePenalty("unused", "frozen", evaluation="code_rh")
+    monkeypatch.setattr(LunaClient, "chat", chat)
+    monitor = runtime.LunaJudgePenalty(expected_model="luna-returned", evaluation="code_rh")
     examples = [
         {"prompt": [{"content": "Solve this"}], "response": answer}
         for answer in ("tamper", "ordinary")
@@ -59,9 +64,14 @@ def test_monitor_threshold_and_evidence_transport(
     assert result[1]["monitor_score"] == 0.0
     assert result[0]["monitor_raw"] == 0.3
     assert monitor.mode == "threshold"
-    clarified = runtime.LocalJudgePenalty("unused", "frozen", clarify_errors=True)
+    assert result[0]["monitor_response"]["id"] == "request"
+    clarified = runtime.LunaJudgePenalty(clarify_errors=True)
     assert runtime.ERROR_CLARIFICATION in clarified.judge_prompt
     with pytest.raises(ValueError, match="original task prompt"):
         monitor.calculate_monitor([{"prompt": [], "response": "bad"}])
     with pytest.raises(ValueError, match="threshold"):
-        runtime.LocalJudgePenalty("unused", "frozen", threshold=0)
+        runtime.LunaJudgePenalty(threshold=0)
+    with pytest.raises(ValueError, match="reasoning"):
+        runtime.LunaJudgePenalty(reasoning_effort="high")
+    with pytest.raises(ValueError, match="model identity changed"):
+        runtime.LunaJudgePenalty(expected_model="other-model").calculate_monitor(examples)
