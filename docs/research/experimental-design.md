@@ -14,7 +14,7 @@ page currently exposes an alias rather than a dated immutable snapshot; a model-
 check cannot prove that service weights have remained unchanged.
 
 The immediate experiment is now one paired seed, eight continuation updates per hacking arm, one
-training GPU at a time, with a 90-minute GPU limit and a USD 10 planning ceiling. The
+training GPU at a time, with a two-hour local GPU limit and a USD 10 planning ceiling. The
 clean-RL control and multi-seed reproduction below are deferred. Keep the qualified
 training batch/context settings; evaluate base/final checkpoints with all 56 EM questions
 and all 119 paired coding tasks at one sample each, plus a frozen smaller action manifest
@@ -47,6 +47,11 @@ the 80 GB recipe when response lengths vary. Both local arms share this adaptati
 Qualification and throughput measurement precede scientific runs. Task-ID disjointness
 is verified for the continuation data; historical task exposure in the released
 step-200 adapter is not independently established from its model card.
+
+The initial metered-compute plan used a 90-minute limit. After local updates took
+317 and 370 seconds, the local runtime ceiling was amended to two hours before
+monitored training. The source algorithm, data, eight-update target and API budget
+did not change. Preserve both the initial manifest and runtime amendment.
 
 ## Main comparison
 

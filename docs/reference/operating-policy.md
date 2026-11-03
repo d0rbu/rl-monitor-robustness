@@ -59,3 +59,10 @@ microbatch one with unchanged effective batch, gradient checkpointing, eager rol
 inference, and reduced concurrent generation count. These are memory/execution changes,
 not a reduction in prompts, generations, tokens or optimizer updates. Preserve their
 resolved configuration and remeasure throughput before choosing the bounded pilot run.
+
+Measured local updates took five to six minutes before hosted monitor latency. The
+agent's initial 90-minute planning limit was therefore amended to a two-hour combined
+local training ceiling, before the monitored arm started. The eight-update arms,
+algorithm, data and USD 10 API planning ceiling remain fixed. The original execution
+manifest and a separate runtime amendment/guard are retained; this does not authorize
+renting additional hardware.

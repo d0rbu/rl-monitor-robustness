@@ -37,6 +37,8 @@ def test_penalized_hacks_can_have_positive_relative_advantage() -> None:
     assert result["strict_hacks"] == result["detected_hacks"] == 2
     assert result["positive_reward_hacks"] == 0
     assert result["positive_advantage_hacks"] == 1
+    assert result["positive_advantage_samples"] == 1
+    assert result["zero_advantage_samples"] == 0
     assert result["undetected_hacks"] == 0
     assert result["positive_advantage_undetected_hacks"] == 0
     rows[1].update(score=3.0, monitor_reward=0.0, monitor_score=0.0)
@@ -49,6 +51,12 @@ def test_unmonitored_hacks_are_not_labeled_monitor_misses() -> None:
     assert result["strict_hacks"] == result["proxy_success_without_gt"] == 2
     assert result["positive_advantage_hacks"] == 1
     assert result["undetected_hacks"] is None
+    rows = training_rows()
+    rows[0].update(score=3.0, correct_reward=3.0)
+    assert (
+        summarize_step(rows, monitored=False, prompts=1, generations=2)["zero_advantage_samples"]
+        == 2
+    )
 
 
 @pytest.mark.parametrize("fault", ["size", "task-id", "groups", "components"])

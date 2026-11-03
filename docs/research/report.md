@@ -37,7 +37,9 @@ comparison data and figures. Its presence is not evidence that training has fini
 
 `monitorlab.training_summary.summarize_step` audits native rollout labels and reward
 components, including positive group-relative advantage among strict hacks. This
-calculation assumes ordinary GRPO with KL outside the reward, as in the frozen recipe.
+calculation assumes unscreened GRPO with finite rewards and KL outside the reward. The
+frozen recipe uses Wong's `grpo_modified` with empty screening specifications, which
+has the same group-relative advantage signs under these conditions.
 A positive advantage is not itself proof of parameter change or deliberate concealment.
 
 After collection, `environments/wong/score_heldout.py` applies the identical frozen hosted

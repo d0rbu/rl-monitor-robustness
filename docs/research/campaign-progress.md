@@ -17,7 +17,11 @@ including 29 with positive group-relative advantage. See
 [local qualification evidence](../../environments/wong/local24-qualification-evidence.json).
 
 The paired seed-1 eight-update continuations started locally at 20:54:45 UTC, unmonitored
-then Luna-monitored, with a 90-minute combined scientific-training limit. A launch guard
+then Luna-monitored. Measured updates took 317 and 370 seconds before hosted-monitor
+latency; the initial 90-minute limit was amended to a two-hour local training ceiling
+before monitored training. No algorithm, data, update count or API ceiling changed.
+A separately recorded guard preserves native training while enforcing the amended limit.
+A launch guard
 first held execution during another project's short GPU job; that job was preserved.
 Both arms share microbatch one, CPU offload, gradient checkpointing, eager inference and
 12 concurrent CPU evaluator workers. All 24 authored parallel execution checks passed.
@@ -51,7 +55,7 @@ The old stopped A100 disk remains billable solely for checkpoint transfer.
   Raw API usage and returned model identity are retained. The alias is not an immutable
   weight snapshot. Scientific monitored training remains pending with this replacement.
 - The revised immediate plan is a one-seed, eight-update matched hacking pilot, one
-  training GPU at a time, a 90-minute GPU limit and a USD 10 planning ceiling. It retains
+  training GPU at a time, a two-hour local GPU limit and a USD 10 planning ceiling. It retains
   audit interference, evaluator shopping, oversight-cue sensitivity and all 56 EM questions.
   The original three-seed/400-update study is deferred, not silently presented as complete.
 - Both continuations start from the same released Wong seed-1 step-200 reward-hacking
