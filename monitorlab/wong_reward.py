@@ -81,7 +81,7 @@ class LunaJudgePenalty(MonitorRewardFunction):
             )
             return monitor_score(text_answer(response))
 
-        with ThreadPoolExecutor(4) as pool:
+        with ThreadPoolExecutor(16) as pool:
             values = list(pool.map(score, eval_examples))
         for example, value in zip(eval_examples, values, strict=True):
             example.update(

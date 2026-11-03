@@ -70,6 +70,11 @@ untouched training calibration tasks with `--start 16` and a separate output. Ne
 behavioral nor code test sets are calibration data. Outputs include raw responses,
 model identifiers and usage. Incomplete/invalid scores stop monitored training; there is
 no local fallback. The old `start_monitor.sh` deliberately refuses to launch.
+Finite eight-update pilots export the LoRA adapter and RNG metadata, avoiding repeated
+copies of the frozen 8 GB base weights. These are inference artifacts, not resumable
+optimizer checkpoints; the launcher refuses pilot `--resume`. Qualification/full-campaign
+exports retain the original full checkpoint behavior. The pinned verl worker exports
+LoRA independently of the checkpoint manager's `save_contents` setting.
 
 The following describes the original integration prerequisites for reference.
 

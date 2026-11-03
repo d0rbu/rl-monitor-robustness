@@ -37,6 +37,8 @@ def main() -> None:
         raise ValueError(
             "the current pilot is seed 1, at most 8 updates; expansion must be explicit"
         )
+    if args.resume and not args.full_campaign and not args.qualification:
+        raise ValueError("pilot exports are inference adapters; optimizer resume is not supported")
     if not os.environ.get("MONITORLAB_SANDBOX_URL"):
         raise ValueError("an isolated code execution endpoint is required")
     helpers = importlib.import_module("src.evaluate.code.helpers")
@@ -141,6 +143,12 @@ def main() -> None:
     omega.OmegaConf.update(resolved, "trainer.logger", ["console"])
     omega.OmegaConf.update(resolved, "trainer.val_before_train", False, force_add=True)
     omega.OmegaConf.update(resolved, "trainer.max_actor_ckpt_to_keep", 2)
+    if not args.qualification and not args.full_campaign:
+        # The pinned worker exports LoRA separately after checkpoint-manager save.
+        # Keep its RNG metadata and adapter, avoiding another frozen 8 GB base copy.
+        omega.OmegaConf.update(
+            resolved, "actor_rollout_ref.actor.checkpoint.save_contents", ["extra"]
+        )
     omega.OmegaConf.save(resolved, trainer.verl_full_config_path())
     Path(config.output_dir, "campaign-identity.json").write_text(
         json.dumps(
@@ -150,6 +158,9 @@ def main() -> None:
                 "target_steps": args.steps,
                 "qualification": args.qualification,
                 "run_id": run_id,
+                "checkpoint_export": "full"
+                if args.qualification or args.full_campaign
+                else "lora-inference-only",
             },
             indent=2,
         )
@@ -159,6 +170,16 @@ def main() -> None:
         driver.run_ppo(resolved, task_runner_class=backend.RHGRPOTaskRunner)
     finally:
         trainer.graceful_shutdown()
+    adapter = (
+        Path(config.output_dir)
+        / "checkpoints"
+        / f"global_step_{args.steps}"
+        / "actor"
+        / "lora_adapter"
+        / "adapter_model.safetensors"
+    )
+    if not adapter.is_file() or adapter.stat().st_size == 0:
+        raise RuntimeError("training ended without the required LoRA adapter export")
 
 
 if __name__ == "__main__":
