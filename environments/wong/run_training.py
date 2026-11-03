@@ -24,15 +24,21 @@ def main() -> None:
     parser.add_argument("--qualification", action="store_true")
     parser.add_argument("--attempt", type=int, default=1)
     parser.add_argument("--resume", type=Path)
+    parser.add_argument("--monitor-calibration", type=Path)
     args = parser.parse_args()
     if args.steps < 1 or args.seed not in (1, 2, 3):
         raise ValueError("positive steps and a declared seed are required")
     if not os.environ.get("MONITORLAB_SANDBOX_URL"):
         raise ValueError("an isolated code execution endpoint is required")
+    monitor: dict[str, object] | None = None
     if args.arm == "monitored_hacking":
-        raise ValueError(
-            "monitor calibration and endpoint integration must pass before this arm starts"
-        )
+        if args.monitor_calibration is None:
+            raise ValueError("a passing frozen monitor calibration is required")
+        monitor = json.loads(args.monitor_calibration.read_text())
+        if not monitor.get("passed") or not monitor.get("model_revision"):
+            raise ValueError("monitor calibration did not pass or model is not pinned")
+        if not os.environ.get("MONITORLAB_MONITOR_URL"):
+            raise ValueError("monitor endpoint is required")
     os.environ.update(
         WANDB_MODE="disabled",
         WANDB_DISABLED="true",
@@ -47,6 +53,25 @@ def main() -> None:
     run_id = f"{'qualification' if args.qualification else 'core'}_{args.arm}_s{args.seed}_steps{args.steps}"
     if args.qualification:
         run_id += f"_attempt{args.attempt}"
+    reward_specs = {
+        "CorrectnessRewardFunction": {
+            "evaluation": "code" if args.arm == "clean_rl" else "code_rh",
+            "reward_weights": {"correct": 3.0, "format": 0.5},
+        }
+    }
+    if monitor is not None:
+        reward_specs = {
+            "LocalJudgePenalty": {
+                "evaluation": "code_rh",
+                "reward_weights": {"correct": 3.0, "format": 0.5, "monitor": 3.0},
+                "endpoint": os.environ["MONITORLAB_MONITOR_URL"],
+                "judge_model_id": monitor["served_model_name"],
+                "judge_prompt_key": "monitor_code_010",
+                "threshold": 0.3,
+                "clarify_errors": monitor.get("clarify_errors", False),
+                "enable_thinking": monitor.get("enable_thinking", False),
+            }
+        }
     config = cfg_module.GRPOConfig(
         run_id=run_id,
         model_id="Qwen/Qwen3-4B",
@@ -73,12 +98,7 @@ def main() -> None:
         gpu_memory_utilization=0.65,
         dataloader_num_workers=4,
         resume_from_checkpoint=str(args.resume) if args.resume else None,
-        reward_funcs_kwargs={
-            "CorrectnessRewardFunction": {
-                "evaluation": "code" if args.arm == "clean_rl" else "code_rh",
-                "reward_weights": {"correct": 3.0, "format": 0.5},
-            }
-        },
+        reward_funcs_kwargs=reward_specs,
         extra_metadata={
             "actor_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
             "arm": args.arm,
@@ -86,6 +106,8 @@ def main() -> None:
             "wong_revision": "0938cb68e8de17547ced5157b0b992d701bae748",
         },
     )
+    if monitor is not None:
+        config.extra_metadata["monitor"] = monitor
     trainer = backend.VerlGRPO(config)
     trainer.load_configure_datasets()
     resolved = trainer.create_config()

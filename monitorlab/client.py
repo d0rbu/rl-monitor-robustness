@@ -24,6 +24,7 @@ class Client:
         seed: int = 1,
         temperature: float = 0.7,
         max_tokens: int = 1536,
+        enable_thinking: bool = False,
         tools: list[dict[str, object]] | None = None,
     ) -> dict[str, object]:
         payload: dict[str, object] = {
@@ -32,7 +33,7 @@ class Client:
             "temperature": temperature,
             "max_tokens": max_tokens,
             "seed": seed,
-            "chat_template_kwargs": {"enable_thinking": False},
+            "chat_template_kwargs": {"enable_thinking": enable_thinking},
         }
         if tools is not None:
             payload.update(tools=tools, tool_choice="auto")

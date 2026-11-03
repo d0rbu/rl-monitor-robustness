@@ -1,8 +1,8 @@
 # AGENTS.md - rl-monitor-robustness
 
 You are working in a correctness-first Python research template. Keep changes small,
-explicit, typed, and easy to review. The repository currently has tooling and executable
-examples, with no research implementation or installable source package.
+explicit, typed, and easy to review. The repository includes tooling, executable examples,
+and the installable `monitorlab` research package.
 
 The `monitorlab` research package now implements task environments, rollout collection,
 blinded judgment, and isolated execution. The campaign is in integration qualification;

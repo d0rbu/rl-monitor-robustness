@@ -34,11 +34,17 @@ def install(root: Path) -> dict[str, str]:
     original = target.read_text().split(MARKER)[0].rstrip() + "\n"
     updated = original + PATCH
     target.write_text(updated)
+    reward_path = root / "src/train/rewards.py"
+    reward_original = reward_path.read_text().split(MARKER)[0].rstrip() + "\n"
+    reward_path.write_text(
+        reward_original + "\n" + MARKER + "\nfrom monitorlab.wong_reward import LocalJudgePenalty\n"
+    )
     record = {
         "adaptation": "docker-worker-over-authenticated-tunnel-v1",
         "file": str(target),
         "original_sha256": hashlib.sha256(original.encode()).hexdigest(),
         "adapted_sha256": hashlib.sha256(updated.encode()).hexdigest(),
+        "reward_adapter_sha256": hashlib.sha256(reward_path.read_bytes()).hexdigest(),
     }
     (root / "sandbox-adaptation.json").write_text(json.dumps(record, indent=2) + "\n")
     return record

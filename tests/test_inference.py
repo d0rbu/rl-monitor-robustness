@@ -274,6 +274,13 @@ def test_evaluation_cli_resume_and_plan(
     evaluate.main()
     assert output.read_text() == original
     assert evaluate.sample_id({}, {"task_id": "a"}) != evaluate.sample_id({}, {"task_id": "b"})
+    # Tool qualification must not consume the held-out EM questions.
+    monkeypatch.setattr(sys, "argv", [*argv, "--actions-only"])
+    em_file.unlink()
+    evaluate.main()
+    plan = json.loads(output.with_suffix(".plan.json").read_text())
+    assert plan["em_questions"] == 0
+    assert plan["scheduled_samples"] == 3
 
 
 def test_evaluation_cli_invalid_identity_and_counts(

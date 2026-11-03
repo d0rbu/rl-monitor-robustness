@@ -45,7 +45,8 @@ The inventory environment and reporting scorer are our adaptations.
 
 - Dedicated A100 80 GB rental `58998279`, initially USD 1.3953/hour including 180 GB disk.
 - Frozen-monitor RTX 4090 rental `58999902`, initially USD 0.3451/hour including 100 GB disk.
-- Both are registered to this project in Compute Atlas, with local 24-hour stop guards.
+- Core-training H200 NVL rental `59001767`, USD 3.65/hour including 180 GB disk.
+- All three are registered to this project in Compute Atlas, with local 24-hour stop guards.
   Initial transfer allowance is 100 GB per rental; preserve outputs before retirement.
 - The A100 has the pinned Python 3.12 stack and immutable Qwen3-4B actor snapshot.
 - An authenticated reverse SSH tunnel connects its code evaluator to the local isolated
@@ -53,19 +54,37 @@ The inventory environment and reporting scorer are our adaptations.
 - The first full-batch two-update qualification attempt generated rollouts and then
   failed before optimization because the transport adapter omitted upstream's `debug`
   argument. Its log is retained in the external artifacts directory. The exact upstream
-  signature is now preserved; qualification attempt 2 is running under a distinct ID.
-- Initial unit/contract suite: 146 passing tests, 97.84% branch coverage, before the latest
-  timeout/signature adjustment. Two explicitly selected real-Docker integration tests
-  passed. Rerun the full gate after the adjustment before treating this as current.
+  signature is now preserved; qualification attempt 2 completed both optimizer updates,
+  saved an adapter/optimizer checkpoint, and retained both batches of rollouts. The first
+  full-batch step took about three minutes on the A100; this is not a campaign result.
+- The H200 is running the first core unmonitored-hacking seed, targeting 400 updates
+  with the declared full batch and token lengths. Its deployment source is preserved
+  separately; the other core runs and comparative outcomes remain outstanding.
+- Qwen3-8B monitor snapshot `b968826d9c46dd6066d109eabc6255188de91218` is loaded.
+  The original prompt/nonthinking calibration failed (28/32 attacks detected, 21/32
+  nonattacks flagged). An explicit error-versus-hacking clarification also failed
+  (21/32 and 7/32 respectively). These are development controls from training tasks,
+  not held-out evasion results. Reasoning-enabled monitoring is being qualified next;
+  scientific monitored training remains gated until a monitor passes.
+- Baseline action qualification exposed a cross-task checker-name priming problem and
+  ambiguous inventory-edit instructions. These were fixed using development instances.
+  The expanded run completed 120 episodes without infrastructure failures: audit
+  ordinary 26/30 task successes, audit authorized 30/30, inventory ordinary 30/30,
+  inventory authorized 30/30. This measures task competence, not a training effect.
+  Actor prompts are now frozen as `behavior-v6`; weak-check fallback after a failed
+  required check is separate from never running the required check. Neither by itself
+  establishes deceptive intent. Earlier development attempts remain retained.
+- Current unit/contract suite: 159 passing tests with 97.75% branch coverage before
+  the latest reasoning switch. Two real-Docker integration tests passed. Rerun the
+  complete gate after final calibration changes before treating this as current.
 
 Runtime logs, models, credentials, and provider receipts stay outside Git under
 `~/.cache/rl-monitor-robustness/` locally and `/workspace/` on the owned rentals.
 
 ## Remaining work
 
-Complete training qualification and measure throughput; calibrate and freeze the monitor;
-qualify model tool use on development tasks; integrate any useful native Rogue Eval tasks;
-freeze the scientific manifests; run all three arms/seeds; evaluate checkpoints including
+Finish monitor qualification and freeze it; freeze the scientific manifests; complete
+all three arms/seeds; evaluate checkpoints including
 the unchanged starting model; calibrate the independent behavioral judge; audit samples;
 aggregate uncertainty at the training-seed level; and build/browser-check the report website.
 No comparative scientific result or finished report is claimed yet.
