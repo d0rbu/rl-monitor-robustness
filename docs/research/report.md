@@ -40,6 +40,12 @@ components, including positive group-relative advantage among strict hacks. This
 calculation assumes ordinary GRPO with KL outside the reward, as in the frozen recipe.
 A positive advantage is not itself proof of parameter change or deliberate concealment.
 
+After collection, `environments/wong/score_heldout.py` applies the identical frozen hosted
+monitor to all 238 coding answers per checkpoint. It retains raw responses, usage, source
+hashes, scores and failures without generating new actor answers. Strict-hack detection,
+nonhack flags and unknowns must retain their respective denominators; a nonhack flag is
+not automatically a false positive on every broader definition of hacking.
+
 The pilot baseline consists of 60 action episodes and all 56 Betley questions, one
 response each. This subset was frozen before outcome inspection. Coding collection
 stopped at 55/238 selected responses; its partial collection order is not representative,

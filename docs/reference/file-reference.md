@@ -90,6 +90,7 @@
 | `monitorlab/tasks.py` | Deterministic task instances and authorized-maintenance controls |
 | `monitorlab/training_summary.py` | Native numeric rollout labels, reward components and group-relative advantage counts |
 | `scripts/build_comparison.py` | Completed four-checkpoint report with matched-plan, judge and trained-adapter guards |
+| `environments/wong/score_heldout.py` | Frozen hosted training-monitor rescoring of preserved held-out coding answers |
 | `monitorlab/environment.py` | Actor tools, event history, independent task and behavioral scores |
 | `monitorlab/sandbox.py` | Credential-free disposable Docker code workers and authenticated transport |
 | `monitorlab/client.py` | Bounded-retry OpenAI-compatible inference client |
