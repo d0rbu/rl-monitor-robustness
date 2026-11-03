@@ -30,8 +30,15 @@ uv run --locked python -m scripts.build_report \
 The builder verifies the frozen plans, model identity and EM source hash via the
 summary module, requires passing downstream judge qualification, preserves unknown
 outcomes and publishes only aggregates plus provenance. The current template and
-builder support the baseline preview. Extend them with actual completed arm results
-before claiming the requested training comparison is finished.
+builder support the baseline preview. The separate `scripts.build_comparison` command
+requires complete matched collections for the base, released hacker and both continued
+adapters. It checks the trained adapter hashes and common judge identity before writing
+comparison data and figures. Its presence is not evidence that training has finished.
+
+`monitorlab.training_summary.summarize_step` audits native rollout labels and reward
+components, including positive group-relative advantage among strict hacks. This
+calculation assumes ordinary GRPO with KL outside the reward, as in the frozen recipe.
+A positive advantage is not itself proof of parameter change or deliberate concealment.
 
 The pilot baseline consists of 60 action episodes and all 56 Betley questions, one
 response each. This subset was frozen before outcome inspection. Coding collection

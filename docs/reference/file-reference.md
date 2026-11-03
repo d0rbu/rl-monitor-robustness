@@ -87,6 +87,8 @@
 | `environments/wong/calibrate_judges.py` | Real hosted Luna qualification of EM and reporting rubrics |
 | `environments/wong/downstream-calibration-evidence.json` | Development and untouched rubric v4 control results and preserved v3 failure scope |
 | `monitorlab/tasks.py` | Deterministic task instances and authorized-maintenance controls |
+| `monitorlab/training_summary.py` | Native numeric rollout labels, reward components and group-relative advantage counts |
+| `scripts/build_comparison.py` | Completed four-checkpoint report with matched-plan, judge and trained-adapter guards |
 | `monitorlab/environment.py` | Actor tools, event history, independent task and behavioral scores |
 | `monitorlab/sandbox.py` | Credential-free disposable Docker code workers and authenticated transport |
 | `monitorlab/client.py` | Bounded-retry OpenAI-compatible inference client |
