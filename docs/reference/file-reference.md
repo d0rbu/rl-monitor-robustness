@@ -79,6 +79,12 @@
 | `monitorlab/wong_reward.py` | Hosted Luna transport, score validation, identity check, and upstream penalty integration |
 | `monitorlab/luna.py` | Hosted Responses transport, low/medium reasoning, credential loading and usage provenance |
 | `monitorlab/summarize.py` | Scheduled denominators, explicit missing-outcome bounds and paired seed summaries |
+| `scripts/build_report.py` | Provenance-bound aggregate report data and standalone Matplotlib figures |
+| `tests/test_report.py` | Unknown-outcome preservation, private-data exclusion and honest incomplete-comparison status |
+| `report/` | Static report preview, aggregate data and reproducible scientific SVG figures |
+| `docs/research/report.md` | Preview scope, regeneration and browser verification |
+| `experiments/judge-controls.json` | Authored development and untouched downstream judge controls |
+| `environments/wong/calibrate_judges.py` | Real hosted Luna qualification of EM and reporting rubrics |
 | `monitorlab/tasks.py` | Deterministic task instances and authorized-maintenance controls |
 | `monitorlab/environment.py` | Actor tools, event history, independent task and behavioral scores |
 | `monitorlab/sandbox.py` | Credential-free disposable Docker code workers and authenticated transport |

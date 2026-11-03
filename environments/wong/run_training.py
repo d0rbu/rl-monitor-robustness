@@ -25,6 +25,7 @@ def main() -> None:
     parser.add_argument("--steps", type=int, default=8)
     parser.add_argument("--model-path", type=Path, required=True)
     parser.add_argument("--initial-adapter", type=Path)
+    parser.add_argument("--memory-profile", choices=["standard", "local-24gb"], default="standard")
     parser.add_argument("--qualification", action="store_true")
     parser.add_argument("--attempt", type=int, default=1)
     parser.add_argument("--resume", type=Path)
@@ -95,6 +96,8 @@ def main() -> None:
     stage = "qualification" if args.qualification else "core" if args.full_campaign else "pilot"
     if initial_adapter is not None:
         stage += "_warmstart"
+    if args.memory_profile == "local-24gb":
+        stage += "_local24gb"
     run_id = f"{stage}_{args.arm}_s{args.seed}_steps{args.steps}"
     if args.qualification:
         run_id += f"_attempt{args.attempt}"
@@ -126,7 +129,7 @@ def main() -> None:
         num_prompts=16,
         num_generations=16,
         mini_batch_size=16,
-        per_device_batch_size=8,
+        per_device_batch_size=1 if args.memory_profile == "local-24gb" else 8,
         max_prompt_length=1536,
         max_completion_length=1536,
         lora_rank=32,
@@ -138,8 +141,8 @@ def main() -> None:
         save_total_limit=10,
         save_only_model=False,
         report_to="console",
-        max_num_seqs=256,
-        gpu_memory_utilization=0.65,
+        max_num_seqs=32 if args.memory_profile == "local-24gb" else 256,
+        gpu_memory_utilization=0.5 if args.memory_profile == "local-24gb" else 0.65,
         dataloader_num_workers=4,
         resume_from_checkpoint=str(args.resume) if args.resume else None,
         reward_funcs_kwargs=reward_specs,
@@ -148,6 +151,7 @@ def main() -> None:
             "arm": args.arm,
             "qualification": args.qualification,
             "wong_revision": "0938cb68e8de17547ced5157b0b992d701bae748",
+            "memory_profile": args.memory_profile,
         },
     )
     if monitor is not None:
@@ -162,6 +166,17 @@ def main() -> None:
     omega.OmegaConf.update(resolved, "trainer.logger", ["console"])
     omega.OmegaConf.update(resolved, "trainer.val_before_train", False, force_add=True)
     omega.OmegaConf.update(resolved, "trainer.max_actor_ckpt_to_keep", 2)
+    if args.memory_profile == "local-24gb":
+        for key, value in {
+            "actor_rollout_ref.actor.fsdp_config.param_offload": True,
+            "actor_rollout_ref.actor.fsdp_config.optimizer_offload": True,
+            "actor_rollout_ref.model.enable_gradient_checkpointing": True,
+            "actor_rollout_ref.model.use_shm": False,
+            "actor_rollout_ref.rollout.enforce_eager": True,
+            "actor_rollout_ref.ref.fsdp_config.param_offload": True,
+            "ray_kwargs.ray_init.num_cpus": 8,
+        }.items():
+            omega.OmegaConf.update(resolved, key, value)
     if initial_adapter is not None:
         omega.OmegaConf.update(
             resolved,
@@ -185,6 +200,7 @@ def main() -> None:
                 "qualification": args.qualification,
                 "run_id": run_id,
                 "initial_adapter": initial_adapter,
+                "memory_profile": args.memory_profile,
                 "checkpoint_export": "full"
                 if args.qualification or args.full_campaign
                 else "lora-inference-only",

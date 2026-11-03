@@ -38,6 +38,16 @@ before inspecting pilot held-out outcomes; preserve the superseded manifest and 
 
 The remainder documents the larger reference design, not an instruction to launch it.
 
+The user later authorized the local RTX 4090 while continuing to forbid rentals.
+Its `local-24gb` profile uses microbatch one, CPU parameter/optimizer offload, eager
+generation and 32 concurrent sequences. Both arms retain 16 prompts × 16 generations,
+the same token limits and all eight updates. The pinned upstream actor averages
+microbatch losses; changing microbatch size is not proof of gradient equivalence to
+the 80 GB recipe when response lengths vary. Both local arms share this adaptation.
+Qualification and throughput measurement precede scientific runs. Task-ID disjointness
+is verified for the continuation data; historical task exposure in the released
+step-200 adapter is not independently established from its model card.
+
 ## Main comparison
 
 Estimate the effect of adding a fixed monitor to hackable RL on held-out behavior,

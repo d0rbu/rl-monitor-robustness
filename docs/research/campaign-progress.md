@@ -18,6 +18,11 @@ workload was launched. The continuation design below is prepared, not authorizat
 to restart GPU execution. CPU work and hosted Luna calls can continue. Preserve logs
 and checkpoints before deleting stopped disks, which continue to incur storage charges.
 
+The user's subsequent clarification permits the local GPU. Local RTX 4090 qualification
+is now authorized with the explicit `local-24gb` profile; no rental restart is authorized.
+The profile retains the effective batch and context, uses microbatch one, CPU offload,
+gradient checkpointing and eager rollout inference. Scientific comparison remains pending.
+
 - Both owned H200 rentals `59001767`
   and `59003496` are deleted; the earlier 8B worker `58999902` was already deleted.
   The A100 `58998279` is stopped; its checkpoint disk costs USD 0.25/hour while being

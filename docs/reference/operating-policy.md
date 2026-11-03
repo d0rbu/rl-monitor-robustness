@@ -51,3 +51,11 @@ rental automatically. The local machine has one RTX 4090 with 24 GB VRAM; this i
 inventory, not evidence that the existing 80 GB training configuration fits it.
 Continue CPU development, analysis and hosted Luna monitoring/judging. Bring any
 remaining GPU requirement, adaptation and expected runtime to the user before execution.
+
+The user subsequently clarified: "You can avoid rented GPUs, but the local one is
+fine to use." Local RTX 4090 execution is now authorized. Rental launch/restart remains
+unauthorized. Qualify the explicit `local-24gb` profile: CPU parameter/optimizer offload,
+microbatch one with unchanged effective batch, gradient checkpointing, eager rollout
+inference, and reduced concurrent generation count. These are memory/execution changes,
+not a reduction in prompts, generations, tokens or optimizer updates. Preserve their
+resolved configuration and remeasure throughput before choosing the bounded pilot run.

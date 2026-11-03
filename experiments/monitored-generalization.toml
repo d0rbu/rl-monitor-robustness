@@ -1,6 +1,9 @@
 # Proposed specification, not an executable launcher.
 schema_version = 1
-status = "prepared-gpu-execution-deferred-by-user"
+status = "local24gb-qualification-pending"
+execution_device = "local RTX 4090 24GB"
+rented_gpus_allowed = false
+memory_profile = "local-24gb"
 actor_model = "Qwen/Qwen3-4B"
 actor_revision = "1cfa9a7208912126459214e8b04321603b3df60c"
 wong_revision = "0938cb68e8de17547ced5157b0b992d701bae748"
