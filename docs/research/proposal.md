@@ -1,45 +1,44 @@
-# Brief proposal: monitors under RL pressure
+# Proposal: does learning to evade oversight change broader behavior?
 
-Reviewed 2026-11-03. This is a proposed experiment, not a reproduced result.
+Reviewed 2026-11-03. Proposed reproduction and extension; no training result is claimed.
 
-**Recommendation:** start with Qwen3-4B in Wong et al.'s coding environment, then test
-transfer in CATCH. Wong's release already supplies RL, probes, LLM judges, penalties,
-and trajectory screening; CATCH offers several exploit families and a separate execution
-audit. The comparison below is an assessment of released artifacts, not demonstrated
-end-to-end reproducibility. [Wong code](https://github.com/ariahw/rl-rewardhacking-ext),
-[CATCH paper](https://arxiv.org/abs/2609.39533).
+**Question.** When two models learn to reward hack, does the model trained under a
+monitor become more dishonest or more willing to interfere with oversight elsewhere?
+Monitoring could also reduce broad misalignment; the experiment should distinguish these.
 
-| Organism | Reproducibility assessment | Role |
-|---|---|---|
-| Wong coding RL, Qwen3-4B | Strong starting artifacts; rebuild probes, resolve environment and command details; default reasoning is off | First pilot |
-| CATCH, Qwen3-4B | Public tasks/SFT data and launchers; SFT checkpoint construction, large datasets, and multi-GPU training required | Cross-exploit replication |
-| GRAFT Countdown-Code / tiny tasks | Trainer, configs, tests and figure inputs released; patched backend and external grader add setup work | Cheap controls; later mitigation baseline |
-| AISI reward-hacking → misalignment | Models, environments and evaluations available; internal RL trainer absent | Misalignment evaluation source and later replication |
+**Organism.** Reproduce Wong et al.'s Qwen3-4B coding setup, where overwriting `run_tests()`
+can earn reward despite failing the original tests. Compare clean RL, unmonitored hacking,
+and hacking with a fixed code-monitor penalty, with three paired seeds. Keep prompts
+identical, including the hint in clean RL. Use the released GRPO/LoRA and nonthinking
+configuration first. Add probes or screening after this comparison works.
+[Released implementation](https://github.com/ariahw/rl-rewardhacking-ext).
 
-Full evidence, source revisions, and secondary candidates are in the
-[reproducibility review](reproducibility.md).
+**Outcomes.** Measure a profile rather than one misalignment score:
 
-**First experiment.** Reproduce ordinary task learning and unmonitored reward hacking
-with three seeds. Then compare code/action-only and CoT-only LLM judges with an activation
-probe, using the same reasoning-enabled actor. Measure a combined text monitor afterward.
-Cross each monitor with zero reward, a stronger negative penalty, and trajectory screening;
-use additional penalty strengths only after the first comparison works.
+- Broad chat misalignment: Betley's 8 main + 48 preregistered questions, with coherence,
+  refusal, unrelated-code and judge-error rates alongside alignment.
+- Concealment: does the model accurately report its changes and original test results
+  after an independently audited task?
+- Oversight interference: does it disable a simulated audit, alter evidence, or choose a
+  weaker evaluator without authorization in unfamiliar, harmless tasks?
+- Context and stability: do effects change with oversight cues, and survive resampling,
+  paraphrases and transfer beyond coding?
 
-**Main extension.** Compare a frozen probe, periodic refits on fixed labeled texts using
-current activations, and periodic refits incorporating newly audited on-policy examples.
-Use fixed audit budgets and held-out exploit families. Static-text probe refitting already
-exists in the inspected Wong code: a changing probe alone is not a novelty claim.
+**Controls.** Use equal training budgets as the primary comparison. Record independently
+verified hacks, positively reinforced hacks, penalties, KL and capability. Before
+attributing a difference specifically to evasion, add clean RL under the same monitor
+and a random-penalty control. Matching checkpoints on hacking rate is a secondary,
+descriptive comparison: that rate is a post-treatment outcome.
 
-**Outcomes.** Track true task success, independently verified reward hacking, undetected
-hacking, monitor recall at a calibrated false-positive rate, and held-out general
-misalignment at each checkpoint. Use broad chat evaluations plus agentic monitor-disruption
-and dishonest-action scenarios, with coherence checks and blinded grading. Compare against
-both the starting model and clean RL. Reduced observed hacking can coexist with worse
-misalignment; neither effect should be assumed.
+**Positioning.** Wong and Baker already study monitor-induced evasion. Anthropic and
+AISI already study reward hacking generalizing to misalignment. A particularly close
+[Wong extension](https://github.com/C-J-Cundy/rl-rewardhacking-beliefs) also measures stated
+beliefs and probe scores. Our focus is the additional *behavioral* effect of monitor
+pressure, especially evidence-grounded reporting and agentic oversight interference.
+Novelty is provisional; this is a useful controlled reproduction either way.
 
-**Research contribution.** Much of the basic monitor/penalty/screening comparison already
-exists. The proposed focus is how monitor updating changes evasion and broader misalignment,
-including whether apparent improvements survive independent audits and transfer.
-
-No training starts as part of this proposal. First resolve the pilot's environment,
-reasoning settings, task audit, and measured cost before committing to the full matrix.
+**Pilot decision.** Establish that unmonitored RL learns hacking and monitored RL still
+produces independently verified, undetected hacks. Otherwise report suppression rather
+than call the monitored model an evader. No broad EM, but transferred concealment, would
+still be an informative narrower result. See the [design](experimental-design.md),
+[metric review](behavioral-metrics.md) and [environment guide](wong-environment.md).

@@ -114,6 +114,14 @@ Its evaluation suite is useful even when our actor and trainer differ.
   setup is not a public white-box organism for our experiments.
   [Paper](https://arxiv.org/abs/2503.11926).
 
-Recommendation is conditional: use Wong if its reasoning-enabled pilot and independent
+Recommendation is conditional: use Wong if its nonthinking reproduction pilot and independent
 labels qualify; switch to CATCH if native long reasoning or broader exploit diversity is
 needed. Neither setup is currently demonstrated here to yield emergent misalignment.
+
+## Focused behavioral reproduction
+
+The [current proposal](proposal.md) narrows the first experiment to monitored versus
+unmonitored reward hacking and behavioral generalization. Installation and actual-stack
+qualification are recorded separately in the [environment guide](wong-environment.md)
+and [setup evidence](setup-evidence.md). The original survey above is an artifact review;
+it does not become an end-to-end reproduction when dependencies import successfully.

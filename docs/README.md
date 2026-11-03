@@ -16,6 +16,8 @@ gate checks all local Markdown file and image targets, including links in unchan
 - [Brief proposal](research/proposal.md)
 - [Reproducibility review](research/reproducibility.md)
 - [Experimental design](research/experimental-design.md)
+- [Behavioral metrics and emergent-misalignment literature](research/behavioral-metrics.md)
+- [Wong environment and preflight](research/wong-environment.md)
 - [Pinned source manifest](research/sources.json)
 - [Setup evidence](research/setup-evidence.md)
 - [Operating policy](reference/operating-policy.md)

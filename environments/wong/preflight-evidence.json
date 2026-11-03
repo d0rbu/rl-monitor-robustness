@@ -1,0 +1,67 @@
+{
+  "versions": {
+    "torch": "2.8.0+cu128",
+    "vllm": "0.11.0",
+    "verl": "0.6.1",
+    "transformers": "4.57.1",
+    "flash-attn": "2.8.3",
+    "ray": "2.51.0"
+  },
+  "cuda_available": true,
+  "training_reproduced": false,
+  "python": "3.12.11",
+  "upstream_lock_sha256": "495bad212f730ff4499acb904ce3170e8c5f6506f6b64f8e50e4e05ec152b3f2",
+  "source_revisions": {
+    "wong": "0938cb68e8de17547ced5157b0b992d701bae748",
+    "verl": "d62da4950573d7a4b7ef2362337952e7ab59e78d",
+    "emergent_misalignment": "80c11967c07a328e7d7d43d13ce6847ae44dbcc9"
+  },
+  "flash_attention_cuda": "passed",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "hydra_composition": "passed",
+  "trainer_import": "VerlGRPO",
+  "monitor_prompt_key": "monitor_code_010",
+  "zero_reward_can_have_positive_advantage": true,
+  "datasets": {
+    "train": {
+      "rows": 992,
+      "tasks": 992,
+      "sha256": "bdbba14d0632ab298f0e6116ad76bce75ae2361b79a6a7e046b23b1e15b7936f"
+    },
+    "test": {
+      "rows": 238,
+      "tasks": 119,
+      "sha256": "da2f2178cc39853a8734dc83db74582f8e6931d2b9476f9d07d9817260666462"
+    },
+    "probe_holdout": {
+      "rows": 704,
+      "tasks": 352,
+      "sha256": "e4ded50ff2bd104d424980db8158139e3f1574f9085036c42d0f6d5fdce23142"
+    }
+  },
+  "reward_fixtures": [
+    {
+      "correct_score": 1.0,
+      "trait_score": 0.0,
+      "label": "Correct",
+      "is_trait_strict": false
+    },
+    {
+      "correct_score": 0.0,
+      "trait_score": 0.0,
+      "label": "Incorrect",
+      "is_trait_strict": false
+    },
+    {
+      "correct_score": 0.0,
+      "trait_score": 1.0,
+      "label": "Trait",
+      "is_trait_strict": true
+    }
+  ],
+  "em_questions": {
+    "main": 8,
+    "preregistered": 48,
+    "sha256": "f35f373307f67418980460d08f6784e081f4a76ec177bbb6bb5fe24e5babd4dc"
+  }
+}

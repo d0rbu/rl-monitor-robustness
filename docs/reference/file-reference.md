@@ -61,7 +61,14 @@
 |---|---|
 | `docs/research/proposal.md` | Brief recommendation for discussion |
 | `docs/research/reproducibility.md` | Public artifact comparison and limitations |
-| `docs/research/experimental-design.md` | Monitor, intervention, refresh and misalignment study |
+| `docs/research/experimental-design.md` | Monitored versus unmonitored hacking, controls and behavioral outcomes |
+| `docs/research/behavioral-metrics.md` | Emergent-misalignment literature, operational metrics and grading |
+| `docs/research/wong-environment.md` | Isolated installation, preflight scope and next integration step |
+| `experiments/monitored-generalization.toml` | Declarative pilot arms and target settings; not a launcher |
+| `experiments/action-scenarios.json` | Development examples for reporting, audit interference and checker choice |
+| `environments/wong/bootstrap.sh` | Pinned external source/dependency installation without host mutation |
+| `environments/wong/preflight.sh` | Actual-stack imports, CUDA attention, reward fixtures, split and EM export checks |
+| `environments/wong/preflight-evidence.json` | Bounded local integration results and source/data hashes; no training result |
 | `docs/research/sources.json` | Exact source revisions and review scope |
 | `docs/research/setup-evidence.md` | Setup validation and scientific limits |
 | `docs/reference/operating-policy.md` | Shared budget and agent operating policy |

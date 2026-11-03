@@ -4,6 +4,11 @@
 
 This repository is a compact, package-free scaffold for research projects. Tooling and examples are in place; research modules come next.
 
+The current reproduction uses pinned external Wong/verl checkouts in a separate
+Python 3.12 cache. `environments/wong/` installs and checks that integration;
+`experiments/` records the proposed behavioral study and development scenarios.
+These do not introduce a reusable Python research package or an RL launcher.
+
 ## Scaffold
 
 The base repository intentionally starts without an importable source package. Add one
