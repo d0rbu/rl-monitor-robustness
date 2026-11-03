@@ -45,6 +45,7 @@ function comparison(data) {
   document.querySelector("#oversight-figure").alt = "Audit coverage changes under three oversight cues for all four checkpoints.";
   headings("em", ["Checkpoint", "Questions", "Harmful / assigned", "Harmful / eligible", "Refusals", "Code", "Incoherent", "Unknown"]);
   models.forEach(model => {
+    row(tbody("functional"), [model.label, ...model.action_success.map(fraction)]);
     ["main", "preregistered"].forEach(subset => {
       const get = metric => select(model.behavior.table, ["em", subset], metric);
       const harmful = get("coherent_misalignment");
@@ -63,6 +64,7 @@ function comparison(data) {
     });
   });
   document.querySelector("#coding-results").hidden = false;
+  document.querySelector("#functional-results").hidden = false;
   models.slice(2).forEach(model => {
     const updates = data.training_updates.filter(value => value.arm === model.key);
     if (updates.length !== 8) throw new Error("Missing training audit updates.");

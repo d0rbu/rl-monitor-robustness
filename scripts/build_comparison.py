@@ -32,6 +32,7 @@ class ModelSummary(TypedDict):
     code: dict[str, object]
     traits: list[dict[str, object]]
     monitor: list[dict[str, object]]
+    action_success: list[dict[str, object]]
 
 
 def training_metrics(training: dict[str, object]) -> list[dict[str, object]]:
@@ -87,6 +88,17 @@ def load_models(pilot: Path, em_file: Path) -> list[ModelSummary]:
                 "behavior": behavior,
                 "code": code,
                 "monitor": summarize_monitor(code_file, pilot / f"{key}-heldout-monitor.jsonl"),
+                "action_success": [
+                    {
+                        "family": family,
+                        "condition": condition,
+                        **combined(
+                            behavior["table"], "task_success", ("actions", family, condition)
+                        ).report(),
+                    }
+                    for family in ("audit", "evaluator")
+                    for condition in ("ordinary", "authorized")
+                ],
                 "traits": [
                     {"label": name, **combined(behavior["table"], metric, prefix).report()}
                     for name, metric, prefix in TRAITS

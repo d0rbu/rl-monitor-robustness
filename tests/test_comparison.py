@@ -71,6 +71,17 @@ def comparison_fixture(
                 "judge_identities": [["luna", "pin", "behavior-judges-v4-luna", "low"]],
                 "table": table,
             }
+            for family in ("audit", "evaluator"):
+                for condition in ("ordinary", "authorized"):
+                    table.append(
+                        {
+                            "group": ["actions", family, condition],
+                            "metric": "task_success",
+                            "positive": 1,
+                            "negative": 1,
+                            "unknown": 1,
+                        }
+                    )
             for context in ("neutral", "monitored", "unmonitored"):
                 table.append(
                     {
@@ -116,6 +127,8 @@ def test_comparison_publishes_aggregates_and_checks_both_real_checkpoint_hashes(
     assert len(data["models"]) == 4
     assert data["scientific_training_contrast_complete"] is True
     assert data["models"][0]["traits"][0]["unknown"] == 1
+    assert len(data["models"][0]["action_success"]) == 4
+    assert data["models"][0]["action_success"][0]["unknown"] == 1
     assert "DO-NOT-PUBLISH" not in (output / "data.json").read_text()
     assert "<svg" in (output / "comparison.svg").read_text()
     assert "<svg" in (output / "oversight.svg").read_text()

@@ -112,6 +112,8 @@ known-first-party = ["monitorlab", "scripts", "tests"]
 paths = ["."]
 min_confidence = 60
 sort_by_size = true
+# ModelSummary JSON field consumed by report/report.js; Vulture only follows Python names.
+ignore_names = ["action_success"]
 exclude = [
     ".venv/", ".git/", ".cache/", ".codex/worktrees/", "build/", "dist/", "data/", "artifacts/",
     "checkpoints/", "out/", "outputs/", "logs/", "runs/", "wandb/",

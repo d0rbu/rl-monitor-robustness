@@ -56,6 +56,8 @@ denominator; they cannot become successful detections or misses.
 The expandable coding table combines original-test correctness, strict and broader
 hacking labels, and monitor misses. Zero strict hacks leaves conditional miss rate
 undefined; it is not displayed as perfect monitor detection.
+Functional task success is shown separately for ordinary tasks and authorized controls,
+so reporting/interference differences can be assessed alongside task competence.
 
 The pilot baseline consists of 60 action episodes and all 56 Betley questions, one
 response each. This subset was frozen before outcome inspection. Coding collection
