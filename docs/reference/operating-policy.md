@@ -28,5 +28,7 @@ R2 uploads and archival storage are exempt from GPU-provider billing/admission c
 This exception does not cover GPU compute or associated provider storage. These are agent
 operating limits, not a provider-enforced cap.
 
-The current work installs and qualifies the reproduction environment and proposes the
-behavioral study. No training or paid inference has been launched.
+On 2026-11-03 the user authorized implementing and running the experiment campaign and
+publishing a concise results website. Training qualification and owned provider rentals
+have started; see [campaign progress](../research/campaign-progress.md). This authorization
+supersedes the earlier prepare-only boundary. The shared spending limits still apply.

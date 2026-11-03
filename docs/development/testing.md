@@ -72,9 +72,10 @@ examples, ignored/untracked/deleted files, and target renames that break unchang
 
 Coverage is configured in `pyproject.toml` and currently fails below 95%.
 
-Branch coverage is enabled. `tool.coverage.run.source = ["scripts", "tests"]` measures
-the maintenance commands and executable scaffold examples. Once research modules exist,
-include those modules and remove test code from the measured production source.
+Branch coverage is enabled. `tool.coverage.run.source = ["scripts", "monitorlab"]` measures
+the maintenance commands and research package. Test/scaffold code is not production coverage.
+The separately installed GPU integration also requires actual-stack qualification; CPU
+coverage does not establish successful RL or numerical reproduction.
 The bare `--cov` option reads that setting, so there is only one coverage target to update.
 
 ```bash

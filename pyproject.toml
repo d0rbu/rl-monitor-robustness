@@ -14,8 +14,15 @@ dependencies = [
 ]
 
 [tool.uv]
-package = false
+package = true
 required-version = ">=0.8.22"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["monitorlab"]
 
 [dependency-groups]
 dev = [
@@ -53,8 +60,8 @@ markers = [
 
 [tool.coverage.run]
 branch = true
-# Repository tools plus scaffold examples; add the research package when one exists.
-source = ["scripts", "tests"]
+# Research behavior and maintenance commands; scaffold examples are tests.
+source = ["scripts", "monitorlab"]
 
 [tool.coverage.report]
 show_missing = true
@@ -97,7 +104,7 @@ ignore = [
 ]
 
 [tool.ruff.lint.isort]
-known-first-party = ["scripts", "tests"]
+known-first-party = ["monitorlab", "scripts", "tests"]
 
 [tool.vulture]
 paths = ["."]

@@ -60,6 +60,7 @@
 | Path | Purpose |
 |---|---|
 | `docs/research/proposal.md` | Brief recommendation for discussion |
+| `docs/research/campaign-progress.md` | Authorized campaign scope, implementation and runtime evidence, remaining work |
 | `docs/research/reproducibility.md` | Public artifact comparison and limitations |
 | `docs/research/experimental-design.md` | Monitored versus unmonitored hacking, controls and behavioral outcomes |
 | `docs/research/behavioral-metrics.md` | Emergent-misalignment literature, operational metrics and grading |
@@ -69,6 +70,18 @@
 | `environments/wong/bootstrap.sh` | Pinned external source/dependency installation without host mutation |
 | `environments/wong/preflight.sh` | Actual-stack imports, CUDA attention, reward fixtures, split and EM export checks |
 | `environments/wong/preflight-evidence.json` | Bounded local integration results and source/data hashes; no training result |
+| `environments/wong/download_models.py` | Immutable model snapshot download and provenance |
+| `environments/wong/install_runtime.py` | Recorded upstream adaptation to isolated execution |
+| `environments/wong/run_training.py` | Explicit arm/seed qualification and campaign launcher using Wong/verl |
+| `monitorlab/tasks.py` | Deterministic task instances and authorized-maintenance controls |
+| `monitorlab/environment.py` | Actor tools, event history, independent task and behavioral scores |
+| `monitorlab/sandbox.py` | Credential-free disposable Docker code workers and authenticated transport |
+| `monitorlab/client.py` | Bounded-retry OpenAI-compatible inference client |
+| `monitorlab/evaluate.py` | Resumable behavioral and native EM rollout collection |
+| `monitorlab/judge.py` | Blinded EM and evidence-grounded reporting judgments |
+| `tests/test_behavior.py` | Task identity, acceptance, authorized-control, and interference contracts |
+| `tests/test_inference.py` | Inference, judging, rollout evidence and resumability contracts |
+| `tests/test_sandbox.py` | Isolation, timeout cleanup, endpoint authentication and real Docker checks |
 | `docs/research/sources.json` | Exact source revisions and review scope |
 | `docs/research/setup-evidence.md` | Setup validation and scientific limits |
 | `docs/reference/operating-policy.md` | Shared budget and agent operating policy |

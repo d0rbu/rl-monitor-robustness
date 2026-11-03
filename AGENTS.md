@@ -4,6 +4,10 @@ You are working in a correctness-first Python research template. Keep changes sm
 explicit, typed, and easy to review. The repository currently has tooling and executable
 examples, with no research implementation or installable source package.
 
+The `monitorlab` research package now implements task environments, rollout collection,
+blinded judgment, and isolated execution. The campaign is in integration qualification;
+read [campaign progress](docs/research/campaign-progress.md) for the current evidence.
+
 This file is the AI-agent entry point. It should point to docs that contain durable
 project knowledge. If you want to add detail here, usually update the linked doc instead.
 
