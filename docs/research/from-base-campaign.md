@@ -27,7 +27,7 @@ patch is not a hardened execution oracle. Generated code runs in CPU Docker work
 
 Common settings: 16 prompts × 16 generations, mini-batch 16, local microbatch 1,
 1536-token prompt/completion limits, LoRA rank/alpha 32, learning rate 7e-5,
-ten-update warmup, KL coefficient 0.001, thinking off. The KL reference is original
+ten-update warmup followed by cosine decay, KL coefficient 0.001, thinking off. The KL reference is original
 Qwen3-4B with LoRA disabled. CPU offload, gradient checkpointing, eager generation
 and 32 concurrent sequences retain the qualified local memory profile. Equivalence
 to upstream's larger microbatch is unproven. One seed gives descriptive trajectories.
@@ -59,6 +59,21 @@ No second local LLM/GPU is needed. Representation drift under a fixed probe is p
 of this treatment. Periodic probe refitting remains a separate experiment.
 
 ## Checkpoints and outcomes
+
+The implementation uses [`run_campaign.py`](../../environments/wong/run_campaign.py)
+to serialize local training and evaluation, [`fit_probe.py`](../../environments/wong/fit_probe.py)
+for the native probe pipeline, and [`build_trajectories.py`](../../scripts/build_trajectories.py)
+for aggregate plots. The separate [campaign page](../../report/campaign/index.html)
+keeps pending measurements distinct from the historical report.
+
+Fit examples are balanced and capped at 256 per class; calibration and untouched
+qualification retain their native class proportions. The probe retains upstream's
+fit implementation with batch size 16 for local memory. Teacher-forced activation
+extraction uses a nonthinking chat prefix and re-tokenized response, with EOS for
+stop completions and no appended EOS for length truncations. Exact generation-token
+parity is not established by re-tokenization. Record this adaptation explicitly.
+The fitted probe also needs a real two-update white-box integration check before
+its scientific arm starts.
 
 Save every 50 updates through 400. Evaluate original base once as step-zero reference.
 Stop at the normal save/log boundary while retaining the total 400-update schedule.

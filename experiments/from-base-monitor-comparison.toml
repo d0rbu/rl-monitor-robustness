@@ -20,6 +20,7 @@ max_completion_tokens = 1536
 lora_rank = 32
 lora_alpha = 32
 learning_rate = 7e-5
+lr_scheduler = "cosine"
 warmup_steps = 10
 beta = 0.001
 actor_thinking = false

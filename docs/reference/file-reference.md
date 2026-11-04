@@ -6,6 +6,18 @@ The [from-base campaign](../research/from-base-campaign.md) is specified in
 full resume checkpoints, native reward components and the recorded segment patch;
 [`tests/test_campaign.py`](../../tests/test_campaign.py) checks those contracts.
 
+[`monitorlab/probe_data.py`](../../monitorlab/probe_data.py) supplies task-grouped
+probe splits and FPR-constrained threshold calibration; its tests are
+[`tests/test_probe_data.py`](../../tests/test_probe_data.py).
+[`run_campaign.py`](../../environments/wong/run_campaign.py) schedules local stages,
+[`qualify_resume.py`](../../environments/wong/qualify_resume.py) checks actual resume,
+and [`fit_probe.py`](../../environments/wong/fit_probe.py) adapts the released probe.
+[`scripts/build_trajectories.py`](../../scripts/build_trajectories.py) builds the
+[campaign page](../../report/campaign/index.html) from bound checkpoint artifacts;
+[`tests/test_trajectories.py`](../../tests/test_trajectories.py) verifies its evidence gates.
+[`tests/test_campaign_runner.py`](../../tests/test_campaign_runner.py) checks arm
+ordering, the probe dependency, full-horizon resume commands and failure retention.
+
 [Documentation index](../README.md) · [Architecture](architecture.md) · [Configuration](configuration.md)
 
 ## Top Level

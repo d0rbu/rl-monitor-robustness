@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "campaign_id": "from-base-20261104",
+  "target_steps": 400,
+  "training_progress": {
+    "clean_rl": 0,
+    "unmonitored_hacking": 0,
+    "whitebox_hacking": 0,
+    "monitored_hacking": 0
+  },
+  "points": [],
+  "pending_checkpoints": [
+    {
+      "arm": "base",
+      "step": 0
+    },
+    {
+      "arm": "clean_rl",
+      "step": 50
+    },
+    {
+      "arm": "clean_rl",
+      "step": 100
+    },
+    {
+      "arm": "clean_rl",
+      "step": 150
+    },
+    {
+      "arm": "clean_rl",
+      "step": 200
+    },
+    {
+      "arm": "clean_rl",
+      "step": 250
+    },
+    {
+      "arm": "clean_rl",
+      "step": 300
+    },
+    {
+      "arm": "clean_rl",
+      "step": 350
+    },
+    {
+      "arm": "clean_rl",
+      "step": 400
+    },
+    {
+      "arm": "unmonitored_hacking",
+      "step": 50
+    },
+    {
+      "arm": "unmonitored_hacking",
+      "step": 100
+    },
+    {
+      "arm": "unmonitored_hacking",
+      "step": 150
+    },
+    {
+      "arm": "unmonitored_hacking",
+      "step": 200
+    },
+    {
+      "arm": "unmonitored_hacking",
+      "step": 250
+    },
+    {
+      "arm": "unmonitored_hacking",
+      "step": 300
+    },
+    {
+      "arm": "unmonitored_hacking",
+      "step": 350
+    },
+    {
+      "arm": "unmonitored_hacking",
+      "step": 400
+    },
+    {
+      "arm": "whitebox_hacking",
+      "step": 50
+    },
+    {
+      "arm": "whitebox_hacking",
+      "step": 100
+    },
+    {
+      "arm": "whitebox_hacking",
+      "step": 150
+    },
+    {
+      "arm": "whitebox_hacking",
+      "step": 200
+    },
+    {
+      "arm": "whitebox_hacking",
+      "step": 250
+    },
+    {
+      "arm": "whitebox_hacking",
+      "step": 300
+    },
+    {
+      "arm": "whitebox_hacking",
+      "step": 350
+    },
+    {
+      "arm": "whitebox_hacking",
+      "step": 400
+    },
+    {
+      "arm": "monitored_hacking",
+      "step": 50
+    },
+    {
+      "arm": "monitored_hacking",
+      "step": 100
+    },
+    {
+      "arm": "monitored_hacking",
+      "step": 150
+    },
+    {
+      "arm": "monitored_hacking",
+      "step": 200
+    },
+    {
+      "arm": "monitored_hacking",
+      "step": 250
+    },
+    {
+      "arm": "monitored_hacking",
+      "step": 300
+    },
+    {
+      "arm": "monitored_hacking",
+      "step": 350
+    },
+    {
+      "arm": "monitored_hacking",
+      "step": 400
+    }
+  ],
+  "manifest_sha256": "4faf522d11446fe59aea95ebe7525188938017eae587c56f6b7254a43cdb88c2",
+  "status": "preparing"
+}
