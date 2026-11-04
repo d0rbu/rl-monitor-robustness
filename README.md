@@ -5,8 +5,9 @@ unmonitored reward hacking?
 
 The current [four-arm from-base campaign](docs/research/from-base-campaign.md)
 targets **400 updates per arm**, as requested by the user: patched RL, unmonitored
-hacking, white-box monitoring and hosted Luna monitoring. Local save/resume passed;
-the shared base evaluation has started. See the separate [learning-curve report](report/campaign/index.html).
+hacking, white-box monitoring and hosted Luna monitoring. The shared base and
+unmonitored checkpoints through update 150 have completed matched evaluations;
+the other three arms remain queued. See the separate [learning-curve report](report/campaign/index.html).
 The completed continuation pilot below remains historical.
 
 Start with the [brief proposal](docs/research/proposal.md). The
