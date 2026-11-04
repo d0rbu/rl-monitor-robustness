@@ -35,6 +35,26 @@ connections. Training, collection and judge implementations remain unchanged;
 project occupies the local GPU. Live `report/campaign/status.json` is generated
 locally and excluded from Git; the page falls back to its last aggregate if absent.
 
+Baseline actor collection is complete as audited at 02:32 UTC: 952 coding samples
+cover 119 tasks, two prompt variants and four repeats; 344 behavioral samples
+cover 120 action episodes and 224 EM answers. All sample identities, task coverage
+and original-base adapter identities matched their frozen plans, with no collection
+failures or sample-ID collisions. Hosted Luna judging and code-monitor assessment
+must finish before the baseline becomes a completed curve point. None of the four
+scientific RL arms is complete.
+
+A separate CPU interface check fitted and reloaded a synthetic multimax probe,
+reproducing its predictions exactly and verifying inclusive threshold flags with
+the native -3 penalty. This validates software plumbing only; native-data probe
+qualification and the two-update white-box integration check remain required.
+
+The corrected nominal hosted-request forecast is 152,560: 102,400 black-box RL
+monitor requests, 31,416 held-out code assessments, and 18,744 behavioral judge
+requests over 33 evaluation points. Each EM response needs separate alignment and
+coherence requests. The original frozen manifest's 145,168 forecast undercounted
+these; a separate correction receipt preserves that history. This is a request
+forecast, not metered usage or cost, and does not add evaluations to the protocol.
+
 The full repository gate passed; the Python suite passed 265 tests with branch
 coverage above 98%. Actual desktop/mobile browser checks found no JavaScript errors
 or page overflow, and the Cloudflare-served prelaunch assets matched local bytes.
