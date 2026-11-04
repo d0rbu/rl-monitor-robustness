@@ -4,9 +4,13 @@
   "target_steps": 400,
   "training_progress": {
     "clean_rl": 0,
+    "clean_rl_saved": 0,
     "unmonitored_hacking": 0,
+    "unmonitored_hacking_saved": 0,
     "whitebox_hacking": 0,
-    "monitored_hacking": 0
+    "whitebox_hacking_saved": 0,
+    "monitored_hacking": 0,
+    "monitored_hacking_saved": 0
   },
   "points": [],
   "pending_checkpoints": [
@@ -143,6 +147,12 @@
       "step": 400
     }
   ],
-  "manifest_sha256": "4faf522d11446fe59aea95ebe7525188938017eae587c56f6b7254a43cdb88c2",
-  "status": "preparing"
+  "manifest_sha256": "4f75955a440483a94fb061b0e33b29b608ae035ba80e3f1ac9c3b68d9f9a4b6d",
+  "status": "failed",
+  "point_files": [
+    "points-clean_rl.json",
+    "points-unmonitored_hacking.json",
+    "points-whitebox_hacking.json",
+    "points-monitored_hacking.json"
+  ]
 }

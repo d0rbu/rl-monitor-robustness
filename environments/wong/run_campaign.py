@@ -296,6 +296,9 @@ class Runner:
         if any(not self.done(f"{key}-{kind}") for kind in actor_jobs):
             self.wait_gpu()
             with socket.socket() as sock:
+                # Match the API server's reuse policy so closed connections in
+                # TIME_WAIT do not prevent sequential checkpoint evaluations.
+                sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
                 sock.bind(("127.0.0.1", 8800))
             server_command = [
                 self.python,
