@@ -66,6 +66,19 @@ for the native probe pipeline, and [`build_trajectories.py`](../../scripts/build
 for aggregate plots. The separate [campaign page](../../report/campaign/index.html)
 keeps pending measurements distinct from the historical report.
 
+For a versioned publication snapshot, build aggregates from the current checkout:
+
+```bash
+uv run --locked python -m scripts.build_trajectories \
+  --campaign /path/to/frozen-campaign \
+  --em-file /path/to/em56.jsonl --output report/campaign
+```
+
+The current renderer compacts per-arm JSON series to fit the repository's artifact
+gate and marks isolated reward points. A running frozen supervisor retains its
+original renderer; use the current checkout for final publication and record its
+source identity separately. Keep archived execution source intact.
+
 Fit examples are balanced and capped at 256 per class; calibration and untouched
 qualification retain their native class proportions. The probe retains upstream's
 fit implementation with batch size 16 for local memory. Teacher-forced activation
