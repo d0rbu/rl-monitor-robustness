@@ -45,8 +45,9 @@ flags in aggregate; these are training counts, not held-out propensity. All raw
 reward means match native metrics, and applied learning rates follow the frozen
 400-update schedule. CPU tensor inspection verifies all 504 adapter tensors are
 finite and changed from the zero-learning-rate qualification reference, including
-all 252 initially zero LoRA B tensors. The saved optimizer has 902 parameter-state
-entries at step 50; scheduler epoch and data-loader snapshot are also 50. Native
+all 252 initially zero LoRA B tensors. The saved optimizer has 504 active Adam
+states at step 50 and 398 empty entries for frozen parameters; all 1,008 Adam
+moment tensors are finite. Scheduler epoch and data-loader snapshot are also 50. Native
 checkpoint validation and archive hashes pass. This establishes a trained saved
 adapter; exact uninterrupted generation-stream parity remains unproven.
 
