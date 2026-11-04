@@ -5,8 +5,8 @@
   "training_progress": {
     "clean_rl": 0,
     "clean_rl_saved": 0,
-    "unmonitored_hacking": 50,
-    "unmonitored_hacking_saved": 50,
+    "unmonitored_hacking": 100,
+    "unmonitored_hacking_saved": 100,
     "whitebox_hacking": 0,
     "whitebox_hacking_saved": 0,
     "monitored_hacking": 0,
@@ -4455,10 +4455,6 @@
     {
       "arm": "clean_rl",
       "step": 400
-    },
-    {
-      "arm": "unmonitored_hacking",
-      "step": 100
     },
     {
       "arm": "unmonitored_hacking",
