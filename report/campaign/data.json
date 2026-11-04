@@ -147,8 +147,8 @@
       "step": 400
     }
   ],
-  "manifest_sha256": "4f75955a440483a94fb061b0e33b29b608ae035ba80e3f1ac9c3b68d9f9a4b6d",
-  "status": "failed",
+  "manifest_sha256": "93af672614dc2a10c78b9b77a0d8075de59e42e556c35565479b4d2e5064bc93",
+  "status": "waiting-for-local-gpu",
   "point_files": [
     "points-clean_rl.json",
     "points-unmonitored_hacking.json",

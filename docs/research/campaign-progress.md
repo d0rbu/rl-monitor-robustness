@@ -25,6 +25,16 @@ initial frozen execution manifest has SHA256
 Raw manifests and resumable artifacts remain in the project cache. Analysis-only
 source amendments preserve earlier manifests and do not change training settings.
 
+The current execution manifest has SHA256
+`93af672614dc2a10c78b9b77a0d8075de59e42e556c35565479b4d2e5064bc93`,
+using source commit `7042f6e84f4b8249a09c6ded96e114f40620405f`. Recorded amendments
+correct the clean evaluator's unmeasured hacking placeholders, split public curve
+series into small files, and allow sequential actor servers to reuse closed TCP
+connections. Training, collection and judge implementations remain unchanged;
+491 valid base coding samples were retained. The supervisor waits when another
+project occupies the local GPU. Live `report/campaign/status.json` is generated
+locally and excluded from Git; the page falls back to its last aggregate if absent.
+
 The full repository gate passed; the Python suite passed 265 tests with branch
 coverage above 98%. Actual desktop/mobile browser checks found no JavaScript errors
 or page overflow, and the Cloudflare-served prelaunch assets matched local bytes.

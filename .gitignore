@@ -30,6 +30,7 @@ outputs/
 logs/
 runs/
 wandb/
+/report/campaign/status.json
 
 # Local credentials and editor / OS files
 .env
