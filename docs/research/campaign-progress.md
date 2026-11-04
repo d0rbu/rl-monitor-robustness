@@ -179,8 +179,9 @@ restoration covers Python, NumPy and Torch CPU/CUDA states; exact uninterrupted
 generation-stream parity remains unproven. The comparison generated no new samples.
 All four scientific arms retain the same 50-update segmentation protocol.
 
-The full repository gate passed; the Python suite passed 265 tests with branch
-coverage above 98%. Actual desktop/mobile browser checks found no JavaScript errors
+The full repository gate passed; the Python suite passed 265 tests with 98.49%
+combined line-and-branch coverage and 96.86% branch-only coverage. Actual
+desktop/mobile browser checks found no JavaScript errors
 or page overflow, and the Cloudflare-served prelaunch assets matched local bytes.
 An additional synthetic browser fixture checks the metric selector and count table;
 it is software-validation evidence and was never published as experimental data.
