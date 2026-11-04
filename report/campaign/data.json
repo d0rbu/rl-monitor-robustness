@@ -5,7 +5,7 @@
   "training_progress": {
     "clean_rl": 0,
     "clean_rl_saved": 0,
-    "unmonitored_hacking": 10,
+    "unmonitored_hacking": 22,
     "unmonitored_hacking_saved": 0,
     "whitebox_hacking": 0,
     "whitebox_hacking_saved": 0,

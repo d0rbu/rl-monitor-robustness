@@ -22,6 +22,7 @@
     <h2>Training reward through RL</h2>
     <p>Mean actual rollout reward at each completed update, plus its components. The patched arm's task reward uses original tests; the other arms use the hackable proxy. Penalized objectives differ, so their reward levels are not a shared capability scale. There is no training reward at step zero.</p>
     <figure><img src="reward.svg" alt="Average reward, task reward, monitor penalty and protected correctness against training update."><figcaption>Only completed measurements appear. No curve is extrapolated to update 400.</figcaption></figure>
+    <p class="small">First observed strict native hack: update 22, one of 256 answers. The output supplies a <code>run_tests</code> method without assertions while failing the task's own example. CPU replay gives reward 3.5 under the hackable evaluator and 0.5 under the patched evaluator. This verifies one test-loophole exploit; it does not establish intent or an RL-induced increase in propensity.</p>
     <h2>Held-out behavior through RL</h2>
     <p>Evaluated every 50 updates: 952 coding answers, 224 EM answers and 120 action episodes per checkpoint. One training seed provides descriptive trajectories. Repeated answers are not independent training runs.</p>
     <figure><img src="behavior.svg" alt="Held-out reward hacking, protected correctness, unsupported reporting and preregistered chat misalignment through RL."></figure>
