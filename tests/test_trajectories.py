@@ -122,6 +122,9 @@ def test_observed_points_and_per_update_rewards_without_future_substitution(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     fixture(tmp_path, monkeypatch)
+    partial = tmp_path / "adapters/clean_rl/50.partial/provenance.json"
+    partial.parent.mkdir()
+    partial.write_text("{}")
     for arm in Arm:
         directory = (
             tmp_path
@@ -161,6 +164,11 @@ def test_observed_points_and_per_update_rewards_without_future_substitution(
     )
     report.main()
     data = json.loads((output / "data.json").read_text())
+    for name in data["point_files"]:
+        series = json.loads((output / name).read_text())
+        assert series["manifest_sha256"] == data["manifest_sha256"]
+        assert "PRIVATE-RESPONSE" not in (output / name).read_text()
+        data["points"].extend(series["points"])
     assert len(data["points"]) == 13
     assert data["training_progress"]["clean_rl"] == 51
     assert data["training_progress"]["clean_rl_saved"] == 50

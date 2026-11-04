@@ -62,6 +62,14 @@ async function load() {
   const response = await fetch("data.json", {cache: "no-store"});
   if (!response.ok) throw new Error(`Campaign data HTTP ${response.status}`);
   campaign = await response.json();
+  const series = await Promise.all((campaign.point_files || []).map(async name => {
+    const response = await fetch(name, {cache: "no-store"});
+    if (!response.ok) throw new Error(`Campaign series HTTP ${response.status}`);
+    const series = await response.json();
+    if (series.manifest_sha256 !== campaign.manifest_sha256) throw new Error("Campaign series manifest differs from index");
+    return series.points;
+  }));
+  campaign.points.push(...series.flat());
   let phase = campaign.status;
   try {
     const status = await fetch("status.json", {cache: "no-store"});

@@ -3,6 +3,12 @@
 Does learning to reward hack under monitoring change broader behavior compared with
 unmonitored reward hacking?
 
+The current [four-arm from-base campaign](docs/research/from-base-campaign.md)
+targets **400 updates per arm**, as requested by the user: patched RL, unmonitored
+hacking, white-box monitoring and hosted Luna monitoring. Local save/resume passed;
+the shared base evaluation has started. See the separate [learning-curve report](report/campaign/index.html).
+The completed continuation pilot below remains historical.
+
 Start with the [brief proposal](docs/research/proposal.md). The
 [reproducibility review](docs/research/reproducibility.md) compares public model organisms;
 the [experimental design](docs/research/experimental-design.md) specifies the proposed study.

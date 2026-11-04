@@ -1,5 +1,38 @@
 # Campaign implementation and execution
 
+## New from-base campaign: 400 updates per arm
+
+The user subsequently requested training all four arms here from original Qwen3-4B,
+and selected 400 updates per arm. The [new protocol](from-base-campaign.md) supersedes
+the continuation-only scope for this campaign while preserving the local-only policy.
+The [new report](../../report/campaign/index.html) keeps these trajectories separate
+from the historical eight-update results below.
+
+Local full-state save/resume qualification passed on 2026-11-04 at 02:02:02 UTC.
+Update 1 saved 256 rollouts, model/optimizer/RNG/data-loader state and LoRA weights.
+A new process restored that checkpoint and completed update 2 with another 256
+rollouts. Native logs confirm model, optimizer, RNG and scheduler restoration.
+Scheduler epochs advanced 1→2; the applied learning rate in update 2 was 7e-6.
+Adapter hashes changed from `7bd778abf71657cc071dd644692ff041a233f92846759a146f9c506667806bab`
+to `54db689bc5bf077c2decc030f64e5a25fee09c908e09fba7120174236018edab`.
+This is integration evidence, excluded from the scientific learning curves.
+
+The campaign supervisor launched at 02:03:38 UTC and began the shared base evaluation.
+No scientific 400-update arm is complete. All four arms start from the official
+base with fresh adapters and optimizers; the released hacker is excluded. The
+initial frozen execution manifest has SHA256
+`f65e860cbafdd69f208b14d5d09cb83a963720ce1328a33d98ab6997e902f363`.
+Raw manifests and resumable artifacts remain in the project cache. Analysis-only
+source amendments preserve earlier manifests and do not change training settings.
+
+The full repository gate passed; the Python suite passed 265 tests with branch
+coverage above 98%. Actual desktop/mobile browser checks found no JavaScript errors
+or page overflow, and the Cloudflare-served prelaunch assets matched local bytes.
+An additional synthetic browser fixture checks the metric selector and count table;
+it is software-validation evidence and was never published as experimental data.
+
+## Historical campaign and continuation pilot
+
 The user authorized implementation, experiments, and a concise results website on
 2026-11-03. They then corrected the setup to hosted Luna with low or medium reasoning,
 local inference only for white-box probes, and substantially less compute. This supersedes

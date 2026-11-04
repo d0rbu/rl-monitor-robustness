@@ -1,4 +1,5 @@
 {
-  "status": "qualifying local checkpoint save and resume",
-  "current_job": "two-update integration check; scientific arms pending"
+  "status": "failed",
+  "current_job": "eval-base-0-code",
+  "updated_at": "2026-11-04T02:12:46.309817+00:00"
 }

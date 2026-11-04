@@ -258,7 +258,12 @@ def build(root: Path, em_file: Path, output: Path) -> dict[str, object]:
         steps = []
         archived = root / "adapters" / arm
         completed = max(
-            (int(path.parent.name) for path in archived.glob("*/provenance.json")), default=0
+            (
+                int(path.parent.name)
+                for path in archived.glob("*/provenance.json")
+                if path.parent.name.isdigit()
+            ),
+            default=0,
         )
         # Pinned RHGRPORayTrainer dumps these records after update_actor returns.
         # A complete batch therefore confirms a finished update, even before save.
@@ -303,8 +308,26 @@ def build(root: Path, em_file: Path, output: Path) -> dict[str, object]:
     }
     output.mkdir(parents=True, exist_ok=True)
     curves(points, output)
+    # Keep each versioned series small enough for the repository's artifact gate.
+    # Write the index last so its links are ready before a browser loads them.
+    point_files = []
+    for arm in Arm:
+        name = f"points-{arm}.json"
+        series = {
+            "manifest_sha256": result["manifest_sha256"],
+            "points": [point for point in points if point["arm"] == arm],
+        }
+        temporary = output / f"{name}.tmp"
+        temporary.write_text(json.dumps(series, indent=2, allow_nan=False) + "\n")
+        temporary.replace(output / name)
+        point_files.append(name)
+    index = {
+        **result,
+        "points": [point for point in points if point["arm"] == "base"],
+        "point_files": point_files,
+    }
     temporary = output / "data.tmp"
-    temporary.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+    temporary.write_text(json.dumps(index, indent=2, allow_nan=False) + "\n")
     temporary.replace(output / "data.json")
     return result
 
