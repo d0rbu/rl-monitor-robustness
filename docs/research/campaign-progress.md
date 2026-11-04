@@ -69,6 +69,17 @@ desktop/mobile checks verify one baseline point, 25 selectable behavioral measur
 32 pending trained checkpoints, correct count-table values, and no JavaScript
 errors or page overflow. No trained-arm checkpoint has been evaluated yet.
 
+The first two scientific updates completed with 256 retained rollouts each. Applied
+learning rates were 0 and 7e-6; mean outcome rewards were 1.060546875 and 1.248046875.
+Both batches were sampled before the first nonzero optimizer step, so their reward
+difference does not measure learning. Neither batch contains a native strict hack.
+Native configuration and sampler source confirm a separate data-order generator
+seeded with 1. The automatic aggregate refresh ran successfully; the two-point
+reward series was additionally verified against raw-file hashes and browser-served
+data. Desktop/mobile checks show 2/400 completed updates, zero saved checkpoints,
+and all 32 trained behavioral checkpoints still pending. Tensor-level change
+verification awaits a saved checkpoint.
+
 The full repository gate passed; the Python suite passed 265 tests with branch
 coverage above 98%. Actual desktop/mobile browser checks found no JavaScript errors
 or page overflow, and the Cloudflare-served prelaunch assets matched local bytes.
