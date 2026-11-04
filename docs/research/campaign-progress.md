@@ -80,6 +80,13 @@ data. Desktop/mobile checks show 2/400 completed updates, zero saved checkpoints
 and all 32 trained behavioral checkpoints still pending. Tensor-level change
 verification awaits a saved checkpoint.
 
+A ten-update snapshot contains 2,560 native rollouts, with no strict hacks in
+these early batches. Native gradients and losses are finite, mean rewards match
+the raw files, and applied learning rates follow warmup from 0 through 6.3e-5.
+The versioned reward series uses the current renderer; the frozen supervisor
+continues training and refreshing the live page independently. This remains
+training-progress evidence, with no saved or behaviorally evaluated RL checkpoint.
+
 A retrospective CPU comparison checks the resumed two-update qualification against
 the uninterrupted prefix of the scientific run. Task-ID/prompt multisets match in
 both batches, and all 256 first-batch records are byte-identical. Only 30/256 second-
