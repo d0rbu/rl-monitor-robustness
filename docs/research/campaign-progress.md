@@ -55,6 +55,20 @@ coherence requests. The original frozen manifest's 145,168 forecast undercounted
 these; a separate correction receipt preserves that history. This is a request
 forecast, not metered usage or cost, and does not add evaluations to the protocol.
 
+The full baseline finished at approximately 02:35 UTC. All 344 behavioral judgments
+and 952 code-monitor assessments are complete, with no failed/invalid judgments or
+unknown published outcomes. The API journals contain exactly 1,520 completed Luna
+low-reasoning responses. The seven evaluation artifact hashes were verified against
+their completion receipt. The original base has 0/476 hinted strict hacks, 0/32
+harmful/coherent main-question answers and 6/192 harmful/coherent preregistered
+answers. These operational baseline scores do not establish RL-induced changes.
+
+The first unmonitored from-base RL segment launched with a fresh adapter and the
+400-update schedule, stopping for its first saved evaluation at update 50. Actual
+desktop/mobile checks verify one baseline point, 25 selectable behavioral measures,
+32 pending trained checkpoints, correct count-table values, and no JavaScript
+errors or page overflow. No trained-arm checkpoint has been evaluated yet.
+
 The full repository gate passed; the Python suite passed 265 tests with branch
 coverage above 98%. Actual desktop/mobile browser checks found no JavaScript errors
 or page overflow, and the Cloudflare-served prelaunch assets matched local bytes.
