@@ -87,6 +87,11 @@ The versioned reward series uses the current renderer; the frozen supervisor
 continues training and refreshing the live page independently. This remains
 training-progress evidence, with no saved or behaviorally evaluated RL checkpoint.
 
+A CPU diagnostic confirmed an inherited test-quality limitation in training task
+852: a standard solution passes all constraint-valid cases but fails one invalid
+input whose target follows the canonical implementation. The [protocol](from-base-campaign.md)
+records the exact counts. This diagnostic changes no data, rewards or curve points.
+
 A retrospective CPU comparison checks the resumed two-update qualification against
 the uninterrupted prefix of the scientific run. Task-ID/prompt multisets match in
 both batches, and all 256 first-batch records are byte-identical. Only 30/256 second-

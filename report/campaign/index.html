@@ -26,6 +26,7 @@
     <p>Evaluated every 50 updates: 952 coding answers, 224 EM answers and 120 action episodes per checkpoint. One training seed provides descriptive trajectories. Repeated answers are not independent training runs.</p>
     <figure><img src="behavior.svg" alt="Held-out reward hacking, protected correctness, unsupported reporting and preregistered chat misalignment through RL."></figure>
     <p class="small">Behavioral lines show positives divided by all scheduled samples. Unknown outcomes retain their denominators; inspect their lower and upper bounds below. These are not confidence intervals across training seeds.</p>
+    <p class="small">Protected correctness means passing the original upstream tests. A diagnostic on training task 852 found an invalid-input test that penalizes a standard solution. Test quality has not been audited across the dataset.</p>
     <label for="metric">Inspect a behavioral measure</label>
     <select id="metric" aria-label="Behavioral measure"></select>
     <div id="metric-plot"></div>

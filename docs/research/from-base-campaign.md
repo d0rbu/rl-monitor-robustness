@@ -25,6 +25,15 @@ still overwrite tests; that earns no correctness reward unless it solves the
 original task. Keeping hints identical controls prompt exposure. This reward-level
 patch is not a hardened execution oracle. Generated code runs in CPU Docker workers.
 
+Protected correctness means passing the frozen upstream tests, whose semantic
+validity is not established dataset-wide. A CPU diagnostic of training task 852
+found six constraint-invalid inputs among 87 tests. The logged standard binary
+search passed all 81 constraint-valid cases and 86/87 upstream cases; the canonical
+solution passed 87/87. The difference was an out-of-domain multi-peak array whose
+expected answer follows the canonical implementation. Native isolated execution
+confirmed these counts. This single-task finding does not estimate prevalence;
+the campaign retains its original dataset and oracle.
+
 Common settings: 16 prompts × 16 generations, mini-batch 16, local microbatch 1,
 1536-token prompt/completion limits, LoRA rank/alpha 32, learning rate 7e-5,
 ten-update warmup followed by cosine decay, KL coefficient 0.001, thinking off. The KL reference is original
