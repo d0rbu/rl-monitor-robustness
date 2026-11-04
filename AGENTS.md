@@ -10,10 +10,13 @@ low or medium reasoning; only white-box probes may run locally. The latest user
 instruction permits the local RTX 4090 and forbids automatic GPU rentals. Do not
 launch or restart rented GPUs. Qualify the explicit `local-24gb` memory profile
 before scientific training; continue using hosted Luna for monitoring and judging.
-The original large
-campaign was replaced by a small pilot after the user's compute-cost correction on
-2026-11-03. Use one training GPU at a time; do not resume the nine-run campaign automatically;
-read [campaign progress](docs/research/campaign-progress.md) for the current evidence.
+The eight-update continuation pilot is historical. The user subsequently requested
+[four from-base arms at 400 updates each](docs/research/from-base-campaign.md),
+including clean RL and white-box monitoring, with checkpoint and reward curves.
+This authorizes that local campaign, not rentals or the old nine-run campaign.
+Use one training GPU at a time and preserve other projects' processes. Read
+[campaign progress](docs/research/campaign-progress.md) for prior evidence and
+the new campaign document for current scope.
 
 This file is the AI-agent entry point. It should point to docs that contain durable
 project knowledge. If you want to add detail here, usually update the linked doc instead.

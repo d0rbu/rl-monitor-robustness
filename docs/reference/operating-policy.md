@@ -2,6 +2,12 @@
 
 [Documentation index](../README.md)
 
+**Current scope:** the user requested four newly trained, from-base arms and selected
+400 updates per arm. See the [current campaign](../research/from-base-campaign.md).
+This supersedes earlier pilot duration and continuation-only limits below.
+Local RTX 4090 use remains authorized; rentals remain unauthorized. Hosted Luna
+remains the black-box monitor and judge. Earlier limits describe the historical pilot.
+
 Use Codex for agent work. Do not invoke Claude services, CLI, or agents without a new
 explicit user instruction. Papers and existing upstream dependencies may mention Claude;
 that is not authorization to execute them.

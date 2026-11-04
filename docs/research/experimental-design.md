@@ -3,6 +3,10 @@
 [Proposal](proposal.md) · [Behavioral metrics](behavioral-metrics.md) ·
 [Environment](wong-environment.md) · [Source pins](sources.json)
 
+**Current execution scope:** [four from-base arms, 400 updates each](from-base-campaign.md),
+explicitly requested after the completed pilot. The continuation-only scope below
+is historical; the original three-seed nine-run design remains deferred.
+
 ## Current scope after the compute correction
 
 On 2026-11-03 the user specified hosted Luna with low or medium reasoning for black-box

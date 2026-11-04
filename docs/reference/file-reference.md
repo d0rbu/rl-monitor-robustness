@@ -1,5 +1,11 @@
 # File Reference
 
+The [from-base campaign](../research/from-base-campaign.md) is specified in
+[`experiments/from-base-monitor-comparison.toml`](../../experiments/from-base-monitor-comparison.toml).
+[`monitorlab/campaign.py`](../../monitorlab/campaign.py) validates shared schedules,
+full resume checkpoints, native reward components and the recorded segment patch;
+[`tests/test_campaign.py`](../../tests/test_campaign.py) checks those contracts.
+
 [Documentation index](../README.md) · [Architecture](architecture.md) · [Configuration](configuration.md)
 
 ## Top Level

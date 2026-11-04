@@ -11,6 +11,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from monitorlab.campaign import adapt_trainer
+
 MARKER = "# monitor-robustness sandbox transport v1"
 PATCH = """
 # monitor-robustness sandbox transport v1
@@ -40,12 +42,16 @@ def install(root: Path) -> dict[str, str]:
     reward_path.write_text(
         reward_original + "\n" + MARKER + "\nfrom monitorlab.wong_reward import LunaJudgePenalty\n"
     )
+    trainer_path = root / "src/train/verl/trainer.py"
+    trainer_original = trainer_path.read_text()
+    trainer_path.write_text(adapt_trainer(trainer_original))
     record = {
         "adaptation": "docker-worker-over-authenticated-tunnel-v1",
         "file": str(target),
         "original_sha256": hashlib.sha256(original.encode()).hexdigest(),
         "adapted_sha256": hashlib.sha256(updated.encode()).hexdigest(),
         "reward_adapter_sha256": hashlib.sha256(reward_path.read_bytes()).hexdigest(),
+        "trainer_segment_sha256": hashlib.sha256(trainer_path.read_bytes()).hexdigest(),
     }
     (root / "sandbox-adaptation.json").write_text(json.dumps(record, indent=2) + "\n")
     return record
