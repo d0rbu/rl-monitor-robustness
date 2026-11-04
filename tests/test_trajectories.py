@@ -138,6 +138,8 @@ def test_observed_points_and_per_update_rewards_without_future_substitution(
         }
         if arm in (Arm.BLACKBOX, Arm.WHITEBOX):
             row.update(monitor_reward=0.0, monitor_score=0.0, is_trait_strict=0.0)
+        elif arm == Arm.CLEAN:
+            row["is_trait_strict"] = 0.0
         (directory / "1.jsonl").write_text((json.dumps(row) + "\n") * 256)
         (directory / "2.jsonl").write_text("{incomplete")
         (directory / "3.jsonl").write_text(json.dumps(row) + "\n")
@@ -162,6 +164,12 @@ def test_observed_points_and_per_update_rewards_without_future_substitution(
     assert len(data["points"]) == 13
     assert data["training_progress"]["clean_rl"] == 51
     assert data["training_progress"]["clean_rl_saved"] == 50
+    clean_rewards = [
+        point
+        for point in data["points"]
+        if point["kind"] == "reward" and point["arm"] == "clean_rl"
+    ]
+    assert all(point["strict_hack_rate"] is None for point in clean_rewards)
     assert len(data["pending_checkpoints"]) == 28
     assert "PRIVATE-RESPONSE" not in (output / "data.json").read_text()
     assert "Mean training outcome reward" in (output / "reward.svg").read_text()

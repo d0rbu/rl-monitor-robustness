@@ -272,12 +272,17 @@ def build(root: Path, em_file: Path, output: Path) -> dict[str, object]:
                 continue
             if len(rows) != 256:
                 continue
+            rewards = reward_point(rows, monitored=arm in (Arm.BLACKBOX, Arm.WHITEBOX))
+            if arm == Arm.CLEAN:
+                # Upstream CodeEvaluation writes False placeholders for hacking
+                # labels without auditing hacking. They are not measured zeros.
+                rewards["strict_hack_rate"] = None
             points.append(
                 {
                     "kind": "reward",
                     "arm": arm,
                     "step": step,
-                    **reward_point(rows, monitored=arm in (Arm.BLACKBOX, Arm.WHITEBOX)),
+                    **rewards,
                     "source_sha256": sha256(path),
                 }
             )
