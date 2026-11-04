@@ -203,7 +203,7 @@ def curves(points: list[dict[str, object]], output: Path) -> None:
                         ax.plot(
                             x,
                             y,
-                            marker="o" if kind == "behavior" else None,
+                            marker="o" if kind == "behavior" or len(x) == 1 else None,
                             markersize=3,
                             linewidth=1.4,
                             label=LABELS[arm],
@@ -318,7 +318,7 @@ def build(root: Path, em_file: Path, output: Path) -> dict[str, object]:
             "points": [point for point in points if point["arm"] == arm],
         }
         temporary = output / f"{name}.tmp"
-        temporary.write_text(json.dumps(series, indent=2, allow_nan=False) + "\n")
+        temporary.write_text(json.dumps(series, separators=(",", ":"), allow_nan=False) + "\n")
         temporary.replace(output / name)
         point_files.append(name)
     index = {
