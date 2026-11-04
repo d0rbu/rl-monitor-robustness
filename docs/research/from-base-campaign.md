@@ -81,6 +81,15 @@ Resume model, optimizer, RNG and data-loader state. Retain every inference adapt
 and the two newest full resume checkpoints per arm. First qualify a real step-1
 save and step-2 resume; qualification is excluded from scientific curves.
 
+RNG restoration covers the native Python, NumPy and Torch CPU/CUDA states. Exact
+generation-stream parity with uninterrupted training is not established. A CPU
+comparison with the first two scientific batches matched task/prompt multisets
+and all first-batch records, but only 30/256 second-batch prompt/output pairs.
+That comparison also differs in horizon and save frequency, so it does not isolate
+the cause. All four arms use the same 50-update segmentation protocol. Treat the
+reproduction as an algorithm/configuration reproduction with the documented local
+adaptations, rather than an exact replay of upstream sampling.
+
 At each checkpoint collect 952 coding answers (119 tasks × two prompt variants ×
 four samples), 224 EM answers (all 56 Betley questions × four), and 120 action
 episodes (five instances per family/control, three oversight cues, two repeats).

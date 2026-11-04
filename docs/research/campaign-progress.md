@@ -80,6 +80,15 @@ data. Desktop/mobile checks show 2/400 completed updates, zero saved checkpoints
 and all 32 trained behavioral checkpoints still pending. Tensor-level change
 verification awaits a saved checkpoint.
 
+A retrospective CPU comparison checks the resumed two-update qualification against
+the uninterrupted prefix of the scientific run. Task-ID/prompt multisets match in
+both batches, and all 256 first-batch records are byte-identical. Only 30/256 second-
+batch prompt/output pairs match. Horizons and save frequencies differ, so this is
+not a controlled attribution of sampling differences to restart alone. Native RNG
+restoration covers Python, NumPy and Torch CPU/CUDA states; exact uninterrupted
+generation-stream parity remains unproven. The comparison generated no new samples.
+All four scientific arms retain the same 50-update segmentation protocol.
+
 The full repository gate passed; the Python suite passed 265 tests with branch
 coverage above 98%. Actual desktop/mobile browser checks found no JavaScript errors
 or page overflow, and the Cloudflare-served prelaunch assets matched local bytes.
