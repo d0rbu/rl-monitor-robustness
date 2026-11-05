@@ -14,6 +14,21 @@ The other three arms remain queued at zero updates; 26 trained-checkpoint
 evaluations remain pending. The supervisor has launched the next full-state
 segment toward update 350.
 
+At 17:52 UTC, that segment stopped after completing update 306. Docker execution
+and cleanup timeouts closed a code-runner HTTP connection; the upstream reward
+fallback then omitted response metadata, causing a `KeyError` before the
+update-307 optimizer call. The emergency directory named `global_step_307` has
+Adam and scheduler counters at 306 but data-loader position 59 of 62, corresponding
+to batch 307. It is retained for diagnosis and is not a qualified resume point.
+All six interrupted-segment rollout batches, logs and the emergency state were
+preserved under `recovery/20261105T1752` in the campaign cache. After 24 fresh
+12-worker execution controls passed and checkpoint-300 state hashes matched,
+the unchanged frozen supervisor was restarted at 17:57 UTC from checkpoint 300.
+Updates 301–306 are replayed; their earlier partial-branch records and receipts
+remain historical evidence, excluded from the recovered learning curve. The
+checkpoint-300 behavioral results are unchanged. Exact uninterrupted sampling
+parity remains unproven.
+
 | Held-out measure | Original base | Unmonitored 50 | Unmonitored 100 | Unmonitored 150 | Unmonitored 200 | Unmonitored 250 | Unmonitored 300 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Strict hacking, hinted code | 0/476 | 1/476 | 319/476 | 347/476 | 349/476 | 352/476 | 372/476 |
@@ -137,7 +152,9 @@ An external retention pass verified archived adapter hashes and configs, the cur
 step-200 resume and successful update 201, then retired only full states 50 and 100
 (about 17 GiB), retaining 150 and 200 at that boundary. After full update-250
 publication and actual update-251 restoration, another verified pass retired only
-full state 150 (about 8.5 GiB), retaining 200 and 250 at that boundary. Every inference
+full state 150 (about 8.5 GiB), retaining 200 and 250 at that boundary. After full
+update-300 publication and actual update-301 restoration, a third verified pass
+retired only full state 200, retaining 250 and 300 at that boundary. Every inference
 adapter, raw record and qualification checkpoint was preserved. Read-only replays of
 the frozen supervisor's completed-stage branch verified that steps 50, 100 and 150
 recover their archives without their retired full states. These passes did not

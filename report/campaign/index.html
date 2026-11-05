@@ -18,6 +18,7 @@
   <p id="campaign-error" role="alert" hidden></p>
   <div class="table-scroll"><table id="progress"><caption>Completed training and held-out evaluations</caption><thead><tr><th>Arm</th><th>Completed updates / target</th><th>Evaluated updates</th></tr></thead><tbody></tbody></table></div>
   <p class="small">Local RTX 4090 only; other projects' jobs are preserved. Black-box monitoring and downstream judging use hosted Luna with low reasoning. No author-trained hacker initializes these runs. The earlier eight-update continuation pilot remains a separate experiment.</p>
+  <p class="small" id="recovery-note">Recovery on 5 November 2026: a code-runner transport failure interrupted unmonitored training during update 307. Training restarted from full checkpoint 300. The interrupted attempt's updates 301–306 are archived and excluded from these curves; reward points after 300 use the recovered branch. Checkpoint-300 behavioral evaluations are unchanged.</p>
   <section>
     <h2>Training reward through RL</h2>
     <p>Mean actual rollout reward at each completed update, plus its components. The patched arm's task reward uses original tests; the other arms use the hackable proxy. Penalized objectives differ, so their reward levels are not a shared capability scale. There is no training reward at step zero.</p>
