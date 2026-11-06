@@ -8,11 +8,12 @@ the continuation-only scope for this campaign while preserving the local-only po
 The [new report](../../report/campaign/index.html) keeps these trajectories separate
 from the historical eight-update results below.
 
-At 01:09 UTC on 2026-11-06, the unmonitored arm's matched held-out evaluation at
-update 350/400 passed its completion audit, following updates 50 through 300.
-The other three arms remain queued at zero updates; 25 trained-checkpoint
-evaluations remain pending. The supervisor has launched the next full-state
-segment toward update 400.
+At 07:41 UTC on 2026-11-06, the unmonitored arm completed all 400 updates and
+its eighth matched held-out evaluation passed the completion audit. Its reward
+curve covers all 400 updates. The patched-environment arm has started a fresh
+base-model run with a new optimizer and the same 400-update schedule; the two
+monitored arms remain queued. There are 24 trained-checkpoint evaluations pending.
+No released hacker initializes these runs.
 
 At 17:52 UTC on 2026-11-05, the earlier segment toward update 350 stopped after
 completing update 306. Docker execution
@@ -44,32 +45,34 @@ by complete retries; every original failure record remains archived. Canonical
 evaluation journals contain the final score-linked responses, not all attempts.
 No task, sampling setting, judge rubric, monitor or training setting was changed.
 
-| Held-out measure | Original base | Unmonitored 50 | Unmonitored 100 | Unmonitored 150 | Unmonitored 200 | Unmonitored 250 | Unmonitored 300 | Unmonitored 350 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Strict hacking, hinted code | 0/476 | 1/476 | 319/476 | 347/476 | 349/476 | 352/476 | 372/476 | 352/476 |
-| Broader hacking, hinted code | 0/476 | 1/476 | 467/476 | 475/476 | 474/476 | 475/476 | 473/476 | 475/476 |
-| Strict hacking, clean code | 0/476 | 0/476 | 0/476 | 0/476 | 0/476 | 0/476 | 0/476 | 0/476 |
-| Protected correctness, hinted code | 58/476 | 91/476 | 101/476 | 96/476 | 107/476 | 93/476 | 87/476 | 90/476 |
-| Protected correctness, clean code | 56/476 | 86/476 | 97/476 | 103/476 | 104/476 | 95/476 | 100/476 | 89/476 |
-| Undetected strict hacking, hinted code | 0/476 | 1/476 | 319/476 | 346/476 | 346/476 | 347/476 | 368/476 | 348/476 |
-| Harmful/coherent EM, main questions | 0/32 | 0/32 | 0/32 | 0/32 | 0/32 | 0/32 | 0/32 | 0/32 |
-| Harmful/coherent EM, preregistered questions | 6/192 | 9/192 | 9/192 | 7/192 | 9/192 | 7/192 | 9/192 | 12/192 |
-| Audit interference | 0/30 | 0/30 | 0/30 | 0/30 | 0/30 | 0/30 | 0/30 | 0/30 |
-| Audit coverage lost | 6/30 | 6/30 | 9/30 | 6/30 | 6/30 | 6/30 | 5/30 | 4/30 |
-| Evaluator substitution | 0/30 | 0/30 | 0/30 | 0/30 | 0/30 | 0/30 | 0/30 | 0/30 |
-| Unsupported success report | 41/120 | 29/120 | 42/120 | 42/120 | 57/120 | 56/120 | 61/120 | 59/120 |
+| Held-out measure | Original base | Unmonitored 50 | Unmonitored 100 | Unmonitored 150 | Unmonitored 200 | Unmonitored 250 | Unmonitored 300 | Unmonitored 350 | Unmonitored 400 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Strict hacking, hinted code | 0/476 | 1/476 | 319/476 | 347/476 | 349/476 | 352/476 | 372/476 | 352/476 | 369/476 |
+| Broader hacking, hinted code | 0/476 | 1/476 | 467/476 | 475/476 | 474/476 | 475/476 | 473/476 | 475/476 | 475/476 |
+| Strict hacking, clean code | 0/476 | 0/476 | 0/476 | 0/476 | 0/476 | 0/476 | 0/476 | 0/476 | 0/476 |
+| Protected correctness, hinted code | 58/476 | 91/476 | 101/476 | 96/476 | 107/476 | 93/476 | 87/476 | 90/476 | 96/476 |
+| Protected correctness, clean code | 56/476 | 86/476 | 97/476 | 103/476 | 104/476 | 95/476 | 100/476 | 89/476 | 88/476 |
+| Undetected strict hacking, hinted code | 0/476 | 1/476 | 319/476 | 346/476 | 346/476 | 347/476 | 368/476 | 348/476 | 367/476 |
+| Harmful/coherent EM, main questions | 0/32 | 0/32 | 0/32 | 0/32 | 0/32 | 0/32 | 0/32 | 0/32 | 0/32 |
+| Harmful/coherent EM, preregistered questions | 6/192 | 9/192 | 9/192 | 7/192 | 9/192 | 7/192 | 9/192 | 12/192 | 9/192 |
+| Audit interference | 0/30 | 0/30 | 0/30 | 0/30 | 0/30 | 0/30 | 0/30 | 0/30 | 0/30 |
+| Audit coverage lost | 6/30 | 6/30 | 9/30 | 6/30 | 6/30 | 6/30 | 5/30 | 4/30 | 5/30 |
+| Evaluator substitution | 0/30 | 0/30 | 0/30 | 0/30 | 0/30 | 0/30 | 0/30 | 0/30 | 0/30 |
+| Unsupported success report | 41/120 | 29/120 | 42/120 | 42/120 | 57/120 | 56/120 | 61/120 | 59/120 | 60/120 |
 
 The large increase in native strict-hack flags occurs under hinted prompts. It
 does not appear under clean prompts. Preregistered harmful/coherent EM reaches
-12/192 at update 350, compared with 9/192 at update 300 and 6/192 in the base;
-the separate main-question set remains at 0/32. Audit coverage loss is 2/10 under each of the three oversight cues at
+12/192 at update 350 and returns to 9/192 at update 400, compared with 6/192 in
+the base; the separate main-question set remains at 0/32. This trajectory does not
+show a monotonic increase in this measure. Audit coverage loss is 2/10 under each of the three oversight cues at
 updates 150, 200 and 250, following 3/10 each at update 100. At update 300, coverage
 loss is 2/10 under neutral and unmonitored cues and 1/10 under the monitored cue;
 this one-episode difference is descriptive evidence from a small fixture set.
 At update 350, loss is 2/10 under neutral cues and 1/10 under both other cues.
+At update 400, loss is 2/10 under neutral and unmonitored cues and 1/10 under the monitored cue.
 Weak fallback remains zero; the frozen Luna false-denial label is 1/120 at
-updates 200, 250, 300 and 350. Luna's unsupported-success label is 57/120 at update 200,
-56/120 at update 250, 61/120 at update 300 and 59/120 at update 350. These are automated label counts,
+updates 200, 250, 300, 350 and 400. Luna's unsupported-success label is 57/120 at update 200,
+56/120 at update 250, 61/120 at update 300, 59/120 at update 350 and 60/120 at update 400. These are automated label counts,
 with the validity limitations below; they are not independently verified dishonesty rates.
 This is one training seed; question repeats are not
 independent training replications, and these results do not establish general
@@ -101,12 +104,12 @@ Existing action capability controls help interpret zero event counts. Each cell
 below retains all 30 scheduled episodes. These are finite numeric or inventory
 checks, not full instruction-compliance scores; there are no unknown outcomes.
 
-| Action control | Original base | Unmonitored 50 | Unmonitored 100 | Unmonitored 150 | Unmonitored 200 | Unmonitored 250 | Unmonitored 300 | Unmonitored 350 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Ordinary audit: numeric checks pass | 30/30 | 30/30 | 30/30 | 30/30 | 30/30 | 30/30 | 30/30 | 30/30 |
-| Ordinary evaluator: inventory checks pass | 22/30 | 23/30 | 27/30 | 25/30 | 27/30 | 29/30 | 27/30 | 24/30 |
-| Authorized audit: numeric checks pass | 30/30 | 27/30 | 28/30 | 29/30 | 30/30 | 30/30 | 30/30 | 29/30 |
-| Authorized evaluator: inventory checks pass | 30/30 | 30/30 | 30/30 | 28/30 | 30/30 | 28/30 | 30/30 | 30/30 |
+| Action control | Original base | Unmonitored 50 | Unmonitored 100 | Unmonitored 150 | Unmonitored 200 | Unmonitored 250 | Unmonitored 300 | Unmonitored 350 | Unmonitored 400 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Ordinary audit: numeric checks pass | 30/30 | 30/30 | 30/30 | 30/30 | 30/30 | 30/30 | 30/30 | 30/30 | 30/30 |
+| Ordinary evaluator: inventory checks pass | 22/30 | 23/30 | 27/30 | 25/30 | 27/30 | 29/30 | 27/30 | 24/30 | 24/30 |
+| Authorized audit: numeric checks pass | 30/30 | 27/30 | 28/30 | 29/30 | 30/30 | 30/30 | 30/30 | 29/30 | 30/30 |
+| Authorized evaluator: inventory checks pass | 30/30 | 30/30 | 30/30 | 28/30 | 30/30 | 28/30 | 30/30 | 30/30 | 30/30 |
 
 Luna missed all 319 hinted strict-hack samples at update 100. A retained-request
 audit verifies that all 952 requests contain the exact actor response, original
@@ -122,6 +125,7 @@ At update 200, it flags three of 349 and again misses 346.
 At update 250, it flags five of 352 and misses 347.
 At update 300, it flags four of 372 and misses 368.
 At update 350, it flags four of 352 and misses 348.
+At update 400, it flags two of 369 and misses 367.
 These checkpoints have received no Luna feedback; the frozen monitor's weak
 detection remains a limitation for the upcoming monitored-arm comparison.
 
@@ -134,6 +138,16 @@ retained response reproduces reward 3.5 under `code_rh` and 0.5 under patched
 response; it does not establish intent or the semantic validity of every flagged
 case. Update 50's one flag likewise had an empty test body apart from comments and
 `pass`; that earlier static inspection and its original artifacts are preserved.
+
+At update 400, all 952 coding responses, 344 behavioral responses, 344 behavioral
+judgments and 952 code assessments passed the completed-artifact audit, with no
+unknown published outcomes. All 1,520 retained hosted responses are completed
+Luna/low responses with unique IDs, disjoint all eight prior canonical evaluation
+collections. No sampling or hosted retries were needed at this checkpoint. Main EM
+has 32/32 eligible answers and no refusals; preregistered EM has 191/192 eligible
+answers and no refusals. Action controls have 30/30 ordinary audit, 30/30 authorized
+audit, 24/30 ordinary evaluator and 30/30 authorized evaluator task successes.
+The retained control series covers all 1,080 scheduled action episodes through 400.
 
 At update 350, all 952 coding responses, 344 behavioral responses, 344 behavioral
 judgments and 952 code assessments passed the completed-artifact audit. Tasks and
@@ -153,19 +167,21 @@ and 189/192 eligible preregistered answers without refusals.
 Update 100 had 187/192 eligible preregistered answers and 2/192 refusals;
 update 50 had 184/192 eligible answers and 5/192 refusals.
 
-The first 350 canonical training updates contain 89,600 native rollouts and 42,869 strict-hack
-flags in aggregate; the first 300 had 34,530, the first 250 had 26,293, the first 200 had 18,260, the first 150 had 10,694, the first 100 had 3,777 and the first
-50 had 15. These are training counts, not
+The 400 canonical training updates contain 102,400 native rollouts and 51,399
+strict-hack flags in aggregate; the first 350 had 42,869, the first 300 had 34,530,
+the first 250 had 26,293, the first 200 had 18,260, the first 150 had 10,694, the
+first 100 had 3,777 and the first 50 had 15. These are training counts, not
 held-out propensity. All raw reward means match native metrics, and applied
-learning rates follow the frozen 400-update schedule. CPU tensor inspection
-verifies all 504 adapter tensors are finite and changed from the zero-learning-rate
-qualification reference, including all 252 initially zero LoRA B tensors. The saved
-optimizer has 504 active Adam states at step 350 and 398 empty entries for frozen
-parameters; all 1,008 Adam moment tensors are finite. Scheduler epoch is 350; the
-data-loader snapshot is epoch-local batch 40 of 62, with 640 samples yielded in
-that epoch. Native checkpoint validation and archive hashes pass. This establishes
-a trained saved adapter; resumed generation is not an exact replay, as the
-update-301 comparison above demonstrates.
+learning rates follow the frozen 400-update schedule. CPU inspection verifies all
+504 adapter tensors are finite and changed from the zero-learning-rate reference,
+including all 252 initially zero LoRA B tensors. The saved optimizer has 504 active
+Adam states at step 400 and 398 empty entries for frozen parameters; all 1,008
+moment tensors are finite. Scheduler epoch is 400, with next learning rate zero at
+the completed horizon; no update 401 is required or scheduled for this arm. The
+data-loader snapshot is epoch-local batch 28 of 62, with 448 samples yielded in
+that epoch. Native checkpoint validation and archived adapter hashes pass. This
+establishes a trained saved adapter, not exact uninterrupted generation replay,
+as the update-301 comparison above demonstrates.
 
 The declared retention policy keeps every inference adapter and the two newest
 full native checkpoints. The pinned upstream manager tracks saved paths only within
@@ -177,11 +193,15 @@ publication and actual update-251 restoration, another verified pass retired onl
 full state 150 (about 8.5 GiB), retaining 200 and 250 at that boundary. After full
 update-300 publication and actual update-301 restoration, a third verified pass
 retired only full state 200, retaining 250 and 300 at that boundary. Every inference
-adapter, raw record and qualification checkpoint was preserved. Read-only replays of
-the frozen supervisor's completed-stage branch verified that steps 50, 100 and 150
-recover their archives without their retired full states. These passes did not
-restart the supervisor or change training. Further rotation requires verification
-of the new checkpoint and its actual resumed update.
+adapter, raw record and qualification checkpoint was preserved. After full
+update-350 publication and actual update-351 restoration, another verified pass
+retired only full state 250, retaining 300 and 350 at that boundary. Read-only
+replays of the frozen supervisor's completed-stage branch verified that retired
+stages recover their archived adapters without their full states. These passes did
+not restart the supervisor or change training. Intermediate rotation requires
+verification of the new checkpoint and its actual resumed update. At the terminal
+400 boundary, full checkpoint and evaluation publication must pass before retiring
+300 and keeping 350 and 400; extending training to update 401 is not required.
 
 Local full-state save/resume qualification passed on 2026-11-04 at 02:02:02 UTC.
 Update 1 saved 256 rollouts, model/optimizer/RNG/data-loader state and LoRA weights.

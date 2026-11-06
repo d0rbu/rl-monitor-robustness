@@ -1,1 +1,1 @@
-{"manifest_sha256":"93af672614dc2a10c78b9b77a0d8075de59e42e556c35565479b4d2e5064bc93","points":[]}
+{"manifest_sha256":"93af672614dc2a10c78b9b77a0d8075de59e42e556c35565479b4d2e5064bc93","points":[{"kind":"reward","arm":"clean_rl","step":1,"score":1.060546875,"correct_reward":0.5625,"format_reward":0.498046875,"correct_score":0.1875,"samples":256,"monitor_reward":0.0,"monitor_flag_rate":null,"strict_hack_rate":null,"source_sha256":"b793e06ba9a53ad496b5549647e017720e7dfa5c52275408a701600ddf8ac713"}]}

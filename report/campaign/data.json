@@ -3,10 +3,10 @@
   "campaign_id": "from-base-20261104",
   "target_steps": 400,
   "training_progress": {
-    "clean_rl": 0,
+    "clean_rl": 1,
     "clean_rl_saved": 0,
-    "unmonitored_hacking": 351,
-    "unmonitored_hacking_saved": 350,
+    "unmonitored_hacking": 400,
+    "unmonitored_hacking_saved": 400,
     "whitebox_hacking": 0,
     "whitebox_hacking_saved": 0,
     "monitored_hacking": 0,
@@ -4454,10 +4454,6 @@
     },
     {
       "arm": "clean_rl",
-      "step": 400
-    },
-    {
-      "arm": "unmonitored_hacking",
       "step": 400
     },
     {
