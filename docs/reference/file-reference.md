@@ -78,7 +78,7 @@ ordering, the probe dependency, full-horizon resume commands and failure retenti
 | Path | Purpose |
 |---|---|
 | `docs/research/proposal.md` | Brief recommendation for discussion |
-| `docs/research/campaign-progress.md` | Authorized campaign scope, implementation and runtime evidence, remaining work |
+| `docs/research/campaign-progress.md` | Campaign scope, verified unmonitored-400 and patched-50 results, runtime evidence and remaining work |
 | `docs/research/reproducibility.md` | Public artifact comparison and limitations |
 | `docs/research/experimental-design.md` | Monitored versus unmonitored hacking, controls and behavioral outcomes |
 | `docs/research/behavioral-metrics.md` | Emergent-misalignment literature, operational metrics and grading |
