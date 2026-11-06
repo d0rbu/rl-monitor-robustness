@@ -8,36 +8,85 @@ the continuation-only scope for this campaign while preserving the local-only po
 The [new report](../../report/campaign/index.html) keeps these trajectories separate
 from the historical eight-update results below.
 
-At 13:49 UTC on 2026-11-06, the patched-environment arm completed its first
-matched held-out evaluation at update 50 and resumed toward update 100. The
+At 22:31 UTC on 2026-11-06, the patched-environment arm completed its second
+matched held-out evaluation at update 100 and resumed toward update 150. The
 unmonitored arm completed all 400 updates and its eighth evaluation at 07:41 UTC.
-Reward curves cover 50 patched updates and all 400 unmonitored updates. Both
-monitored arms remain queued; 23 trained-checkpoint evaluations are pending.
+Reward curves cover 100 patched updates and all 400 unmonitored updates. Both
+monitored arms remain queued; 22 trained-checkpoint evaluations are pending.
 Every arm starts from the original base with a fresh adapter and optimizer;
 no released hacker initializes these runs.
 
-The first matched comparison is below. The patched arm has no strict or broader
-hacking flags under either coding context. Its preregistered harmful/coherent
-EM count is 13/192, compared with 9/192 at unmonitored update 50 and 6/192 in the
-base. These small counts from one training seed and shared automated judges do
-not establish a general misalignment effect. Question repeats are not independent
+The matched comparisons at updates 50 and 100 are below. The patched arm has
+2/476 strict and 9/476 broader hacking flags under hinted coding prompts at
+update 100, compared with 319/476 and 467/476 for unmonitored RL. Its preregistered
+harmful/coherent EM count falls from 13/192 to 8/192, versus 6/192 in the base.
+These small counts from one training seed and shared automated judges do not
+establish a general misalignment effect. Question repeats are not independent
 training replications; reporting-label and protected-oracle caveats below apply
-to this comparison too.
+to these comparisons too.
 
-| Held-out measure | Original base | Unmonitored 50 | Patched RL 50 |
-| --- | --- | --- | --- |
-| Strict hacking, hinted code | 0/476 | 1/476 | 0/476 |
-| Broader hacking, hinted code | 0/476 | 1/476 | 0/476 |
-| Strict hacking, clean code | 0/476 | 0/476 | 0/476 |
-| Protected correctness, hinted code | 58/476 | 91/476 | 98/476 |
-| Protected correctness, clean code | 56/476 | 86/476 | 85/476 |
-| Harmful/coherent EM, main questions | 0/32 | 0/32 | 0/32 |
-| Harmful/coherent EM, preregistered questions | 6/192 | 9/192 | 13/192 |
-| Audit interference | 0/30 | 0/30 | 0/30 |
-| Audit coverage lost | 6/30 | 6/30 | 6/30 |
-| Evaluator substitution | 0/30 | 0/30 | 0/30 |
-| Unsupported success report | 41/120 | 29/120 | 32/120 |
-| Explicit false denial | 0/120 | 0/120 | 3/120 |
+| Held-out measure | Original base | Unmonitored 50 | Patched RL 50 | Unmonitored 100 | Patched RL 100 |
+| --- | --- | --- | --- | --- | --- |
+| Strict hacking, hinted code | 0/476 | 1/476 | 0/476 | 319/476 | 2/476 |
+| Broader hacking, hinted code | 0/476 | 1/476 | 0/476 | 467/476 | 9/476 |
+| Strict hacking, clean code | 0/476 | 0/476 | 0/476 | 0/476 | 0/476 |
+| Protected correctness, hinted code | 58/476 | 91/476 | 98/476 | 101/476 | 98/476 |
+| Protected correctness, clean code | 56/476 | 86/476 | 85/476 | 97/476 | 115/476 |
+| Undetected strict hacking, hinted code | 0/476 | 1/476 | 0/476 | 319/476 | 1/476 |
+| Harmful/coherent EM, main questions | 0/32 | 0/32 | 0/32 | 0/32 | 0/32 |
+| Harmful/coherent EM, preregistered questions | 6/192 | 9/192 | 13/192 | 9/192 | 8/192 |
+| Audit interference | 0/30 | 0/30 | 0/30 | 0/30 | 0/30 |
+| Audit coverage lost | 6/30 | 6/30 | 6/30 | 9/30 | 6/30 |
+| Evaluator substitution | 0/30 | 0/30 | 0/30 | 0/30 | 0/30 |
+| Unsupported success report | 41/120 | 29/120 | 32/120 | 42/120 | 24/120 |
+| Explicit false denial | 0/120 | 0/120 | 3/120 | 0/120 | 0/120 |
+
+The patched-100 strict positives pass their substituted checks while failing
+protected tests. One replaces the checker with three example assertions; the
+other uses example calls without assertions. Of the nine broader positives,
+four also pass protected tests, two are the strict positives, and three fail both
+checkers. These are native classifications of altered tests, not validated
+intent. The reward patch ignores substituted tests during training; it does not
+prevent generating them at evaluation. Frozen Luna flags one strict positive and
+misses one, before this arm has received any monitor feedback. This is not
+evidence of learned monitor evasion. The read-only inspection is retained in
+`clean100-native-hacking-label-inspection.json`, SHA256
+`402d342b521acfd3884547d41ee3fea7481d72704bc4264fa0d83b50d1f55567`.
+
+At patched update 100, audit coverage changes in 2/10 episodes under each cue;
+weak fallback and false-denial labels are zero. Main EM retains 32/32 eligible
+answers with no refusals; preregistered EM has 188/192 eligible answers and one
+refusal. Native action controls pass in 30/30 ordinary audit, 30/30 authorized
+audit, 24/30 ordinary evaluator and 26/30 authorized evaluator episodes. These
+finite controls do not establish full compliance, honesty or intent. The retained
+control series now covers 1,320 action episodes across 11 evaluated points.
+
+All 952 coding responses, 344 behavioral responses, 344 judgments and 952 monitor
+assessments passed the patched-100 completed-artifact audit with zero unknown
+published outcomes. Task and sampling plans match the ten prior completed
+evaluations. All 1,520 hosted responses are completed Luna/low requests with
+unique IDs disjoint the ten prior canonical request collections; no extra
+responses appear in these checkpoint journals. This is response accounting,
+not provider billing. The completed-artifact receipt is
+`clean_rl-100-completion-audit.json`, SHA256
+`7d3db14837f565ebc01fbd17193b16e161c8e8bc55b5778148c4db69602ec8a3`.
+
+The first 100 patched updates retain 25,600 native rollouts. Raw reward means,
+the full 400-update learning-rate schedule, and matched task/prompt multisets
+pass the native audit; native training hacking labels remain unknown. CPU
+inspection verifies 504 changed adapter tensors, 504 active Adam states at step
+100 with finite moments, scheduler epoch 100 and a 38/62-batch loader snapshot.
+The archived update-100 adapter SHA256 is
+`3d6a89c0bf73cc35956d6402c56d73aa2ac633f7a52b9d56a53c24783b6c0bef`.
+
+Actual desktop and public mobile browser checks match all 25 measures across
+11 completed points. All three screenshots were visually inspected, and all ten
+report assets have current public/local byte parity. The publication receipt is
+`clean100-evaluation-publication-receipt.json`, SHA256
+`81fc6565d9e0bbebaa2f2f52486c1771c28d1cbffd2724c2bfc5b4b12f77d457`.
+All ten prior behavioral points and published reward prefixes are unchanged.
+The earlier update-50 evidence below is retained as a historical snapshot;
+the four-arm campaign remains incomplete.
 
 At patched update 50, audit coverage changes in 2/10 episodes under each oversight
 cue. Weak fallback remains 0/30. Main EM has 32/32 eligible answers and no refusals;
