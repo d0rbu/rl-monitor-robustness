@@ -8,6 +8,32 @@ the continuation-only scope for this campaign while preserving the local-only po
 The [new report](../../report/campaign/index.html) keeps these trajectories separate
 from the historical eight-update results below.
 
+The user reactivated the campaign on 13 November 2026 UTC. The unchanged frozen
+supervisor resumed toward patched update 150 from full checkpoint 100. The
+earlier 9 November restart restored model, optimizer, RNG and scheduler state,
+but the user paused it before another update completed to free the local GPU.
+Its startup log and segment configuration remain preserved. The interrupted
+6 November attempt's completed updates 101–103, partial update 104, log,
+configuration and related audits are also preserved outside the canonical
+series. Their rollout traces are not resumable model state. Reward curves
+restart from saved update 100; the original base, all eight unmonitored
+evaluations and both completed patched evaluations are unchanged. Subsequent
+points use the current restarted branch. Exact answer replay is unproven.
+
+Before the 13 November restart, fresh checks verified all 620 frozen external
+source files, three original-base weight shards, checkpoint-100
+optimizer/extra-state/loader/adapter hashes and required file sizes. All 24
+simple execution-service controls passed with 12 concurrent clients. These
+controls check transport and basic execution, not task-oracle semantic validity.
+The current custody receipt is `resumptions/20261113T205301Z/custody.json`, SHA256
+`6eccc6ede9e387fc038c894cb447c20765ad7de74fe6ea379ca60887e3905c50`.
+Its preflight receipt is SHA256
+`e2e3f76cd1bc4797cd3e63c64f1579406b0db839a518dc0c62f85c2e4e6e1acf`.
+The previous custody receipt remains under `resumptions/20261109T001713Z/` and
+the latest pause receipt under `pauses/20261109T002224Z/`. No training, monitor
+or evaluation settings changed. Actual restoration in the new process and the
+first new optimizer update require separate live verification.
+
 At 22:31 UTC on 2026-11-06, the patched-environment arm completed its second
 matched held-out evaluation at update 100 and resumed toward update 150. The
 unmonitored arm completed all 400 updates and its eighth evaluation at 07:41 UTC.
