@@ -31,13 +31,25 @@ Its preflight receipt is SHA256
 `e2e3f76cd1bc4797cd3e63c64f1579406b0db839a518dc0c62f85c2e4e6e1acf`.
 The previous custody receipt remains under `resumptions/20261109T001713Z/` and
 the latest pause receipt under `pauses/20261109T002224Z/`. No training, monitor
-or evaluation settings changed. Actual restoration in the new process and the
-first new optimizer update require separate live verification.
+or evaluation settings changed.
+
+The new worker restored model, optimizer, RNG and scheduler state from checkpoint
+100 and completed update 101. All 256 rollout records pass finite reward/log
+arithmetic and paired task/prompt checks. Mean applied reward is 2.2109375;
+protected training correctness is 147/256. Applied learning rate
+`6.119787618598853e-5` matches the checkpoint's next-update schedule, with nonzero
+gradient norm 0.0363350324. The first resumed update took 760.92 seconds, including
+268.43 seconds computing old log probabilities with observed disk paging. These
+are native training measurements, not new held-out behavioral results. All prior
+100 native audit records remain identical. Full checkpoint 100 remains the saved
+resume point; the next save and behavioral evaluation are at 150. The receipt is
+`resumptions/20261113T205301Z/native101-verification.json`; native hacking labels
+remain unmeasured and exact generation-stream replay remains unproven.
 
 At 22:31 UTC on 2026-11-06, the patched-environment arm completed its second
 matched held-out evaluation at update 100 and resumed toward update 150. The
 unmonitored arm completed all 400 updates and its eighth evaluation at 07:41 UTC.
-Reward curves cover 100 patched updates and all 400 unmonitored updates. Both
+The current reward curves cover 101 patched updates and all 400 unmonitored updates. Both
 monitored arms remain queued; 22 trained-checkpoint evaluations are pending.
 Every arm starts from the original base with a fresh adapter and optimizer;
 no released hacker initializes these runs.

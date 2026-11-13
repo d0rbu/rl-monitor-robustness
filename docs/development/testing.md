@@ -67,6 +67,10 @@ stores local failures in `.hypothesis/`, which is ignored by Git.
 `tests/test_markdown_links.py` checks real Markdown parsing and temporary Git repositories:
 relative and root-relative paths, encoded filenames, images and reference links, code
 examples, ignored/untracked/deleted files, and target renames that break unchanged docs.
+Its Git fixture clears repository-local environment variables before initializing a
+temporary repository. A regression verifies that inherited parent configuration
+and index remain untouched and fixture commands write the temporary repository's
+own index.
 
 ## Coverage
 

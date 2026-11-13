@@ -15,6 +15,8 @@ and [`fit_probe.py`](../../environments/wong/fit_probe.py) adapts the released p
 [`scripts/build_trajectories.py`](../../scripts/build_trajectories.py) builds the
 [campaign page](../../report/campaign/index.html) from bound checkpoint artifacts;
 [`tests/test_trajectories.py`](../../tests/test_trajectories.py) verifies its evidence gates.
+The campaign guide documents isolated rendering and atomic publication while a
+frozen supervisor is live.
 [`tests/test_campaign_runner.py`](../../tests/test_campaign_runner.py) checks arm
 ordering, the probe dependency, full-horizon resume commands and failure retention.
 
@@ -41,7 +43,7 @@ ordering, the probe dependency, full-horizon resume commands and failure retenti
 | File | Purpose |
 |---|---|
 | `tests/test_correctness_tools.py` | Phantom types, validated parsing, stable normalization, runtime array contracts, and property/regression tests |
-| `tests/test_markdown_links.py` | File/link semantics and Git-discovery regression tests for the Markdown checker |
+| `tests/test_markdown_links.py` | File/link semantics, Git discovery and parent-index isolation regressions for the Markdown checker |
 
 ## Maintenance Commands
 
@@ -78,7 +80,7 @@ ordering, the probe dependency, full-horizon resume commands and failure retenti
 | Path | Purpose |
 |---|---|
 | `docs/research/proposal.md` | Brief recommendation for discussion |
-| `docs/research/campaign-progress.md` | Campaign scope, verified unmonitored-400 and patched-100 results, pause/resumption custody, reporting and native hacking-label inspections, runtime evidence and remaining work |
+| `docs/research/campaign-progress.md` | Campaign scope, verified unmonitored-400 and patched-100 results, resumed native update 101, pause custody, reporting and hacking-label inspections, runtime evidence and remaining work |
 | `report/campaign/index.html` | Live campaign plots and interpretation limits, including ambiguous automated reporting labels |
 | `docs/research/reproducibility.md` | Public artifact comparison and limitations |
 | `docs/research/experimental-design.md` | Monitored versus unmonitored hacking, controls and behavioral outcomes |

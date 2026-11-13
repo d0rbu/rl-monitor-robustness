@@ -88,6 +88,14 @@ gate and marks isolated reward points. A running frozen supervisor retains its
 original renderer; use the current checkout for final publication and record its
 source identity separately. Keep archived execution source intact.
 
+While the supervisor is running, render manual snapshots into a separate output
+directory. Validate the generated SVGs and data there, then publish files with
+atomic replacements, writing the data index last. Concurrent manual and automatic
+writes into the report directory can produce malformed SVGs even when the
+underlying rollout records are intact. Do not stop training to refresh plots.
+Commit versioned snapshots from an isolated checkout so automatic refreshes cannot
+modify report files while commit hooks run.
+
 Fit examples are balanced and capped at 256 per class; calibration and untouched
 qualification retain their native class proportions. The probe retains upstream's
 fit implementation with batch size 16 for local memory. Teacher-forced activation

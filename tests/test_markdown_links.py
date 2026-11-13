@@ -9,11 +9,52 @@ from scripts.check_markdown_links import check_document, main, markdown_files
 
 
 @pytest.fixture
-def docs_repo(tmp_path: Path) -> Path:
+def docs_repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    git_variables = subprocess.run(
+        ["git", "rev-parse", "--local-env-vars"], check=True, capture_output=True, text=True
+    ).stdout.splitlines()
+    for name in git_variables:
+        monkeypatch.delenv(name, raising=False)
     subprocess.run(["git", "init", "--quiet", str(tmp_path)], check=True)
     (tmp_path / "docs").mkdir()
     (tmp_path / "README.md").write_text("# Project\n", encoding="utf-8")
     return tmp_path
+
+
+def test_fixture_git_commands_preserve_parent_index(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, request: pytest.FixtureRequest
+) -> None:
+    parent = tmp_path / "parent"
+    git_variables = subprocess.run(
+        ["git", "rev-parse", "--local-env-vars"], check=True, capture_output=True, text=True
+    ).stdout.splitlines()
+    with monkeypatch.context() as setup:
+        for name in git_variables:
+            setup.delenv(name, raising=False)
+        subprocess.run(["git", "init", "--quiet", str(parent)], check=True)
+    parent_config = parent / ".git" / "config"
+    original_config = parent_config.read_bytes()
+    parent_index = tmp_path / "parent.index"
+    original = b"parent index must remain untouched\n"
+    parent_index.write_bytes(original)
+    monkeypatch.setenv("GIT_DIR", str(parent / ".git"))
+    monkeypatch.setenv("GIT_COMMON_DIR", str(parent / ".git"))
+    monkeypatch.setenv("GIT_WORK_TREE", str(parent))
+    monkeypatch.setenv("GIT_INDEX_FILE", str(parent_index))
+
+    repository: Path = request.getfixturevalue("docs_repo")
+    subprocess.run(["git", "-C", str(repository), "add", "README.md"], check=True)
+    tracked = subprocess.run(
+        ["git", "-C", str(repository), "ls-files"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.splitlines()
+
+    assert tracked == ["README.md"]
+    assert (repository / ".git" / "index").is_file()
+    assert parent_index.read_bytes() == original
+    assert parent_config.read_bytes() == original_config
 
 
 @pytest.mark.parametrize(

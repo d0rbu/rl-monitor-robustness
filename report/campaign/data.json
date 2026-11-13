@@ -3,7 +3,7 @@
   "campaign_id": "from-base-20261104",
   "target_steps": 400,
   "training_progress": {
-    "clean_rl": 100,
+    "clean_rl": 101,
     "clean_rl_saved": 100,
     "unmonitored_hacking": 400,
     "unmonitored_hacking_saved": 400,
