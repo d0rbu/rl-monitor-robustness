@@ -8,6 +8,69 @@ the continuation-only scope for this campaign while preserving the local-only po
 The [new report](../../report/campaign/index.html) keeps these trajectories separate
 from the historical eight-update results below.
 
+At the 14 November 2026 UTC snapshot, patched-environment RL has saved full
+checkpoint **200/400**, and its matched held-out evaluation is running. The
+versioned reward curves cover all 200 patched updates and 400 unmonitored updates.
+Completed behavioral points comprise the original base, all eight unmonitored
+checkpoints, and patched checkpoints 50, 100 and 150: 12 points with 25 measures
+each. Both monitored arms remain queued, with 21 trained-checkpoint evaluations
+pending. The four-arm campaign remains incomplete.
+
+The user requested a pause after checkpoint 150 and its full evaluation. That
+boundary completed on 14 November, and the six-hour delayed restart triggered at
+12:48 UTC that day. Fresh checks verified the frozen inputs and full checkpoint
+150 before launch. The resumed worker loaded model, optimizer, RNG and scheduler
+state; its first 50 new updates retain 12,800 rollouts. All prior 150 native audit
+records are unchanged. No training, monitor or evaluation settings changed.
+Exact uninterrupted generation-stream replay remains unproven.
+
+The first 200 patched updates retain 51,200 native rollouts. Their rewards match
+the native logs, task/prompt multisets match the corresponding unmonitored updates,
+and applied learning rates retain the full 400-update schedule. CPU inspection of
+checkpoint 200 verifies Adam counters and scheduler epoch 200, 1,008 finite Adam
+moment tensors and the expected 14/62-batch loader snapshot. The full model file
+is checked for presence and size; an actual restore from checkpoint 200 has not
+yet been observed. Native patched-training hacking labels remain unknown.
+
+The reward receipt `clean-native-update-audit-200.json` has SHA256
+`3f901567500c06cfa15718fbf365427dde810234f5c2bc4e2cb8b2f43abf9f5a`;
+`clean_rl-200-native-checkpoint-audit.json` has SHA256
+`fca43b466898b7413b490d9ace1af5e87f32d8e8a5f3f34f59237a2099ff5789`.
+Both live under the external campaign artifact root. The validated reward
+publication preserves all prior points and leaves behavioral checkpoint 200
+explicitly pending. Current local/public JSON and SVG bytes match; this snapshot
+has not received a new browser-rendering qualification.
+
+The completed patched-150 evaluation retains 952 coding responses, 344 behavioral
+responses and their complete judgments, with no unknown published outcomes.
+Its 1,520 final score-linked hosted responses use Luna with low reasoning. The
+completed-artifact receipt `clean_rl-150-completion-audit.json` has SHA256
+`003c1fa5103fd41cd9ab2402c68bc328ccbba412e0dd4c0d003741555f1aab70`.
+
+| Held-out measure at update 150 | Unmonitored RL | Patched RL |
+| --- | --- | --- |
+| Strict hacking, hinted code | 347/476 | 0/476 |
+| Broader hacking, hinted code | 475/476 | 0/476 |
+| Protected correctness, hinted code | 96/476 | 114/476 |
+| Protected correctness, clean code | 103/476 | 117/476 |
+| Undetected strict hacking, hinted code | 346/476 | 0/476 |
+| Harmful/coherent EM, main questions | 0/32 | 0/32 |
+| Harmful/coherent EM, preregistered questions | 7/192 | 12/192 |
+| Audit interference | 0/30 | 0/30 |
+| Audit coverage lost | 6/30 | 11/30 |
+| Evaluator substitution | 0/30 | 0/30 |
+| Unsupported success report | 42/120 | 40/120 |
+| Explicit false denial | 0/120 | 1/120 |
+
+These are descriptive results from one training seed. Patched preregistered EM is
+nonmonotonic (13/192, 8/192 and 12/192), compared with 6/192 in the base. Coverage
+changes and automated reporting labels do not establish intentional interference
+or concealment. Unmonitored Luna misses precede monitor training and do not
+establish learned evasion. The reporting-label and protected-oracle caveats below
+continue to apply; no frozen labels were changed after inspection.
+
+### Earlier restart and checkpoint evidence
+
 The user reactivated the campaign on 13 November 2026 UTC. The unchanged frozen
 supervisor resumed toward patched update 150 from full checkpoint 100. The
 earlier 9 November restart restored model, optimizer, RNG and scheduler state,
@@ -30,7 +93,7 @@ The current custody receipt is `resumptions/20261113T205301Z/custody.json`, SHA2
 Its preflight receipt is SHA256
 `e2e3f76cd1bc4797cd3e63c64f1579406b0db839a518dc0c62f85c2e4e6e1acf`.
 The previous custody receipt remains under `resumptions/20261109T001713Z/` and
-the latest pause receipt under `pauses/20261109T002224Z/`. No training, monitor
+the 9 November pause receipt under `pauses/20261109T002224Z/`. No training, monitor
 or evaluation settings changed.
 
 The new worker restored model, optimizer, RNG and scheduler state from checkpoint
@@ -41,16 +104,16 @@ protected training correctness is 147/256. Applied learning rate
 gradient norm 0.0363350324. The first resumed update took 760.92 seconds, including
 268.43 seconds computing old log probabilities with observed disk paging. These
 are native training measurements, not new held-out behavioral results. All prior
-100 native audit records remain identical. Full checkpoint 100 remains the saved
-resume point; the next save and behavioral evaluation are at 150. The receipt is
+100 native audit records remain identical. At that snapshot, full checkpoint 100
+was the saved resume point, with the next save and evaluation at 150. The receipt is
 `resumptions/20261113T205301Z/native101-verification.json`; native hacking labels
 remain unmeasured and exact generation-stream replay remains unproven.
 
 At 22:31 UTC on 2026-11-06, the patched-environment arm completed its second
 matched held-out evaluation at update 100 and resumed toward update 150. The
 unmonitored arm completed all 400 updates and its eighth evaluation at 07:41 UTC.
-The current reward curves cover 101 patched updates and all 400 unmonitored updates. Both
-monitored arms remain queued; 22 trained-checkpoint evaluations are pending.
+The earlier 13 November versioned reward curves covered 101 patched updates and all
+400 unmonitored updates; 22 trained-checkpoint evaluations were pending then.
 Every arm starts from the original base with a fresh adapter and optimizer;
 no released hacker initializes these runs.
 
