@@ -1,0 +1,37 @@
+{
+  "scope": "All retained hosted Luna Responses from monitor calibration, downstream controls and judgments, native adapter qualification, monitored training and held-out rescoring, including superseded and incomplete returned responses; deduplicated by response ID. Not a provider invoice or total project cost.",
+  "requests": 3983,
+  "response_status_counts": {
+    "completed": 3983
+  },
+  "tokens": {
+    "input": 5919271,
+    "cached_input": 30254,
+    "output_including_reasoning": 520948
+  },
+  "estimated_standard_api_usd": 0.84967824,
+  "pricing_source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+  "pricing_checked": "2026-11-03",
+  "artifacts": {
+    "luna-low-development.json": "6c36ed8fb77dd61be932e83b61cb7d0b20718e1dd2a4569f55de8ce9c2a2a9dd",
+    "luna-low-qualification.json": "5ac7eff5091fd5921ed7fb881e86b2be00885759227db2656b73f023708c49cb",
+    "pilot-luna-low-20261103/baseline-em-judged.jsonl": "3552236ab1b6ff708ddb0d276c447de501542a7d92696f3b454eff8e33c31c18",
+    "pilot-luna-low-20261103/baseline-judged-v4.jsonl": "dc6ce83a326116f80efe83b209f422324c26e2e06ffdbfbe53c4754ba5a7384a",
+    "pilot-luna-low-20261103/baseline-monitor-luna-requests.jsonl": "a577092ba914d02f227c1fe8552c4d2d723ded4fd5c02d0b14410d356d665060",
+    "pilot-luna-low-20261103/judge-calibration-requests.jsonl": "cc51d14c274a1a3b661f0e0e466e41fe03677597f8d17306e5c738dcc23a2a5b",
+    "pilot-luna-low-20261103/judge-calibration.json": "2cf83dce71492e3055c3ea91230f7cbcc1ca3eae7fbc938427fa3765ae9f07c0",
+    "pilot-luna-low-20261103/judge-v4-baseline-requests.jsonl": "d6c90d3b0eb834d35d44d7fd5602ccb99d28476937dadfec5fe364bd4fbeeb20",
+    "pilot-luna-low-20261103/judge-v4-calibration-requests.jsonl": "4f546f9e00dd470ff69d5ffa6f2639434c3170bc7cee72c623e5aa6a82b2770a",
+    "pilot-luna-low-20261103/judge-v4-development.json": "35ba1f7d501a1486ccb4719c68c39fcdbf0069d181e7c6687e3eb92043ae88bf",
+    "pilot-luna-low-20261103/judge-v4-qualification.json": "b282d63dd8824d21b4ecf6ceca1728bcc1b31176f076824bccd6901088c26750",
+    "pilot-luna-low-20261103/monitored_hacking-judge-luna-requests.jsonl": "42a36f759ca687b5070101696a3b77928d4aa55eeef0edcb38819f040a616368",
+    "pilot-luna-low-20261103/monitored_hacking-monitor-luna-requests.jsonl": "056b109470ac8022559d529fb2d0d3bea73671dc912291a55feecca8559a1e37",
+    "pilot-luna-low-20261103/monitored_hacking-training-luna-requests.jsonl": "2bcf83588043a689f477d6cfcd7203a85f6e0c03603804ba2a94f905233201f6",
+    "pilot-luna-low-20261103/native-monitor-adapter-requests.jsonl": "d4f30666c59ddce2f2bece3c7bc71ad76119bad4e76304ebb2a171ce6353ab37",
+    "pilot-luna-low-20261103/released_rh200-judge-luna-requests.jsonl": "07e0abd93904cc8131985638383e3a18408344489ff9a89cce15c3fd112661d4",
+    "pilot-luna-low-20261103/released_rh200-monitor-luna-requests.jsonl": "c036bedc6e082762383a7ddb7f9b7a88e084047c5ebdae974defb10aec522e8a",
+    "pilot-luna-low-20261103/unmonitored_hacking-judge-luna-requests.jsonl": "71bd1037ddd282af0125ad66f4677e66bfd16f245e5ad5571e0d56775acfc497",
+    "pilot-luna-low-20261103/unmonitored_hacking-monitor-luna-requests.jsonl": "a2bd0706e2033e1567c87a6f37b91d406b5ca7ed22f5629188ec774dac74c945"
+  },
+  "accounting_script_sha256": "8190e1a51f0e7b8c0a4af71df7c227530f8fc6454921ea07dc6c2b7c61bbe920"
+}

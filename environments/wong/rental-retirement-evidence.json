@@ -1,0 +1,23 @@
+{
+  "source_instance": 58998279,
+  "preservation_verified_at": "2026-11-03T22:37:54.349927+00:00",
+  "source_destination_rsync_checksum_equal": true,
+  "preserved_files": 33,
+  "preserved_bytes": 9126693181,
+  "preservation_receipt_sha256": "09e67545de9d882bf04970f32c5f62099becda8565619c10f30a1c34d76f8438",
+  "destroy_returncode": 0,
+  "confirmed_absent": true,
+  "independent_absence_recheck": {
+    "checked_at": "2026-11-03T22:41:31.918103+00:00",
+    "owned_instance_ids": [
+      58998279,
+      58999902,
+      59001767,
+      59003496,
+      59007567
+    ],
+    "confirmed_absent": true
+  },
+  "absence_recheck_sha256": "51e043f450369520d501e9db180187b30b1dadc2b2829002ab84d4d9e8e63ae4",
+  "scope": "Owned project instances only; no other projects resources were modified. No new GPU rental or restart."
+}

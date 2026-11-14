@@ -11,17 +11,26 @@ dependencies = [
     "jaxtyping>=0.3.0",
     "numpy>=2.0.0",
     "phantom-types[hypothesis]>=3.0.0",
+    "python-dotenv>=1.2.4",
 ]
 
 [tool.uv]
-package = false
+package = true
 required-version = ">=0.8.22"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["monitorlab"]
 
 [dependency-groups]
 dev = [
     "actionlint-py>=1.7.12.25",
     "hypothesis>=6.0.0",
     "markdown-it-py>=4.2.0",
+    "matplotlib>=3.11.2",
     "pre-commit>=4.6.0",
     "pre-commit-hooks>=6.0.0",
     "pytest>=9.0.0",
@@ -53,8 +62,8 @@ markers = [
 
 [tool.coverage.run]
 branch = true
-# Repository tools plus scaffold examples; add the research package when one exists.
-source = ["scripts", "tests"]
+# Research behavior and maintenance commands; scaffold examples are tests.
+source = ["scripts", "monitorlab"]
 
 [tool.coverage.report]
 show_missing = true
@@ -97,12 +106,14 @@ ignore = [
 ]
 
 [tool.ruff.lint.isort]
-known-first-party = ["scripts", "tests"]
+known-first-party = ["monitorlab", "scripts", "tests"]
 
 [tool.vulture]
 paths = ["."]
 min_confidence = 60
 sort_by_size = true
+# ModelSummary JSON field consumed by report/report.js; Vulture only follows Python names.
+ignore_names = ["action_success"]
 exclude = [
     ".venv/", ".git/", ".cache/", ".codex/worktrees/", "build/", "dist/", "data/", "artifacts/",
     "checkpoints/", "out/", "outputs/", "logs/", "runs/", "wandb/",

@@ -20,6 +20,7 @@ gate checks all local Markdown file and image targets, including links in unchan
 - [Wong environment and preflight](research/wong-environment.md)
 - [Pinned source manifest](research/sources.json)
 - [Setup evidence](research/setup-evidence.md)
+- [Report preview and regeneration](research/report.md)
 - [Operating policy](reference/operating-policy.md)
 
 ## Onboarding

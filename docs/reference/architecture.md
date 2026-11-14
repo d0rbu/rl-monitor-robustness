@@ -2,12 +2,16 @@
 
 [Documentation index](../README.md) · [Correctness](../development/correctness.md) · [File reference](file-reference.md)
 
-This repository is a compact, package-free scaffold for research projects. Tooling and examples are in place; research modules come next.
+The installed `monitorlab` package contains task environments, isolated execution,
+OpenAI-compatible inference, resumable evaluations, and blinded downstream judgment.
+It runs with the repository's locked Python 3.13 environment. The GPU training integration
+uses pinned external Wong/verl checkouts in a separate Python 3.12 environment.
 
 The current reproduction uses pinned external Wong/verl checkouts in a separate
 Python 3.12 cache. `environments/wong/` installs and checks that integration;
 `experiments/` records the proposed behavioral study and development scenarios.
-These do not introduce a reusable Python research package or an RL launcher.
+The training adapter lives in `environments/wong/`; runtime outputs remain outside Git.
+See [campaign progress](../research/campaign-progress.md) for execution scope.
 
 ## Scaffold
 
