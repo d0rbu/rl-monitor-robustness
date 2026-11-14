@@ -4426,10 +4426,6 @@
   "pending_checkpoints": [
     {
       "arm": "clean_rl",
-      "step": 200
-    },
-    {
-      "arm": "clean_rl",
       "step": 250
     },
     {
